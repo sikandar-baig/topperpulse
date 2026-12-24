@@ -57,9 +57,9 @@
           <i data-lucide="zap" class="w-5 h-5 text-white"></i>
         </div>
         <div class="min-w-0">
-          <button id="brand-name-btn" title="Click to rename your quiz brand" class="text-left group flex items-center gap-1.5">
+          <button id="brand-name-btn" class="text-left flex items-center gap-1.5 cursor-default">
             <span id="brand-name-display" class="font-extrabold text-base sm:text-lg tracking-tight text-white truncate">TopperPulse</span>
-            <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"></i>
+            <i id="brand-pencil-icon" data-lucide="pencil" class="hidden w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"></i>
           </button>
           <div class="flex items-center gap-1.5 text-[11px] text-slate-400 leading-none">
             <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
@@ -70,7 +70,7 @@
 
       <!-- Center Tabs -->
       <nav class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/70 shrink-0">
-        <button id="tab-host" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow">
+        <button id="tab-host" class="hidden nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow">
           <i data-lucide="presentation" class="w-4 h-4"></i>
           <span>Host</span>
         </button>
@@ -79,7 +79,7 @@
           <span>Student</span>
           <span id="student-live-badge" class="hidden w-2 h-2 rounded-full bg-emerald-400 absolute top-1 right-1"></span>
         </button>
-        <button id="tab-editor" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white">
+        <button id="tab-editor" class="hidden nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white">
           <i data-lucide="list-checks" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Quiz Editor</span>
           <span class="sm:hidden">Edit</span>
@@ -88,7 +88,7 @@
 
       <!-- Right Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="open-live-modal-btn" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+        <button id="open-live-modal-btn" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
           <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">Go Live (Firebase)</span>
           <span class="md:hidden">Live</span>
@@ -325,7 +325,8 @@
 
     <!-- ==================== STUDENT VIEW ==================== -->
     <section id="view-student" class="hidden">
-      <div class="max-w-md mx-auto">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 max-w-md mx-auto w-full">
         <!-- Mobile Phone Frame -->
         <div class="bg-slate-950 rounded-[2.2rem] p-3 border-4 border-slate-800 shadow-2xl">
           <div class="bg-slate-900 rounded-[1.7rem] min-h-[560px] flex flex-col overflow-hidden border border-slate-800/80">
@@ -581,6 +582,29 @@
           Tip: Switch back to the <strong class="text-slate-300">Host</strong> tab anytime — both screens stay synced live!
         </p>
       </div>
+
+      <!-- Upcoming Live Quiz Sessions (YouTube Video Links, Date & Time) -->
+      <div id="upcoming-live-panel" class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-4 w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-300 text-[10px] font-black mb-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+              <span>LIVE &amp; UPCOMING QUIZ SESSIONS</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+              <i data-lucide="youtube" class="w-5 h-5 text-rose-500"></i>
+              <span>YouTube Live Quiz Schedule</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Watch live on YouTube &amp; enter the room code shown on screen to join!</p>
+          </div>
+          <a id="upcoming-yt-channel-btn" href="https://www.youtube.com/@Sikandarbaig" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-lg shrink-0">
+            <i data-lucide="play-circle" class="w-4 h-4"></i>
+            <span>@Sikandarbaig</span>
+          </a>
+        </div>
+        <div id="upcoming-live-list" class="space-y-3"></div>
+      </div>
+      </div>
     </section>
 
     <!-- ==================== QUIZ EDITOR VIEW ==================== -->
@@ -685,6 +709,20 @@
           <input id="toggle-student-lb" type="checkbox" class="w-4 h-4 accent-amber-500" />
         </label>
       </div>
+      <!-- Upcoming Live Quiz Schedule Manager (Host Only, synced to Firebase) -->
+      <div class="bg-slate-950/70 border border-rose-500/30 rounded-2xl p-3.5 space-y-2.5">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-300 flex items-center gap-1.5">
+          <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+          <span>Upcoming Live Quiz Schedule (YouTube Links)</span>
+        </div>
+        <input id="sched-title-input" type="text" maxlength="90" placeholder="Quiz Topic (e.g. Class 10 Nationalism in India)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:border-rose-500 focus:outline-none" />
+        <input id="sched-dt-input" type="text" maxlength="60" placeholder="Date &amp; Time (e.g. 26 Dec 2026 • 7:00 PM IST)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:border-rose-500 focus:outline-none" />
+        <div class="flex gap-2">
+          <input id="sched-url-input" type="url" placeholder="https://www.youtube.com/live/..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:border-rose-500 focus:outline-none" />
+          <button id="sched-add-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shrink-0">+ Add</button>
+        </div>
+        <div id="sched-admin-list" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
+      </div>
       <div class="sticky bottom-0 bg-slate-900/95 backdrop-blur border-t border-slate-800 -mx-5 sm:-mx-6 px-5 sm:px-6 pt-3 pb-1 flex justify-end gap-2">
         <button id="save-brand-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg">Save Settings</button>
       </div>
@@ -712,7 +750,7 @@
           <li>Go to <strong class="text-slate-200">console.firebase.google.com</strong> → Create free project.</li>
           <li>Click <strong class="text-slate-200">Build → Realtime Database → Create Database</strong> (Start in Test Mode).</li>
           <li>Copy your Database URL (looks like <code class="text-emerald-300">https://your-app-default-rtdb.firebaseio.com</code>).</li>
-          <li>Paste it below, then host this single HTML file free on <strong class="text-slate-200">Netlify Drop</strong> or <strong class="text-slate-200">GitHub Pages</strong>!</li>
+          <li>Paste it below, then host this single HTML file free on <strong class="text-slate-200">GitHub Pages</strong>!</li>
         </ol>
       </div>
 
@@ -2667,9 +2705,11 @@
         document.getElementById(`view-${tab}`).classList.toggle("hidden", state.activeTab !== tab);
         const btn = document.getElementById(`tab-${tab}`);
         if (state.activeTab === tab) {
-          btn.className = "nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow relative";
+          const hidL = state.studentLocked && (btn.id === "tab-host" || btn.id === "tab-editor");
+          btn.className = `${hidL ? "hidden " : ""}nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow relative`;
         } else {
-          btn.className = "nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white relative";
+          const hidL = state.studentLocked && (btn.id === "tab-host" || btn.id === "tab-editor");
+          btn.className = `${hidL ? "hidden " : ""}nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white relative`;
         }
       });
 
@@ -3532,10 +3572,168 @@
       });
     }
 
+
+    // ==================== UPCOMING LIVE QUIZ SCHEDULE (FIREBASE SYNCED) ====================
+    state.liveSchedule = [
+      {
+        id: "sched_default_1",
+        title: "Class 10 History Ch 2: Nationalism in India (Live Quiz)",
+        dateTime: "Coming Soon • 7:00 PM IST",
+        youtubeUrl: "https://www.youtube.com/@Sikandarbaig/streams"
+      }
+    ];
+
+    function saveLiveScheduleLocal() {
+      try { localStorage.setItem("tp_live_schedule", JSON.stringify(state.liveSchedule)); } catch (e) {}
+    }
+
+    function loadLiveScheduleLocal() {
+      try {
+        const raw = localStorage.getItem("tp_live_schedule");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state.liveSchedule = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function renderLiveSchedule() {
+      const box = document.getElementById("upcoming-live-list");
+      const chBtn = document.getElementById("upcoming-yt-channel-btn");
+      if (chBtn && state.youtubeUrl) chBtn.href = state.youtubeUrl;
+      if (box) {
+        const list = Array.isArray(state.liveSchedule) ? state.liveSchedule : [];
+        if (!list.length) {
+          box.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-700 bg-slate-950/50 p-6 text-center text-xs text-slate-400">No upcoming live quiz sessions scheduled yet. Subscribe to <strong class="text-rose-300">@Sikandarbaig</strong> on YouTube for live alerts!</div>`;
+        } else {
+          box.innerHTML = list.map(item => `
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800 hover:border-rose-500/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors">
+              <div class="space-y-1 min-w-0">
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300">
+                  <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+                  <span>${escapeHtml(item.dateTime || "Date TBA")}</span>
+                </div>
+                <div class="text-sm sm:text-base font-extrabold text-white leading-snug">${escapeHtml(item.title || "Live Topper Quiz")}</div>
+              </div>
+              <a href="${escapeHtml(item.youtubeUrl || state.youtubeUrl || "https://www.youtube.com/@Sikandarbaig")}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shrink-0 shadow-lg">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>Watch on YouTube</span>
+              </a>
+            </div>
+          `).join("");
+        }
+      }
+
+      const admBox = document.getElementById("sched-admin-list");
+      if (admBox) {
+        const list = Array.isArray(state.liveSchedule) ? state.liveSchedule : [];
+        admBox.innerHTML = list.map((item, idx) => `
+          <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-[11px]">
+            <div class="min-w-0">
+              <div class="font-bold text-white truncate">${escapeHtml(item.title)}</div>
+              <div class="text-amber-300 truncate">${escapeHtml(item.dateTime)}</div>
+            </div>
+            <button data-del-sched="${idx}" type="button" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold shrink-0">Delete</button>
+          </div>
+        `).join("");
+        admBox.querySelectorAll("[data-del-sched]").forEach(b => {
+          b.addEventListener("click", async () => {
+            state.liveSchedule.splice(Number(b.dataset.delSched), 1);
+            saveLiveScheduleLocal();
+            renderLiveSchedule();
+            if (typeof lucide !== "undefined") lucide.createIcons();
+            await pushLiveScheduleToFb();
+          });
+        });
+      }
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    async function pullLiveScheduleFromFb() {
+      const fbBases = [
+        state.firebaseUrl,
+        "https://topperpulse-default-rtdb.firebaseio.com",
+        "https://topperpulse-default-rtdb.asia-southeast1.firebasedatabase.app",
+        "https://topperpulse-default-rtdb.europe-west1.firebasedatabase.app"
+      ].filter(Boolean);
+      for (const base of fbBases) {
+        try {
+          const r = await fetch(`${base.replace(/\/+$/, "")}/liveSchedule.json`);
+          if (r.ok) {
+            const data = await r.json();
+            if (Array.isArray(data)) {
+              state.liveSchedule = data;
+              saveLiveScheduleLocal();
+              renderLiveSchedule();
+            }
+            return;
+          }
+        } catch (e) {}
+      }
+    }
+
+    async function pushLiveScheduleToFb() {
+      if (!state.firebaseUrl) return;
+      try {
+        await fetch(`${state.firebaseUrl.replace(/\/+$/, "")}/liveSchedule.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state.liveSchedule)
+        });
+        showToast("Upcoming Live Quiz schedule synced!", "success");
+      } catch (e) {}
+    }
+
+    document.getElementById("sched-add-btn").addEventListener("click", async () => {
+      const title = document.getElementById("sched-title-input").value.trim();
+      const dateTime = document.getElementById("sched-dt-input").value.trim();
+      const youtubeUrl = document.getElementById("sched-url-input").value.trim() || state.youtubeUrl || "https://www.youtube.com/@Sikandarbaig";
+      if (!title) { showToast("Enter quiz topic/title first!", "error"); return; }
+      state.liveSchedule.unshift({ id: "sched_" + Date.now(), title, dateTime: dateTime || "Date TBA", youtubeUrl });
+      document.getElementById("sched-title-input").value = "";
+      document.getElementById("sched-dt-input").value = "";
+      document.getElementById("sched-url-input").value = "";
+      saveLiveScheduleLocal();
+      renderLiveSchedule();
+      await pushLiveScheduleToFb();
+    });
+
+    loadLiveScheduleLocal();
+    renderLiveSchedule();
+    pullLiveScheduleFromFb();
+
     // ==================== BOOT ====================
     loadLocalPrefs();
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("mode") === "student") {
+    const isHostAccess = urlParams.get("host") === "1" || urlParams.get("admin") === "1" || urlParams.get("mode") === "host";
+    function unlockHostMode(notify = false) {
+      state.studentLocked = false;
+      state.role = "host";
+      state.activeTab = "host";
+      const hostTab = document.getElementById("tab-host");
+      const editorTab = document.getElementById("tab-editor");
+      const liveBtn = document.getElementById("open-live-modal-btn");
+      const brandBtn = document.getElementById("brand-name-btn");
+      const pencilIcon = document.getElementById("brand-pencil-icon");
+      const nav = hostTab && hostTab.parentElement;
+      if (hostTab) hostTab.classList.remove("hidden");
+      if (editorTab) editorTab.classList.remove("hidden");
+      if (liveBtn) liveBtn.classList.remove("hidden");
+      if (nav) nav.classList.remove("hidden");
+      if (brandBtn) {
+        brandBtn.classList.add("group");
+        brandBtn.classList.remove("cursor-default");
+        brandBtn.style.cursor = "pointer";
+        brandBtn.setAttribute("title", "Click to rename your quiz brand");
+      }
+      if (pencilIcon) pencilIcon.classList.remove("hidden");
+      renderAll();
+      if (notify) showToast("Host / Admin Mode unlocked!", "success");
+    }
+    if (isHostAccess) {
+      unlockHostMode(false);
+    } else {
+      // Default = Student-Only Mode! Hides Host, Editor, Firebase & Settings from students.
       state.role = "student";
       state.activeTab = "student";
       state.studentLocked = true;
@@ -3546,13 +3744,24 @@
       if (hostTab) hostTab.classList.add("hidden");
       if (editorTab) editorTab.classList.add("hidden");
       if (liveBtn) liveBtn.classList.add("hidden");
-      if (brandBtn) {
-        brandBtn.classList.remove("group");
-        brandBtn.style.cursor = "default";
-        brandBtn.removeAttribute("title");
-      }
       const nav = hostTab && hostTab.parentElement;
       if (nav) nav.classList.add("hidden");
+      // Secret 5-tap unlock on brand logo for teacher
+      if (brandBtn) {
+        let hostTaps = 0, lastHostTap = 0;
+        brandBtn.addEventListener("click", (e) => {
+          if (!state.studentLocked) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const now = Date.now();
+          hostTaps = (now - lastHostTap < 1200) ? hostTaps + 1 : 1;
+          lastHostTap = now;
+          if (hostTaps >= 5) {
+            hostTaps = 0;
+            unlockHostMode(true);
+          }
+        }, true);
+      }
     }
     const urlRoom = (urlParams.get("room") || "").replace(/\D/g, "");
     if (urlRoom.length === 6) {

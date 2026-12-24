@@ -59,7 +59,7 @@
           <i data-lucide="youtube" class="w-4 h-4 text-rose-400"></i>
           <span class="hidden sm:inline">YouTube</span>
         </a>
-        <button id="open-admin-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
+        <button id="open-admin-btn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
           <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-400"></i>
           <span class="hidden sm:inline">Admin</span>
         </button>
@@ -227,7 +227,7 @@
 
       <!-- PIN Lock -->
       <div id="adm-lock" class="space-y-3 text-center py-4">
-        <p class="text-xs text-slate-400">Enter Admin PIN (default: <code class="text-amber-300 font-bold">1234</code>)</p>
+        <p class="text-xs text-slate-400">Enter your private Admin PIN</p>
         <input id="adm-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-40 mx-auto block text-center tracking-widest px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-base font-black text-white" />
         <button id="adm-unlock-btn" class="px-6 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Unlock Settings</button>
       </div>
@@ -448,7 +448,7 @@
         document.getElementById("adm-form").classList.remove("hidden");
         showToast("Admin unlocked!", "success");
       } else {
-        showToast("Wrong PIN! Default is 1234", "error");
+        showToast("Wrong PIN! Please try again.", "error");
       }
     });
 
@@ -484,10 +484,37 @@
           showToast("Saved locally (Firebase sync error).", "error");
         }
       } else {
-        showToast("Saved locally (connect GitHub/Netlify to sync).", "info");
+        showToast("Saved locally (connect Firebase to sync).", "info");
       }
       document.getElementById("admin-modal").classList.add("hidden");
     });
+
+
+    // Secret Admin Unlock: ?admin=1 OR 5 quick taps on TopperPulse logo
+    (function setupSecretAdmin() {
+      const btn = document.getElementById("open-admin-btn");
+      if (!btn) return;
+      const showBtn = () => {
+        btn.classList.remove("hidden");
+        showToast("Teacher Admin mode unlocked!", "info");
+      };
+      try {
+        if (new URLSearchParams(window.location.search).get("admin") === "1") {
+          btn.classList.remove("hidden");
+        }
+      } catch (e) {}
+      const logo = document.querySelector("header .flex.items-center.gap-2\\.5");
+      let taps = 0, lastTap = 0;
+      if (logo) {
+        // Stealth logo: keep default cursor in Student Mode
+        logo.addEventListener("click", () => {
+          const now = Date.now();
+          taps = (now - lastTap < 1200) ? taps + 1 : 1;
+          lastTap = now;
+          if (taps >= 5) { taps = 0; showBtn(); }
+        });
+      }
+    })();
 
     loadLocal();
     renderPortal();

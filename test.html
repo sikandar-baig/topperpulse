@@ -92,7 +92,7 @@
           <i data-lucide="badge-check" class="w-4 h-4"></i>
           <span class="hidden md:inline">Verify Cert</span>
         </button>
-        <button data-tab="admin" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
+        <button data-tab="admin" class="admin-entry-btn hidden tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Admin</span>
         </button>
@@ -444,7 +444,7 @@
         </div>
         <div>
           <h2 class="text-lg font-black text-white">Teacher Admin Panel</h2>
-          <p class="text-xs text-slate-400 mt-1">Default PIN: <strong class="text-indigo-300">1234</strong></p>
+          <p class="text-xs text-slate-400 mt-1">Enter your private Admin PIN</p>
         </div>
         <input id="adm-pin-input" type="password" maxlength="8" placeholder="Enter PIN" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-center text-lg font-bold tracking-widest text-white focus:border-indigo-500 focus:outline-none" />
         <button id="adm-unlock-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">Unlock Panel</button>
@@ -742,7 +742,7 @@
 
   <!-- ==================== MOBILE BOTTOM APP NAVIGATION ==================== -->
   <nav id="mobile-bottom-nav" class="mobile-bottom-nav sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800/90 px-2 pt-2 pb-safe">
-    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+    <div id="mob-nav-grid" class="grid grid-cols-3 gap-1 max-w-md mx-auto">
       <button data-tab="home" class="tab-btn mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold text-slate-400 transition-colors">
         <i data-lucide="clipboard-check" class="w-5 h-5"></i>
         <span>Tests</span>
@@ -755,7 +755,7 @@
         <i data-lucide="history" class="w-5 h-5"></i>
         <span>Attempts</span>
       </button>
-      <button data-tab="admin" class="tab-btn mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold text-slate-400 transition-colors">
+      <button data-tab="admin" class="admin-entry-btn hidden tab-btn mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold text-slate-400 transition-colors">
         <i data-lucide="shield-check" class="w-5 h-5"></i>
         <span>Admin</span>
       </button>
@@ -1061,7 +1061,7 @@
     async function pushTestsAndSettings() {
       saveLocal();
       if (!state.firebaseConnected) {
-        showToast("Saved locally (connect Netlify/Firebase to sync live).", "info");
+        showToast("Saved locally (connect Firebase to sync live).", "info");
         return;
       }
       try {
@@ -1668,7 +1668,14 @@
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         const active = btn.dataset.tab === state.activeTab || (state.activeTab === "taking" && btn.dataset.tab === "home") || (state.activeTab === "result" && btn.dataset.tab === "home");
-        btn.className = `tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${active ? "bg-indigo-600 text-white shadow" : "text-slate-300 hover:text-white"}`;
+        const isMob = btn.classList.contains("mob-tab-btn");
+        const isAdm = btn.dataset.tab === "admin";
+        const isHidT = isAdm && !window.__tpTestAdminShown;
+        if (isMob) {
+          btn.className = `${isHidT ? "hidden " : ""}${isAdm ? "admin-entry-btn " : ""}tab-btn mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition-colors ${active ? "text-indigo-400 bg-indigo-500/10" : "text-slate-400"}`;
+        } else {
+          btn.className = `${isHidT ? "hidden " : ""}${isAdm ? "admin-entry-btn " : ""}tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${active ? "bg-indigo-600 text-white shadow" : "text-slate-300 hover:text-white"}`;
+        }
       });
 
       ["home", "taking", "result", "leaderboard", "admin"].forEach(v => {
@@ -1736,15 +1743,6 @@
         if (el) el.textContent = state.tests.filter(t => t.cls === ck).length;
       });
 
-      const srch = document.getElementById("home-search-input");
-      if (srch) {
-        srch.addEventListener("input", e => {
-          state.homeSearchQuery = e.target.value;
-          renderHome();
-          if (typeof lucide !== "undefined") lucide.createIcons();
-        });
-      }
-
       document.querySelectorAll(".class-tab-btn").forEach(btn => {
         const active = btn.dataset.classPage === state.activeClassPage;
         if (active) {
@@ -1789,75 +1787,6 @@
       document.getElementById("cnt-upcoming").textContent = upcoming.length;
       document.getElementById("cnt-completed").textContent = completed.length;
       document.getElementById("tests-count-badge").textContent = `${classFiltered.length} Test${classFiltered.length === 1 ? "" : "s"}`;
-
-      document.querySelectorAll(".class-tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.activeClassPage = btn.dataset.classPage;
-          try {
-            const url = new URL(window.location.href);
-            if (state.activeClassPage === "all") url.searchParams.delete("class");
-            else url.searchParams.set("class", state.activeClassPage.replace("Class ", ""));
-            window.history.replaceState({}, "", url.toString());
-          } catch (e) {}
-          renderHome();
-          if (typeof lucide !== "undefined") lucide.createIcons();
-        });
-      });
-
-      const backAllBtn = document.getElementById("back-all-classes-btn");
-      if (backAllBtn) {
-        backAllBtn.addEventListener("click", () => {
-          state.activeClassPage = "all";
-          try {
-            const url = new URL(window.location.href);
-            url.searchParams.delete("class");
-            window.history.replaceState({}, "", url.toString());
-          } catch (e) {}
-          renderHome();
-          if (typeof lucide !== "undefined") lucide.createIcons();
-        });
-      }
-
-      const copyClsBtn = document.getElementById("copy-class-link-btn");
-      if (copyClsBtn) {
-        copyClsBtn.addEventListener("click", async () => {
-          const clsNum = state.activeClassPage.replace("Class ", "");
-          const url = new URL(window.location.href);
-          url.searchParams.set("class", clsNum);
-          const linkStr = url.toString();
-          let copied = false;
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(linkStr);
-              copied = true;
-            }
-          } catch (e) {}
-          if (!copied) {
-            try {
-              const ta = document.createElement("textarea");
-              ta.value = linkStr;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.focus(); ta.select();
-              copied = document.execCommand("copy");
-              ta.remove();
-            } catch (e) {}
-          }
-          if (copied) {
-            const orig = copyClsBtn.innerHTML;
-            copyClsBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copied!</span>`;
-            if (typeof lucide !== "undefined") lucide.createIcons();
-            showToast(`${state.activeClassPage} link copied!`, "success");
-            setTimeout(() => {
-              copyClsBtn.innerHTML = orig;
-              if (typeof lucide !== "undefined") lucide.createIcons();
-            }, 1800);
-          } else {
-            showToast(`Link: ${linkStr}`, "info");
-          }
-        });
-      }
 
       document.querySelectorAll(".status-tab-btn").forEach(btn => {
         const active = btn.dataset.statusFilter === state.homeStatusFilter;
@@ -2309,6 +2238,85 @@
 
     // ==================== EVENTS ====================
     function initEvents() {
+      const srch = document.getElementById("home-search-input");
+      if (srch) {
+        srch.addEventListener("input", e => {
+          state.homeSearchQuery = e.target.value;
+          renderHome();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      }
+
+      document.querySelectorAll(".class-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeClassPage = btn.dataset.classPage;
+          try {
+            const url = new URL(window.location.href);
+            if (state.activeClassPage === "all") url.searchParams.delete("class");
+            else url.searchParams.set("class", state.activeClassPage.replace("Class ", ""));
+            window.history.replaceState({}, "", url.toString());
+          } catch (e) {}
+          renderHome();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      });
+
+      const backAllBtn = document.getElementById("back-all-classes-btn");
+      if (backAllBtn) {
+        backAllBtn.addEventListener("click", () => {
+          state.activeClassPage = "all";
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("class");
+            window.history.replaceState({}, "", url.toString());
+          } catch (e) {}
+          renderHome();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      }
+
+      const copyClsBtn = document.getElementById("copy-class-link-btn");
+      if (copyClsBtn) {
+        copyClsBtn.addEventListener("click", async () => {
+          const clsNum = state.activeClassPage.replace("Class ", "");
+          const url = new URL(window.location.href);
+          url.searchParams.set("class", clsNum);
+          const linkStr = url.toString();
+          let copied = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(linkStr);
+              copied = true;
+            }
+          } catch (e) {}
+          if (!copied) {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = linkStr;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.focus(); ta.select();
+              copied = document.execCommand("copy");
+              ta.remove();
+            } catch (e) {}
+          }
+          if (copied) {
+            const orig = copyClsBtn.innerHTML;
+            copyClsBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copied!</span>`;
+            if (typeof lucide !== "undefined") lucide.createIcons();
+            showToast(`${state.activeClassPage} link copied!`, "success");
+            setTimeout(() => {
+              copyClsBtn.innerHTML = orig;
+              if (typeof lucide !== "undefined") lucide.createIcons();
+            }, 1800);
+          } else {
+            showToast(`Link: ${linkStr}`, "info");
+          }
+        });
+      }
+
+
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           if (state.activeTab === "taking" && timerInt) {
@@ -2534,7 +2542,7 @@
           renderAll();
           showToast("Admin unlocked!", "success");
         } else {
-          showToast("Wrong PIN! Default is 1234", "error");
+          showToast("Wrong PIN! Please try again.", "error");
         }
       });
       document.getElementById("adm-lock-btn").addEventListener("click", () => { state.adminUnlocked = false; renderAll(); });
@@ -2693,6 +2701,34 @@
     }
 
     // ==================== BOOT ====================
+
+    // Secret Admin Unlock: ?admin=1 OR 5 quick taps on TopperPulse logo
+    window.__tpTestAdminShown = false;
+    function revealAdminEntry(notify = false) {
+      window.__tpTestAdminShown = true;
+      document.querySelectorAll(".admin-entry-btn").forEach(el => el.classList.remove("hidden"));
+      const mg = document.getElementById("mob-nav-grid");
+      if (mg) { mg.classList.remove("grid-cols-3"); mg.classList.add("grid-cols-4"); }
+      if (notify) showToast("Teacher Admin mode unlocked!", "info");
+    }
+    try {
+      if (new URLSearchParams(window.location.search).get("admin") === "1") {
+        revealAdminEntry(false);
+      }
+    } catch (e) {}
+    (function bindSecretLogoTap() {
+      const logo = document.querySelector("header .flex.items-center.gap-2\\.5");
+      let taps = 0, lastTap = 0;
+      if (!logo) return;
+      // Stealth logo: keep default cursor in Student Mode
+      logo.addEventListener("click", () => {
+        const now = Date.now();
+        taps = (now - lastTap < 1200) ? taps + 1 : 1;
+        lastTap = now;
+        if (taps >= 5) { taps = 0; revealAdminEntry(true); }
+      });
+    })();
+
     loadLocal();
     try {
       const qp = new URLSearchParams(window.location.search).get("class");

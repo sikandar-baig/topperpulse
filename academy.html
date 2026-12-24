@@ -71,7 +71,7 @@
         <button data-nav="quiz" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
           <i data-lucide="zap" class="w-4 h-4"></i><span>Live Quiz</span>
         </button>
-        <button data-nav="admin" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
+        <button data-nav="admin" class="hidden nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
           <i data-lucide="shield-check" class="w-4 h-4"></i><span>Admin</span>
         </button>
       </nav>
@@ -211,7 +211,7 @@
         </div>
         <div>
           <h2 class="text-lg font-black text-white">Teacher Admin Panel</h2>
-          <p class="text-xs text-slate-400 mt-1">Enter your PIN to add or edit lectures, notes &amp; links.<br/>(Default PIN: <strong class="text-indigo-300">1234</strong>)</p>
+          <p class="text-xs text-slate-400 mt-1">Enter your PIN to add or edit lectures, notes &amp; links.</p>
         </div>
         <input id="admin-pin-input" type="password" maxlength="8" placeholder="Enter PIN" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-center text-lg font-bold tracking-widest text-white focus:border-indigo-500 focus:outline-none" />
         <button id="admin-unlock-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-colors">
@@ -332,8 +332,8 @@
               <input id="adm-yt-input" type="url" placeholder="https://www.youtube.com/@..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-indigo-300 mb-1">Live Quiz App Link (Netlify URL)</label>
-              <input id="adm-quiz-input" type="url" placeholder="https://your-quiz.netlify.app" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <label class="block text-[11px] font-semibold text-indigo-300 mb-1">Live Quiz App Link (e.g. ./live.html)</label>
+              <input id="adm-quiz-input" type="url" placeholder="./live.html" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-emerald-300 mb-1">Firebase DB URL</label>
@@ -341,7 +341,7 @@
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-amber-300 mb-1">Admin PIN</label>
-              <input id="adm-pin-new" type="text" maxlength="8" placeholder="1234" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <input id="adm-pin-new" type="text" maxlength="8" placeholder="New PIN" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
             </div>
           </div>
           <div class="flex justify-end">
@@ -379,7 +379,7 @@
     <button data-nav="quiz" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold">
       <i data-lucide="zap" class="w-5 h-5"></i><span>Quiz</span>
     </button>
-    <button data-nav="admin" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold">
+    <button data-nav="admin" class="hidden mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold">
       <i data-lucide="shield-check" class="w-5 h-5"></i><span>Admin</span>
     </button>
   </nav>
@@ -403,7 +403,7 @@
             <i data-lucide="youtube" class="w-8 h-8 text-rose-400"></i>
           </div>
           <div class="text-sm sm:text-base font-bold text-white">Sample Chapter Slot</div>
-          <p class="text-xs text-slate-400 max-w-sm">Open the <strong class="text-indigo-300">Admin</strong> tab (PIN: <strong>1234</strong>) to paste your real YouTube lecture link and replace this placeholder.</p>
+          <p class="text-xs text-slate-400 max-w-sm">This lecture video is coming soon. Please check back later!</p>
         </div>
       </div>
       <div id="vm-footer" class="hidden px-4 sm:px-5 py-3 bg-slate-950/90 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -662,11 +662,13 @@
       // Nav states (desktop + mobile)
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.nav === state.activeTab;
-        btn.className = `nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${active ? "bg-indigo-600 text-white shadow" : "text-slate-300 hover:text-white"}`;
+        const isHid = btn.dataset.nav === "admin" && !window.__tpAcadAdminShown;
+        btn.className = `${isHid ? "hidden " : ""}nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${active ? "bg-indigo-600 text-white shadow" : "text-slate-300 hover:text-white"}`;
       });
       document.querySelectorAll(".mnav-btn").forEach(btn => {
         const active = btn.dataset.nav === state.activeTab;
-        btn.className = `mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold ${active ? "text-indigo-400 bg-indigo-500/10" : "text-slate-400"}`;
+        const isHidM = btn.dataset.nav === "admin" && !window.__tpAcadAdminShown;
+        btn.className = `${isHidM ? "hidden " : ""}mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold ${active ? "text-indigo-400 bg-indigo-500/10" : "text-slate-400"}`;
       });
 
       // Views toggle
@@ -972,7 +974,7 @@
           renderAll();
           showToast("Admin unlocked!", "success");
         } else {
-          showToast("Wrong PIN! Default is 1234", "error");
+          showToast("Wrong PIN! Please try again.", "error");
         }
       });
       document.getElementById("admin-lock-btn").addEventListener("click", () => {
@@ -1052,6 +1054,28 @@
     initEvents();
     renderAll();
     autoConnectFirebase();
+
+    // Secret Admin Unlock: ?admin=1 OR 5 quick taps on header logo
+    (function setupAcademySecretAdmin() {
+      window.__tpAcadAdminShown = false;
+      const btns = document.querySelectorAll('[data-nav="admin"]');
+      if (!btns.length) return;
+      const showAll = () => { window.__tpAcadAdminShown = true; btns.forEach(b => b.classList.remove("hidden")); };
+      try {
+        if (new URLSearchParams(window.location.search).get("admin") === "1") showAll();
+      } catch (e) {}
+      const logo = document.querySelector("header .flex.items-center");
+      let taps = 0, lastTap = 0;
+      if (logo) {
+        // Stealth logo: keep default cursor in Student Mode
+        logo.addEventListener("click", () => {
+          const now = Date.now();
+          taps = (now - lastTap < 1200) ? taps + 1 : 1;
+          lastTap = now;
+          if (taps >= 5) { taps = 0; showAll(); }
+        });
+      }
+    })();
   </script>
 </body>
 </html>
