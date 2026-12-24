@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TopperPulse — Live Quiz, Test Series &amp; SST Lectures by Sikandar Baig</title>
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TopperPulse" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='32' font-family='Arial' font-weight='bold' fill='%23fbbf24'%3ETP%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(ellipse at top left, rgba(99,102,241,0.22), transparent 50%),
+        radial-gradient(ellipse at top right, rgba(245,158,11,0.16), transparent 45%),
+        radial-gradient(ellipse at bottom, rgba(16,185,129,0.10), transparent 55%),
+        #070c18;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .card { background: rgba(15, 23, 42, 0.80); border: 1px solid rgba(148, 163, 184, 0.16); backdrop-filter: blur(10px); }
+    .card-hover { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -18px rgba(79,70,229,0.45); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 639px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 glass border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-600 to-amber-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0 font-black text-white text-sm">
+          TP
+        </div>
+        <div class="min-w-0">
+          <div class="font-black text-lg tracking-tight text-white leading-tight truncate">Topper<span class="text-amber-400">Pulse</span></div>
+          <div class="text-[10px] sm:text-[11px] text-slate-400 truncate leading-none">by Sikandar Baig • @Sikandarbaig</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="hdr-yt-btn" href="https://www.youtube.com/@Sikandarbaig" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
+          <i data-lucide="youtube" class="w-4 h-4 text-rose-400"></i>
+          <span class="hidden sm:inline">YouTube</span>
+        </a>
+        <button id="open-admin-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
+          <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span class="hidden sm:inline">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Optional Announcement Banner -->
+  <div id="portal-notice-bar" class="hidden bg-gradient-to-r from-amber-500/20 via-indigo-500/20 to-amber-500/20 border-b border-amber-400/35 px-4 py-2 text-center text-xs font-bold text-amber-200">
+    <span id="portal-notice-text"></span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-10 space-y-8">
+
+    <!-- Hero -->
+    <section class="text-center max-w-2xl mx-auto space-y-3.5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-indigo-200 text-[11px] font-extrabold tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>CBSE &amp; NCERT SOCIAL SCIENCE • CLASS 6 TO 12</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.12]">
+        One Hub for <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-500">TopperPulse</span> Learning
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+        Join live YouTube quizzes, take 24-hour online test series to win <strong class="text-amber-300">Official Certificates</strong>, and watch chapter-wise lectures &amp; PDF notes — all in one place.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+        <a id="hero-yt-btn" href="https://www.youtube.com/@Sikandarbaig" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-lg shadow-rose-500/20 transition-colors">
+          <i data-lucide="play-circle" class="w-4 h-4"></i>
+          <span>Subscribe @Sikandarbaig</span>
+        </a>
+        <a id="hero-tg-btn" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-extrabold flex items-center gap-1.5 transition-colors">
+          <i data-lucide="send" class="w-4 h-4 text-sky-400"></i>
+          <span>Free Notes (Telegram)</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3 Core Platform Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+      <!-- Card 1: TopperPulse Test Series -->
+      <a id="card-link-test" href="#test" class="card card-hover rounded-3xl p-6 flex flex-col justify-between gap-5 border-amber-400/35 bg-gradient-to-br from-amber-500/10 via-slate-900/90 to-slate-950/90 group">
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <span id="live-tests-pill" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-black">24H TEST SERIES</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-black text-white group-hover:text-amber-300 transition-colors">TopperPulse Test</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+              Class 6–12 self-paced MCQ tests. Ongoing, Upcoming &amp; Completed sections, live leaderboard, and <strong class="text-amber-200">Top 3 Royal PNG Certificates</strong>!
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs font-extrabold text-amber-300">
+          <span>Open Test Series</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+        </div>
+      </a>
+
+      <!-- Card 2: TopperPulse Live Quiz -->
+      <a id="card-link-live" href="#live" class="card card-hover rounded-3xl p-6 flex flex-col justify-between gap-5 border-indigo-400/35 bg-gradient-to-br from-indigo-500/15 via-slate-900/90 to-slate-950/90 group">
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300">
+              <i data-lucide="zap" class="w-6 h-6"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-300 text-[10px] font-black inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>LIVE CLASS
+            </span>
+          </div>
+          <div>
+            <h2 class="text-xl font-black text-white group-hover:text-indigo-300 transition-colors">Live Quiz Arena</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+              Join our YouTube live quiz sessions with a room code. Real-time leaderboard, fast-answer bonus points &amp; instant rank battles!
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs font-extrabold text-indigo-300">
+          <span>Join Live Quiz</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+        </div>
+      </a>
+
+      <!-- Card 3: TopperPulse Academy (Lectures & Notes) -->
+      <a id="card-link-academy" href="#academy" class="card card-hover rounded-3xl p-6 flex flex-col justify-between gap-5 border-emerald-400/35 bg-gradient-to-br from-emerald-500/12 via-slate-900/90 to-slate-950/90 group">
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-[10px] font-black">VIDEO + PDF</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-black text-white group-hover:text-emerald-300 transition-colors">Lectures &amp; Notes</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+              Watch chapter-wise History, Civics, Geography &amp; Economics video lectures, download free PDF notes, and bookmark revision topics.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs font-extrabold text-emerald-300">
+          <span>Watch Lectures</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+        </div>
+      </a>
+    </section>
+
+    <!-- Quick Class Jump (Opens Test Series directly on that Class Page) -->
+    <section class="card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-400"></i>
+            <span>Jump Directly to Your Class</span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Select your class to open its dedicated Test Series page directly.</p>
+        </div>
+      </div>
+      <div id="class-jump-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+    </section>
+
+    <!-- Trust / Educator Strip -->
+    <section class="card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+        <div id="educator-avatar" class="w-14 h-14 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-xl flex items-center justify-center border-2 border-amber-300 overflow-hidden shrink-0">
+          SB
+        </div>
+        <div>
+          <div id="educator-name" class="text-base sm:text-lg font-black text-white">Sikandar Baig</div>
+          <div class="text-xs text-slate-300">Social Science Educator • CBSE &amp; NCERT Classes 6–12 • <span class="text-rose-300 font-bold">@Sikandarbaig</span></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <div class="px-3.5 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+          <div class="font-black text-amber-300 text-sm">Top 3</div>
+          <div class="text-[10px] text-slate-400">Certificates</div>
+        </div>
+        <div class="px-3.5 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+          <div class="font-black text-emerald-300 text-sm">100%</div>
+          <div class="text-[10px] text-slate-400">Free Access</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-5 px-4 text-center text-[11px] text-slate-400">
+    © <span id="yr"></span> <strong class="text-slate-200">TopperPulse</strong> • Guided by <strong class="text-amber-300">Sikandar Baig</strong> (@Sikandarbaig)
+  </footer>
+
+  <!-- Admin Settings Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="card rounded-3xl p-5 sm:p-6 max-w-lg w-full space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
+          <span>Portal Link &amp; Notice Settings</span>
+        </h3>
+        <button id="close-admin-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- PIN Lock -->
+      <div id="adm-lock" class="space-y-3 text-center py-4">
+        <p class="text-xs text-slate-400">Enter Admin PIN (default: <code class="text-amber-300 font-bold">1234</code>)</p>
+        <input id="adm-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-40 mx-auto block text-center tracking-widest px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-base font-black text-white" />
+        <button id="adm-unlock-btn" class="px-6 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Unlock Settings</button>
+      </div>
+
+      <!-- Settings Form -->
+      <div id="adm-form" class="hidden space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">TopperPulse Test URL (or ./test.html)</label>
+          <input id="adm-test-url" type="text" placeholder="./test.html" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Live Quiz URL (or ./live.html)</label>
+          <input id="adm-live-url" type="text" placeholder="./live.html" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Lectures &amp; Notes URL (or ./academy.html)</label>
+          <input id="adm-academy-url" type="text" placeholder="./academy.html" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">YouTube Channel URL</label>
+            <input id="adm-yt-url" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">Telegram Channel URL</label>
+            <input id="adm-tg-url" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+          </div>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3 space-y-2">
+          <label class="flex items-center gap-2 text-amber-300 font-bold cursor-pointer">
+            <input id="adm-notice-on" type="checkbox" class="w-4 h-4 accent-amber-500" />
+            <span>Show Top Announcement Banner</span>
+          </label>
+          <input id="adm-notice-txt" type="text" maxlength="160" placeholder="e.g. 🔥 Live Quiz Tonight 7 PM + New Class 10 Test Live!" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Admin PIN</label>
+          <input id="adm-pin-new" type="text" maxlength="8" class="w-32 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="adm-save-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs">Save &amp; Publish Live</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_FB_CANDIDATES = [
+      "https://topperpulse-default-rtdb.firebaseio.com",
+      "https://topperpulse-default-rtdb.asia-southeast1.firebasedatabase.app",
+      "https://topperpulse-default-rtdb.europe-west1.firebasedatabase.app"
+    ];
+
+    const state = {
+      fbUrl: DEFAULT_FB_CANDIDATES[0],
+      fbConnected: false,
+      adminPin: "1234",
+      adminUnlocked: false,
+      testUrl: "./test.html",
+      liveUrl: "./live.html",
+      academyUrl: "./academy.html",
+      youtubeUrl: "https://www.youtube.com/@Sikandarbaig",
+      telegramUrl: "https://t.me/",
+      noticeOn: false,
+      noticeText: "",
+      teacherName: "Sikandar Baig",
+      teacherPhoto: "",
+      ongoingCount: null
+    };
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toast-box");
+      const el = document.createElement("div");
+      const cls = type === "success" ? "bg-emerald-600 border-emerald-500" : type === "error" ? "bg-rose-600 border-rose-500" : "bg-slate-800 border-slate-700";
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-bold text-white shadow-xl ${cls}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem("tp_portal_cfg", JSON.stringify({
+          adminPin: state.adminPin,
+          testUrl: state.testUrl,
+          liveUrl: state.liveUrl,
+          academyUrl: state.academyUrl,
+          youtubeUrl: state.youtubeUrl,
+          telegramUrl: state.telegramUrl,
+          noticeOn: state.noticeOn,
+          noticeText: state.noticeText
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem("tp_portal_cfg");
+        if (!raw) return;
+        const c = JSON.parse(raw);
+        Object.keys(c).forEach(k => { if (c[k] !== undefined && k in state) state[k] = c[k]; });
+      } catch (e) {}
+    }
+
+    function buildClassUrl(clsNum) {
+      const base = (state.testUrl || "./test.html").trim();
+      const sep = base.includes("?") ? "&" : "?";
+      return `${base}${sep}class=${clsNum}`;
+    }
+
+    function renderPortal() {
+      document.getElementById("yr").textContent = new Date().getFullYear();
+      document.getElementById("card-link-test").href = state.testUrl || "./test.html";
+      document.getElementById("card-link-live").href = state.liveUrl || "./live.html";
+      document.getElementById("card-link-academy").href = state.academyUrl || "./academy.html";
+      document.getElementById("hdr-yt-btn").href = state.youtubeUrl || "https://www.youtube.com/@Sikandarbaig";
+      document.getElementById("hero-yt-btn").href = state.youtubeUrl || "https://www.youtube.com/@Sikandarbaig";
+      document.getElementById("hero-tg-btn").href = state.telegramUrl || "https://t.me/";
+
+      const nBar = document.getElementById("portal-notice-bar");
+      const nTxt = document.getElementById("portal-notice-text");
+      const showN = state.noticeOn && state.noticeText.trim();
+      nBar.classList.toggle("hidden", !showN);
+      if (showN) nTxt.textContent = state.noticeText.trim();
+
+      document.getElementById("educator-name").textContent = state.teacherName || "Sikandar Baig";
+      const av = document.getElementById("educator-avatar");
+      if (state.teacherPhoto) {
+        av.innerHTML = `<img src="${state.teacherPhoto}" alt="Teacher" class="w-full h-full object-cover" />`;
+      } else {
+        const init = (state.teacherName || "Sikandar Baig").split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase() || "SB";
+        av.textContent = init;
+      }
+
+      if (state.ongoingCount !== null && state.ongoingCount > 0) {
+        document.getElementById("live-tests-pill").textContent = `${state.ongoingCount} LIVE NOW`;
+      }
+
+      document.getElementById("class-jump-grid").innerHTML = [6, 7, 8, 9, 10, 11, 12].map(n => `
+        <a href="${buildClassUrl(n)}" class="rounded-2xl bg-slate-950/75 hover:bg-indigo-600/25 border border-slate-800 hover:border-indigo-400/50 p-3 text-center transition-all group">
+          <div class="text-sm font-black text-white group-hover:text-amber-300">Class ${n}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Open Tests →</div>
+        </a>
+      `).join("");
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    async function tryConnectFb() {
+      for (const u of DEFAULT_FB_CANDIDATES) {
+        try {
+          const r = await fetch(`${u}/portal/settings.json`);
+          if (r.ok) {
+            state.fbUrl = u;
+            state.fbConnected = true;
+            const portalData = await r.json();
+            if (portalData && typeof portalData === "object") {
+              if (portalData.testUrl) state.testUrl = portalData.testUrl;
+              if (portalData.liveUrl) state.liveUrl = portalData.liveUrl;
+              if (portalData.academyUrl) state.academyUrl = portalData.academyUrl;
+              if (portalData.youtubeUrl) state.youtubeUrl = portalData.youtubeUrl;
+              if (portalData.telegramUrl) state.telegramUrl = portalData.telegramUrl;
+              if (typeof portalData.noticeOn === "boolean") state.noticeOn = portalData.noticeOn;
+              if (typeof portalData.noticeText === "string") state.noticeText = portalData.noticeText;
+            }
+            // Pull teacher photo/name & live test count from existing Test Series namespace
+            const tsR = await fetch(`${u}/testseries/settings.json`);
+            if (tsR.ok) {
+              const tsSet = await tsR.json();
+              if (tsSet) {
+                if (tsSet.teacherName) state.teacherName = tsSet.teacherName;
+                if (tsSet.teacherPhoto) state.teacherPhoto = tsSet.teacherPhoto;
+              }
+            }
+            const tR = await fetch(`${u}/testseries/tests.json`);
+            if (tR.ok) {
+              const tests = await tR.json();
+              if (Array.isArray(tests)) {
+                const now = Date.now();
+                state.ongoingCount = tests.filter(t => {
+                  const start = Number(t.liveStartTs) || 0;
+                  const end = start + (Number(t.liveDurationHours) || 24) * 3600 * 1000;
+                  return !t.finalized && now >= start && now < end;
+                }).length;
+              }
+            }
+            renderPortal();
+            return;
+          }
+        } catch (e) {}
+      }
+    }
+
+    // Events
+    document.getElementById("open-admin-btn").addEventListener("click", () => {
+      document.getElementById("adm-lock").classList.toggle("hidden", state.adminUnlocked);
+      document.getElementById("adm-form").classList.toggle("hidden", !state.adminUnlocked);
+      document.getElementById("adm-test-url").value = state.testUrl;
+      document.getElementById("adm-live-url").value = state.liveUrl;
+      document.getElementById("adm-academy-url").value = state.academyUrl;
+      document.getElementById("adm-yt-url").value = state.youtubeUrl;
+      document.getElementById("adm-tg-url").value = state.telegramUrl;
+      document.getElementById("adm-notice-on").checked = !!state.noticeOn;
+      document.getElementById("adm-notice-txt").value = state.noticeText;
+      document.getElementById("adm-pin-new").value = state.adminPin;
+      document.getElementById("admin-modal").classList.remove("hidden");
+    });
+
+    document.getElementById("close-admin-modal").addEventListener("click", () => {
+      document.getElementById("admin-modal").classList.add("hidden");
+    });
+
+    document.getElementById("adm-unlock-btn").addEventListener("click", () => {
+      if (document.getElementById("adm-pin-input").value.trim() === state.adminPin) {
+        state.adminUnlocked = true;
+        document.getElementById("adm-pin-input").value = "";
+        document.getElementById("adm-lock").classList.add("hidden");
+        document.getElementById("adm-form").classList.remove("hidden");
+        showToast("Admin unlocked!", "success");
+      } else {
+        showToast("Wrong PIN! Default is 1234", "error");
+      }
+    });
+
+    document.getElementById("adm-save-btn").addEventListener("click", async () => {
+      state.testUrl = document.getElementById("adm-test-url").value.trim() || "./test.html";
+      state.liveUrl = document.getElementById("adm-live-url").value.trim() || "./live.html";
+      state.academyUrl = document.getElementById("adm-academy-url").value.trim() || "./academy.html";
+      state.youtubeUrl = document.getElementById("adm-yt-url").value.trim() || "https://www.youtube.com/@Sikandarbaig";
+      state.telegramUrl = document.getElementById("adm-tg-url").value.trim() || "https://t.me/";
+      state.noticeOn = document.getElementById("adm-notice-on").checked;
+      state.noticeText = document.getElementById("adm-notice-txt").value.trim();
+      const pn = document.getElementById("adm-pin-new").value.trim();
+      if (pn) state.adminPin = pn;
+      saveLocal();
+      renderPortal();
+      if (state.fbConnected) {
+        try {
+          await fetch(`${state.fbUrl}/portal/settings.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              testUrl: state.testUrl,
+              liveUrl: state.liveUrl,
+              academyUrl: state.academyUrl,
+              youtubeUrl: state.youtubeUrl,
+              telegramUrl: state.telegramUrl,
+              noticeOn: state.noticeOn,
+              noticeText: state.noticeText
+            })
+          });
+          showToast("Portal saved & published live!", "success");
+        } catch (e) {
+          showToast("Saved locally (Firebase sync error).", "error");
+        }
+      } else {
+        showToast("Saved locally (connect GitHub/Netlify to sync).", "info");
+      }
+      document.getElementById("admin-modal").classList.add("hidden");
+    });
+
+    loadLocal();
+    renderPortal();
+    tryConnectFb();
+  </script>
+</body>
+</html>

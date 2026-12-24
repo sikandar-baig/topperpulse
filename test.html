@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TopperPulse Test — Anytime Online SST Test Series &amp; Certificates</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TopperPulse Test" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='32' font-family='Arial' font-weight='bold' fill='%23fbbf24'%3ETP%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='32' font-family='Arial' font-weight='bold' fill='%23fbbf24'%3ETP%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .pop-in { animation: popIn 0.24s ease-out forwards; }
+
+    /* Mobile App Ergonomics & Safe Areas */
+    html, body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: max(0.6rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 639px) {
+      input[type="text"], input[type="search"], input[type="number"], input[type="url"], input[type="password"], input[type="datetime-local"], select, textarea {
+        font-size: 16px !important; /* Prevents unwanted iOS auto-zoom */
+      }
+      .mobile-bottom-nav button.active-mob {
+        color: #818cf8;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 sm:top-auto sm:left-auto sm:translate-x-0 sm:bottom-5 sm:right-5 z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none w-[90vw] sm:w-auto max-w-sm"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+          <i data-lucide="award" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-black text-base sm:text-lg tracking-tight text-white leading-tight truncate">TopperPulse <span class="text-amber-400">Test</span></div>
+          <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-400 leading-none">
+            <span id="fb-dot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            <span id="fb-label" class="truncate">Anytime Self-Paced Test Series</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="hidden sm:flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 gap-1 shrink-0">
+        <button data-tab="home" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span>Tests</span>
+        </button>
+        <button data-tab="leaderboard" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Leaderboard</span>
+          <span class="sm:hidden">Ranks</span>
+        </button>
+        <button id="open-attempts-modal-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-sky-300 hover:bg-sky-500/15 flex items-center gap-1.5 transition-all" title="My Test Attempts &amp; Certificates">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          <span class="hidden md:inline">My Attempts</span>
+        </button>
+        <button id="open-verify-modal-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-300 hover:bg-emerald-500/15 flex items-center gap-1.5 transition-all" title="Verify Certificate ID">
+          <i data-lucide="badge-check" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Verify Cert</span>
+        </button>
+        <button data-tab="admin" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Admin</span>
+        </button>
+      </nav>
+      <div class="flex sm:hidden items-center gap-1.5 shrink-0">
+        <button id="mob-top-verify-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold flex items-center gap-1">
+          <i data-lucide="badge-check" class="w-3.5 h-3.5"></i><span>Verify</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Optional Announcement Banner (hidden unless enabled in Admin) -->
+  <div id="top-announcement-bar" class="hidden bg-gradient-to-r from-amber-500/20 via-indigo-500/20 to-amber-500/20 border-b border-amber-400/35 px-4 py-2 text-center text-xs font-bold text-amber-200">
+    <span id="top-announcement-text"></span>
+  </div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-7 pb-24 sm:pb-8">
+
+    <!-- ==================== VIEW: HOME / TESTS ==================== -->
+    <section id="view-home" class="space-y-6">
+      <div class="rounded-3xl bg-gradient-to-r from-indigo-900/80 via-slate-900 to-amber-900/40 border border-indigo-500/25 p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-bold mb-3">
+            <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+            <span>TOP 3 WINNERS GET OFFICIAL CERTIFICATE</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Anytime CBSE SST Online Test Series
+          </h1>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Apne time par test do, turant score &amp; answer key dekho, aur live <strong class="text-white">Leaderboard</strong> par rank banao. <strong class="text-amber-300">Top 3 students</strong> ko instantly downloadable <strong class="text-white">TopperPulse Certificate</strong> milega!
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 mt-4">
+            <a id="home-yt-btn" href="https://www.youtube.com/@Sikandarbaig" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
+              <i data-lucide="youtube" class="w-4 h-4 text-rose-400"></i>
+              <span>@Sikandarbaig</span>
+            </a>
+            <a id="home-tg-btn" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
+              <i data-lucide="send" class="w-4 h-4 text-sky-400"></i>
+              <span>Free Notes (Telegram)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-4 sm:p-5 w-full lg:w-80 shrink-0 space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">How It Works</div>
+          <div class="flex items-start gap-2.5 text-xs text-slate-300">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span>Choose a test below and enter your name &amp; class.</span>
+          </div>
+          <div class="flex items-start gap-2.5 text-xs text-slate-300">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span>Complete the MCQs before the countdown timer ends.</span>
+          </div>
+          <div class="flex items-start gap-2.5 text-xs text-slate-300">
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span>Ranked by <strong>Score</strong> &amp; fastest <strong>Time</strong>. Top 3 unlock PNG Certificates!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Class Pages Bar (6 to 12) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full sm:w-auto snap-x" id="home-class-tabs">
+            <button data-class-page="all" class="class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/20">
+              All Classes <span id="cls-cnt-all" class="ml-1 px-1.5 py-0.5 rounded-md bg-white/20 text-[10px]">0</span>
+            </button>
+            <button data-class-page="Class 6" class="class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
+              Class 6 <span id="cls-cnt-6" class="ml-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-[10px]">0</span>
+            </button>
+            <button data-class-page="Class 7" class="class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
+              Class 7 <span id="cls-cnt-7" class="ml-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-[10px]">0</span>
+            </button>
+            <button data-class-page="Class 8" class="class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
+              Class 8 <span id="cls-cnt-8" class="ml-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-[10px]">0</span>
+            </button>
+            <button data-class-page="Class 9" class="class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
+              Class 9 <span id="cls-cnt-9" class="ml-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-[10px]">0</span>
+            </button>
+            <button data-class-page="Class 10" class="class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
+              Class 10 <span id="cls-cnt-10" class="ml-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-[10px]">0</span>
+            </button>
+            <button data-class-page="Class 11" class="class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
+              Class 11 <span id="cls-cnt-11" class="ml-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-[10px]">0</span>
+            </button>
+            <button data-class-page="Class 12" class="class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
+              Class 12 <span id="cls-cnt-12" class="ml-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-[10px]">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Class Page Banner (shown when a specific class is selected) -->
+        <div id="class-page-banner" class="hidden card rounded-2xl p-4 sm:px-5 flex flex-wrap items-center justify-between gap-3 border-indigo-400/40 bg-gradient-to-r from-indigo-950/60 via-slate-900/80 to-violet-950/60">
+          <div class="space-y-0.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-indigo-300">Dedicated Class Test Page</div>
+            <h2 id="class-page-title" class="text-lg sm:text-xl font-black text-white">Class 10 Test Series</h2>
+            <p id="class-page-sub" class="text-xs text-slate-300">Ongoing, Upcoming &amp; Completed tests for Class 10.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="copy-class-link-btn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center gap-1.5 transition-colors">
+              <i data-lucide="link" class="w-3.5 h-3.5"></i>
+              <span>Copy Class Link</span>
+            </button>
+            <button id="back-all-classes-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
+              All Classes
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Status Tabs & Sections (Ongoing / Upcoming / Completed) -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full sm:w-auto sm:flex-wrap" id="home-status-tabs">
+            <button data-status-filter="all" class="status-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors bg-indigo-600 text-white">
+              All <span id="cnt-all" class="ml-1 px-1.5 py-0.5 rounded-md bg-white/20 text-[10px]">0</span>
+            </button>
+            <button data-status-filter="ongoing" class="status-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors bg-slate-900 border border-slate-700 text-emerald-300 hover:bg-slate-800">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse mr-1"></span>Ongoing <span id="cnt-ongoing" class="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-[10px]">0</span>
+            </button>
+            <button data-status-filter="upcoming" class="status-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors bg-slate-900 border border-slate-700 text-sky-300 hover:bg-slate-800">
+              Upcoming <span id="cnt-upcoming" class="ml-1 px-1.5 py-0.5 rounded-md bg-sky-500/20 text-[10px]">0</span>
+            </button>
+            <button data-status-filter="completed" class="status-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors bg-slate-900 border border-slate-700 text-amber-300 hover:bg-slate-800">
+              Completed <span id="cnt-completed" class="ml-1 px-1.5 py-0.5 rounded-md bg-amber-500/20 text-[10px]">0</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <div class="relative flex-1 sm:w-56">
+              <input id="home-search-input" type="search" placeholder="Search chapter or subject..." class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400 focus:border-indigo-500 focus:outline-none" />
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+            <span id="tests-count-badge" class="text-xs font-bold text-slate-400 whitespace-nowrap">0 Tests</span>
+          </div>
+        </div>
+        <div id="tests-sections" class="space-y-6"></div>
+
+        <!-- All-Time Hall of Fame (Completed Test #1 Toppers) -->
+        <div id="hall-of-fame-box" class="hidden card rounded-3xl p-5 sm:p-6 border-amber-400/35 bg-gradient-to-br from-amber-500/10 via-slate-900/80 to-indigo-950/60 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2">
+              <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i>
+              <span>TopperPulse Hall of Fame</span>
+            </h3>
+            <span class="text-[11px] font-bold text-slate-300">Rank #1 Winners from Completed Tests</span>
+          </div>
+          <div id="hall-of-fame-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ACTIVE TEST ==================== -->
+    <section id="view-taking" class="hidden space-y-4">
+      <div class="card rounded-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="tk-test-title" class="text-sm sm:text-base font-extrabold text-white truncate">Test Title</div>
+          <div id="tk-student-info" class="text-[11px] text-slate-400 font-semibold">Student Name</div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span id="tk-warning-badge" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[11px] font-black">⚠ 0/3</span>
+          <div id="tk-timer-pill" class="px-3.5 py-1.5 rounded-xl bg-indigo-600/20 border border-indigo-400/40 text-indigo-200 font-black text-base flex items-center gap-1.5">
+            <i data-lucide="timer" class="w-4 h-4"></i>
+            <span id="tk-timer-text">10:00</span>
+          </div>
+          <button id="tk-submit-open-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition-colors">
+            Submit Test
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+        <div id="tk-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 card rounded-3xl p-5 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="tk-q-badge" class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-extrabold">Question 1 of 10</span>
+            <span id="tk-q-status" class="text-xs font-semibold text-slate-400">Not Answered</span>
+          </div>
+
+          <h2 id="tk-q-text" class="text-lg sm:text-2xl font-extrabold text-white leading-snug">Question text</h2>
+          <img id="tk-q-image" alt="Question image" class="hidden max-h-60 w-auto max-w-full rounded-2xl border border-slate-700 bg-slate-950/60 object-contain" />
+
+          <div id="tk-options-list" class="space-y-3"></div>
+
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+            <button id="tk-prev-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Previous</span>
+            </button>
+            <button id="tk-clear-btn" class="text-xs text-slate-400 hover:text-rose-300 font-semibold">Clear Choice</button>
+            <button id="tk-next-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5">
+              <span>Next</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Palette -->
+        <div class="lg:col-span-4 card rounded-3xl p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Question Palette</div>
+            <span id="tk-answered-summary" class="text-xs font-bold text-emerald-400">0 / 10</span>
+          </div>
+          <div id="tk-palette" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2"></div>
+          <div class="pt-2 border-t border-slate-800 flex items-center gap-4 text-[11px] text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Answered</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-800 border border-slate-700 inline-block"></span>Pending</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RESULT & ANSWER KEY ==================== -->
+    <section id="view-result" class="hidden space-y-6">
+      <div class="max-w-4xl mx-auto space-y-5">
+        <div class="card rounded-3xl p-6 sm:p-9 text-center space-y-5 relative overflow-hidden">
+          <div id="res-rank-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+            <span id="res-rank-text">Rank #1</span>
+          </div>
+          <div>
+            <h2 id="res-heading" class="text-2xl sm:text-4xl font-black text-white">Awesome Performance!</h2>
+            <p id="res-sub" class="text-sm text-slate-400 mt-1">Test Name</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+              <div class="text-[11px] text-slate-400 font-semibold">Score</div>
+              <div id="res-score" class="text-2xl font-black text-indigo-400 mt-1">0/0</div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+              <div class="text-[11px] text-slate-400 font-semibold">Accuracy</div>
+              <div id="res-accuracy" class="text-2xl font-black text-emerald-400 mt-1">0%</div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+              <div class="text-[11px] text-slate-400 font-semibold">Time Taken</div>
+              <div id="res-time" class="text-2xl font-black text-amber-300 mt-1">0s</div>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+              <div class="text-[11px] text-slate-400 font-semibold">Live Rank</div>
+              <div id="res-rank-num" class="text-2xl font-black text-fuchsia-300 mt-1">#1</div>
+            </div>
+          </div>
+
+          <!-- Certificate Unlock Banner -->
+          <div id="res-cert-banner" class="hidden max-w-xl mx-auto rounded-2xl bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-amber-500/20 border border-amber-400/50 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-left">
+              <div class="font-black text-amber-300 text-sm">🏆 Congratulations! You're in Top 3!</div>
+              <div class="text-xs text-slate-200">Download your official signed TopperPulse Certificate.</div>
+            </div>
+            <button id="res-download-cert-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shrink-0 shadow-lg transition-colors">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download Certificate</span>
+            </button>
+          </div>
+
+          <!-- Certificate Locked Banner (24h Live Window) -->
+          <div id="res-cert-locked-banner" class="hidden max-w-xl mx-auto rounded-2xl bg-indigo-500/10 border border-indigo-400/40 p-4 text-left space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-black text-indigo-300 text-xs sm:text-sm flex items-center gap-1.5">
+                <i data-lucide="lock" class="w-4 h-4 text-amber-400"></i>
+                <span>Provisional Rank — Test Still Live!</span>
+              </div>
+              <span id="res-live-countdown" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-black tabular-nums">--:--:--</span>
+            </div>
+            <div id="res-cert-locked-msg" class="text-xs text-slate-300 leading-relaxed">
+              Leaderboard abhi badalta rahega jaise-jaise aur students test denge. 24 hours complete hone ke baad leaderboard <strong>FINAL</strong> hoga aur tab Top 3 winners apna Certificate download kar payenge!
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button id="res-view-lb-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center gap-1.5">
+              <i data-lucide="trophy" class="w-4 h-4"></i><span>View Leaderboard</span>
+            </button>
+            <button id="res-wa-share-btn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5">
+              <i data-lucide="share-2" class="w-4 h-4"></i><span>Share on WhatsApp</span>
+            </button>
+            <button id="res-home-btn" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+              Back to All Tests
+            </button>
+          </div>
+        </div>
+
+        <!-- Answer Key Review -->
+        <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-black text-white text-base flex items-center gap-2">
+            <i data-lucide="check-check" class="w-5 h-5 text-emerald-400"></i>
+            <span>Detailed Answer Key Review</span>
+          </h3>
+          <div id="res-review-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: LEADERBOARD ==================== -->
+    <section id="view-leaderboard" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+            <i data-lucide="trophy" class="w-6 h-6 text-amber-400"></i>
+            <span>Test Leaderboard &amp; Certificates</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Ranked by highest score, tie-breaker: fastest completion time.</p>
+        </div>
+        <select id="lb-test-select" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white focus:outline-none"></select>
+      </div>
+
+      <!-- Live / Final Status Banner -->
+      <div id="lb-status-banner" class="rounded-2xl border p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+
+      <!-- Top 3 Podium -->
+      <div id="lb-podium-card" class="card rounded-3xl p-6 sm:p-8 text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-extrabold mb-4">
+          <span>TOP 3 CERTIFICATE WINNERS</span>
+        </div>
+        <div id="lb-podium-grid" class="grid grid-cols-3 gap-3 sm:gap-6 items-end max-w-2xl mx-auto pt-4"></div>
+      </div>
+
+      <!-- Full Rankings Table -->
+      <div class="card rounded-3xl p-5 sm:p-6">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                <th class="py-2.5 px-3">Rank</th>
+                <th class="py-2.5 px-3">Student</th>
+                <th class="py-2.5 px-3 hidden sm:table-cell">Class / City</th>
+                <th class="py-2.5 px-3 text-right">Score</th>
+                <th class="py-2.5 px-3 text-right">Time</th>
+                <th class="py-2.5 px-3 text-right">Certificate</th>
+              </tr>
+            </thead>
+            <tbody id="lb-table-body" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ADMIN ==================== -->
+    <section id="view-admin" class="hidden space-y-5">
+      <div id="adm-lock" class="max-w-sm mx-auto card rounded-3xl p-7 text-center space-y-4 mt-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center">
+          <i data-lucide="lock" class="w-7 h-7 text-indigo-400"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-black text-white">Teacher Admin Panel</h2>
+          <p class="text-xs text-slate-400 mt-1">Default PIN: <strong class="text-indigo-300">1234</strong></p>
+        </div>
+        <input id="adm-pin-input" type="password" maxlength="8" placeholder="Enter PIN" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-center text-lg font-bold tracking-widest text-white focus:border-indigo-500 focus:outline-none" />
+        <button id="adm-unlock-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">Unlock Panel</button>
+      </div>
+
+      <div id="adm-panel" class="hidden space-y-5">
+        <div class="card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-black text-white">TopperPulse Test Manager</h2>
+            <p class="text-xs text-slate-400">Import 100-MCQ JSON tests (same format as Live Quiz) and publish live to Firebase.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="adm-publish-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5">
+              <i data-lucide="cloud-upload" class="w-4 h-4"></i><span>Publish All Tests</span>
+            </button>
+            <button id="adm-lock-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">Lock</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Import / Add Test -->
+          <div class="card rounded-3xl p-5 space-y-3.5">
+            <h3 class="font-extrabold text-white text-sm flex items-center gap-2">
+              <i data-lucide="upload" class="w-4 h-4 text-indigo-400"></i>
+              <span>Add / Import New Test (JSON)</span>
+            </h3>
+            <div class="grid grid-cols-3 gap-2">
+              <select id="adm-test-class" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10" selected>Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+              </select>
+              <input id="adm-test-mins" type="number" min="1" max="180" value="15" placeholder="Test mins" title="Test duration in minutes" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white" />
+              <input id="adm-test-live-hrs" type="number" min="1" max="168" value="24" placeholder="Live hrs" title="How many hours test stays live (default 24h)" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-amber-500/40 text-xs font-semibold text-amber-300" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="adm-test-subj" type="text" value="Social Science" placeholder="Subject (e.g. History / Civics)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <input id="adm-test-start-dt" type="datetime-local" title="Optional future start date & time (leave blank to go LIVE immediately)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-sky-500/40 text-xs text-sky-200" />
+            </div>
+            <input id="adm-test-passcode" type="text" maxlength="20" placeholder="Optional Test Passcode (leave blank for open access)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-amber-500/35 text-xs text-amber-200" />
+            <div class="text-[11px] text-slate-400">Leave start time blank to launch in <strong class="text-emerald-300">Ongoing (LIVE 24h)</strong>, or pick a future time to schedule under <strong class="text-sky-300">Upcoming</strong>.</div>
+            <textarea id="adm-test-json" rows="6" placeholder='Paste JSON from Live Quiz (e.g., nationalism_in_india_100_mcqs.json)...' class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-slate-200 focus:border-indigo-500 focus:outline-none"></textarea>
+            <button id="adm-import-test-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Import &amp; Publish Test</button>
+          </div>
+
+          <!-- Manage Existing Tests & Export -->
+          <div class="card rounded-3xl p-5 space-y-3.5">
+            <h3 class="font-extrabold text-white text-sm flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4 text-emerald-400"></i>
+              <span>Manage Tests &amp; Results</span>
+            </h3>
+            <div id="adm-tests-list" class="max-h-60 overflow-y-auto space-y-2 pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="card rounded-3xl p-5 space-y-3.5">
+          <h3 class="font-extrabold text-white text-sm flex items-center gap-2">
+            <i data-lucide="settings" class="w-4 h-4 text-amber-400"></i>
+            <span>Certificate &amp; Channel Settings</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input id="adm-teacher-input" type="text" placeholder="Teacher Name (e.g. Sikandar Baig)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+            <input id="adm-tg-input" type="url" placeholder="Telegram URL" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+            <input id="adm-yt-input" type="url" placeholder="YouTube URL" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+            <input id="adm-pin-new" type="text" maxlength="8" placeholder="Admin PIN" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div class="flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="adm-teacher-photo-preview" class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-sm flex items-center justify-center overflow-hidden border-2 border-amber-400/70 shrink-0">SB</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">Teacher Photo (on Certificate)</div>
+                  <div id="adm-teacher-photo-status" class="text-[11px] text-slate-400 truncate">No photo uploaded yet</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/40 text-indigo-300 text-[11px] font-bold">
+                  Upload
+                  <input id="adm-teacher-photo-file" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="adm-teacher-photo-clear" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-rose-300 text-[11px] font-bold">Remove</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-white">Certificate Design Theme</div>
+                <select id="adm-cert-theme" class="mt-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-amber-300 focus:outline-none">
+                  <option value="royal">Royal Ivory &amp; Gold (New)</option>
+                  <option value="navy">Midnight Navy &amp; Gold</option>
+                  <option value="emerald">Emerald Scholar &amp; Gold</option>
+                </select>
+              </div>
+              <button id="adm-preview-cert-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-amber-300 text-xs font-extrabold shrink-0">Preview Cert</button>
+            </div>
+                      <div class="flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3 md:col-span-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="adm-sig-preview" class="w-28 h-11 rounded-lg bg-white/95 border border-slate-600 flex items-center justify-center overflow-hidden px-1 shrink-0 text-[10px] font-bold text-slate-500">Italic Text</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">Handwritten Signature PNG (Optional)</div>
+                  <div id="adm-sig-status" class="text-[11px] text-slate-400 truncate">Upload transparent signature image for real printed look</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/40 text-indigo-300 text-[11px] font-bold">
+                  Upload
+                  <input id="adm-sig-file" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="adm-sig-clear" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-rose-300 text-[11px] font-bold">Remove</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-slate-950/60 border border-slate-800 rounded-2xl p-3 text-xs">
+            <label class="flex items-center gap-2 text-slate-200 cursor-pointer">
+              <input id="adm-single-attempt" type="checkbox" checked class="w-4 h-4 accent-emerald-500" />
+              <span>Single Attempt Lock</span>
+            </label>
+            <label class="flex items-center gap-2 text-slate-200 cursor-pointer">
+              <input id="adm-tab-guard" type="checkbox" checked class="w-4 h-4 accent-rose-500" />
+              <span>Tab-Switch Guard (3 max)</span>
+            </label>
+            <label class="flex items-center gap-2 text-slate-200 cursor-pointer">
+              <input id="adm-shuffle-qs" type="checkbox" checked class="w-4 h-4 accent-indigo-500" />
+              <span>Shuffle Questions</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400 font-semibold whitespace-nowrap">Neg. Mark:</span>
+              <select id="adm-neg-marking" class="w-full px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-amber-300">
+                <option value="0">0 (Off)</option>
+                <option value="0.25">-0.25</option>
+                <option value="0.5">-0.50</option>
+                <option value="1">-1.00</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-slate-950/60 border border-slate-800 rounded-2xl p-3 text-xs">
+            <label class="flex items-center gap-2 text-amber-300 font-bold cursor-pointer shrink-0">
+              <input id="adm-ann-enabled" type="checkbox" class="w-4 h-4 accent-amber-500" />
+              <span>Show Notice Banner</span>
+            </label>
+            <input id="adm-ann-text" type="text" maxlength="160" placeholder="e.g. 🔥 Sunday Mega Test at 7 PM — Top 3 get Official Certificate!" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <input id="adm-cert-top3-only" type="checkbox" checked class="w-4 h-4 accent-amber-500" />
+              <span>Award Certificates to <strong>Top 3 only</strong> (uncheck to award all participants)</span>
+            </label>
+            <button id="adm-save-settings-btn" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: STUDENT REGISTRATION ==================== -->
+  <div id="reg-modal" class="hidden fixed inset-0 z-40 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="card rounded-3xl p-6 max-w-md w-full space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">Start Self-Paced Test</div>
+          <h3 id="reg-test-title" class="text-lg font-black text-white leading-snug mt-0.5">Test Title</h3>
+        </div>
+        <button id="close-reg-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs text-slate-300 bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2.5">
+        <span id="reg-meta-qs" class="font-bold text-indigo-300">10 MCQs</span>
+        <span>•</span>
+        <span id="reg-meta-time" class="font-bold text-amber-300">10 Mins</span>
+        <span>•</span>
+        <span class="font-bold text-emerald-300">Top 3 Certificate</span>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="reg-name" class="block text-xs font-semibold text-slate-300 mb-1">Full Name (printed on Certificate) *</label>
+          <input id="reg-name" type="text" maxlength="32" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white focus:border-indigo-500 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="reg-class" class="block text-xs font-semibold text-slate-300 mb-1">Class</label>
+            <select id="reg-class" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-white">
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10" selected>Class 10</option>
+            </select>
+          </div>
+          <div>
+            <label for="reg-city" class="block text-xs font-semibold text-slate-300 mb-1">City (optional)</label>
+            <input id="reg-city" type="text" maxlength="20" placeholder="e.g. Kota" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-slate-950/60 border border-slate-800 rounded-xl p-2.5">
+          <div class="flex items-center gap-2.5">
+            <div id="reg-avatar-preview" class="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-xl overflow-hidden">🎓</div>
+            <span class="text-xs text-slate-300 font-semibold">Optional Profile Photo</span>
+          </div>
+          <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-indigo-300 text-xs font-bold">
+            Upload
+            <input id="reg-photo-file" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div id="reg-passcode-wrap" class="hidden">
+        <label for="reg-passcode" class="block text-xs font-semibold text-amber-300 mb-1">🔒 Test Passcode Required *</label>
+        <input id="reg-passcode" type="text" maxlength="20" placeholder="Enter passcode shared by your teacher" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-amber-500/50 text-sm font-bold text-white focus:border-amber-400 focus:outline-none" />
+      </div>
+
+      <button id="reg-start-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-extrabold text-sm shadow-lg transition-all active:scale-95">
+        Start Test Now
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM SUBMIT ==================== -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-40 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card rounded-3xl p-6 max-w-sm w-full space-y-4 text-center">
+      <h3 class="text-lg font-black text-white">Submit Your Test?</h3>
+      <p id="submit-modal-msg" class="text-xs text-slate-300">You have answered 0 of 0 questions.</p>
+      <div class="flex items-center gap-2.5 pt-1">
+        <button id="cancel-submit-btn" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Keep Reviewing</button>
+        <button id="confirm-submit-btn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CERTIFICATE PREVIEW & DOWNLOAD ==================== -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="card rounded-3xl p-4 sm:p-6 max-w-4xl w-full space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+          <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
+          <span>Official TopperPulse Certificate</span>
+        </h3>
+        <button id="close-cert-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-amber-400/40 bg-slate-950">
+        <canvas id="cert-canvas" width="1200" height="850" class="w-full h-auto block"></canvas>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs text-slate-400">Share &amp; tag <strong class="text-rose-300">@Sikandarbaig</strong>! ID: <code id="cert-serial-chip" class="text-amber-300 font-bold">—</code></span>
+        <div class="flex items-center gap-2">
+          <button id="cert-wa-share-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center gap-1.5 shadow-lg">
+            <i data-lucide="share-2" class="w-4 h-4"></i><span>Share Certificate</span>
+          </button>
+          <button id="cert-download-png-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg">
+            <i data-lucide="download" class="w-4 h-4"></i><span>Download PNG</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VERIFY CERTIFICATE ID ==================== -->
+  <div id="verify-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card rounded-3xl p-6 max-w-md w-full space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+          <i data-lucide="badge-check" class="w-5 h-5 text-emerald-400"></i>
+          <span>Verify Certificate</span>
+        </h3>
+        <button id="close-verify-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-400">Enter the Certificate ID printed on the bottom-left (example: <code class="text-amber-300">TP-123456-R1</code>).</p>
+      <div class="flex gap-2">
+        <input id="verify-id-input" type="text" placeholder="TP-XXXXXX-R1" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono font-bold text-white uppercase focus:border-emerald-500 focus:outline-none" />
+        <button id="verify-check-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Verify</button>
+      </div>
+      <div id="verify-result-box" class="hidden rounded-2xl p-4 text-xs space-y-2 border"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MY ATTEMPTS HISTORY ==================== -->
+  <div id="attempts-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="card rounded-3xl p-5 sm:p-6 max-w-2xl w-full space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+          <i data-lucide="history" class="w-5 h-5 text-sky-400"></i>
+          <span>My Test Attempts &amp; Certificates</span>
+        </h3>
+        <button id="close-attempts-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="my-attempts-list" class="max-h-96 overflow-y-auto space-y-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM APP NAVIGATION ==================== -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800/90 px-2 pt-2 pb-safe">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button data-tab="home" class="tab-btn mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold text-slate-400 transition-colors">
+        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+        <span>Tests</span>
+      </button>
+      <button data-tab="leaderboard" class="tab-btn mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold text-slate-400 transition-colors">
+        <i data-lucide="trophy" class="w-5 h-5"></i>
+        <span>Ranks</span>
+      </button>
+      <button id="mob-attempts-btn" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold text-slate-400 hover:text-sky-300 transition-colors">
+        <i data-lucide="history" class="w-5 h-5"></i>
+        <span>Attempts</span>
+      </button>
+      <button data-tab="admin" class="tab-btn mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold text-slate-400 transition-colors">
+        <i data-lucide="shield-check" class="w-5 h-5"></i>
+        <span>Admin</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // ==================== DEFAULT STARTER TESTS ====================
+    const DEFAULT_TESTS = [
+      {
+        id: "test_nationalism_europe",
+        title: "Class 10 History Ch 1: The Rise of Nationalism in Europe",
+        cls: "Class 10",
+        subj: "History",
+        durationMins: 10,
+        questions: [
+          { id: "e1", text: "Who prepared a series of four prints in 1848 visualising 'Democratic and Social Republics'?", options: ["Giuseppe Mazzini", "Frédéric Sorrieu", "Ernst Renan", "Duke Metternich"], correct: 1 },
+          { id: "e2", text: "In which year did the French Revolution begin?", options: ["1776", "1789", "1799", "1804"], correct: 1 },
+          { id: "e3", text: "What is the Civil Code of 1804 commonly known as?", options: ["Vienna Code", "Napoleonic Code", "Frankfurt Code", "Prussian Code"], correct: 1 },
+          { id: "e4", text: "Which customs union was formed in 1834 at the initiative of Prussia?", options: ["Carbonari", "Zollverein", "Young Europe", "Diet of Frankfurt"], correct: 1 },
+          { id: "e5", text: "Who hosted the Congress of Vienna in 1815?", options: ["Otto von Bismarck", "Duke Metternich", "Count Cavour", "Giuseppe Garibaldi"], correct: 1 },
+          { id: "e6", text: "Which treaty of 1832 recognised Greece as an independent nation?", options: ["Treaty of Vienna", "Treaty of Constantinople", "Treaty of Versailles", "Treaty of Frankfurt"], correct: 1 },
+          { id: "e7", text: "Who was the architect of German unification?", options: ["Kaiser William I", "Otto von Bismarck", "Count Cavour", "Giuseppe Mazzini"], correct: 1 },
+          { id: "e8", text: "Who led the volunteer army known as the 'Red Shirts' in Italy?", options: ["Mazzini", "Garibaldi", "Cavour", "Victor Emmanuel II"], correct: 1 },
+          { id: "e9", text: "What is the female allegory representing the French nation?", options: ["Germania", "Marianne", "Britannia", "Liberty"], correct: 1 },
+          { id: "e10", text: "Which region became the most serious source of nationalist tension in Europe after 1871?", options: ["Iberian Peninsula", "The Balkans", "Scandinavia", "British Isles"], correct: 1 }
+        ]
+      },
+      {
+        id: "test_nationalism_india",
+        title: "Class 10 History Ch 2: Nationalism in India",
+        cls: "Class 10",
+        subj: "History",
+        durationMins: 10,
+        questions: [
+          { id: "i1", text: "In which year did Mahatma Gandhi return to India from South Africa?", options: ["1913", "1915", "1917", "1919"], correct: 1 },
+          { id: "i2", text: "In 1917, Gandhi travelled to Champaran (Bihar) to inspire whom?", options: ["Cotton mill workers", "Peasants against the oppressive plantation system", "Railway clerks", "Students"], correct: 1 },
+          { id: "i3", text: "On what date did the Jallianwala Bagh incident take place?", options: ["6 April 1919", "13 April 1919", "10 April 1919", "1 August 1920"], correct: 1 },
+          { id: "i4", text: "Which violent incident in February 1922 led Gandhi to withdraw the Non-Cooperation Movement?", options: ["Jallianwala Bagh", "Chauri Chaura", "Dandi March", "Kakori"], correct: 1 },
+          { id: "i5", text: "Who led the peasant movement in Awadh?", options: ["Alluri Sitaram Raju", "Baba Ramchandra", "Birsa Munda", "Jawaharlal Nehru"], correct: 1 },
+          { id: "i6", text: "Why did Indians boycott the Simon Commission of 1928?", options: ["Salt tax", "It had no Indian member — all were British", "Arrest of Gandhi", "Partition of Bengal"], correct: 1 },
+          { id: "i7", text: "Which Congress session in December 1929 demanded 'Purna Swaraj'?", options: ["Calcutta", "Lahore", "Nagpur", "Madras"], correct: 1 },
+          { id: "i8", text: "How many trusted volunteers accompanied Gandhi on the Salt March?", options: ["52", "78", "108", "150"], correct: 1 },
+          { id: "i9", text: "The Poona Pact of September 1932 was signed between Gandhi and:", options: ["Jawaharlal Nehru", "Dr. B. R. Ambedkar", "Subhas Chandra Bose", "Sardar Patel"], correct: 1 },
+          { id: "i10", text: "Who painted the famous 1905 image of Bharat Mata?", options: ["Raja Ravi Varma", "Abanindranath Tagore", "Bankim Chandra", "Nandalal Bose"], correct: 1 }
+        ]
+      }
+    ];
+
+    const DEFAULT_FB_CANDIDATES = [
+      "https://topperpulse-default-rtdb.firebaseio.com",
+      "https://topperpulse-default-rtdb.asia-southeast1.firebasedatabase.app",
+      "https://topperpulse-default-rtdb.europe-west1.firebasedatabase.app"
+    ];
+
+    // ==================== STATE ====================
+    const state = {
+      activeTab: "home", // home | taking | result | leaderboard | admin
+      teacherName: "Sikandar Baig",
+      teacherPhoto: "",
+      teacherSignature: "",
+      myAttempts: [],
+      certTheme: "royal",
+      telegramUrl: "https://t.me/",
+      youtubeUrl: "https://www.youtube.com/@Sikandarbaig",
+      firebaseUrl: "https://topperpulse-default-rtdb.firebaseio.com",
+      firebaseConnected: false,
+      adminPin: "1234",
+      adminUnlocked: false,
+      certTop3Only: true,
+      singleAttemptLock: true,
+      tabGuardEnabled: true,
+      shuffleQuestions: true,
+      negativeMarking: 0,
+      announcementEnabled: false,
+      announcementText: "",
+      homeSearchQuery: "",
+      tabSwitchWarnings: 0,
+      currentCertMeta: null,
+      tests: JSON.parse(JSON.stringify(DEFAULT_TESTS)),
+      results: {}, // { testId: [ { id, name, cls, city, avatar, score, total, accuracy, timeSec, ts } ] }
+      selectedTestIdForReg: null,
+      activeTest: null,
+      activeStudent: null,
+      answers: {}, // { qIndex: optionIdx }
+      currentQIdx: 0,
+      timeLeftSec: 0,
+      startTimeMs: 0,
+      lastResult: null,
+      activeClassPage: "all", // all | Class 6–12
+      homeStatusFilter: "all",
+      lbTestId: DEFAULT_TESTS[0].id,
+      certFilename: "TopperPulse_Certificate.png",
+      regAvatar: "🎓"
+    };
+
+    let timerInt = null;
+
+    // ==================== HELPERS ====================
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    let _toastTimer = null;
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toast-box");
+      if (!box) return;
+      box.innerHTML = "";
+      if (_toastTimer) clearTimeout(_toastTimer);
+      const el = document.createElement("div");
+      const cls = type === "success" ? "bg-emerald-600 border-emerald-400" : type === "error" ? "bg-rose-600 border-rose-400" : "bg-slate-800 border-slate-600";
+      el.className = `pop-in pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-bold text-white shadow-2xl text-center max-w-full ${cls}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      _toastTimer = setTimeout(() => { if (el.parentNode) el.remove(); }, 2500);
+    }
+
+    function formatTimeMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function renderAvatar(av, sizeCls = "w-7 h-7", txtCls = "text-lg") {
+      if (av && String(av).startsWith("data:image/")) {
+        return `<img src="${av}" alt="avatar" class="${sizeCls} rounded-full object-cover border border-white/20 shrink-0 inline-block" />`;
+      }
+      return `<span class="${txtCls} leading-none inline-flex items-center justify-center shrink-0">${escapeHtml(av || "🎓")}</span>`;
+    }
+
+    function getSortedResults(testId) {
+      const list = Array.isArray(state.results[testId]) ? [...state.results[testId]] : [];
+      return list.sort((a, b) => b.score - a.score || a.timeSec - b.timeSec || a.ts - b.ts);
+    }
+
+    function ensureTestWindow(test) {
+      if (!test) return test;
+      if (!test.liveDurationHours || test.liveDurationHours < 1) test.liveDurationHours = 24;
+      if (!test.liveStartTs) {
+        try {
+          const saved = localStorage.getItem("tp_test_live_" + test.id);
+          if (saved) test.liveStartTs = Number(saved);
+          else {
+            test.liveStartTs = Date.now();
+            localStorage.setItem("tp_test_live_" + test.id, String(test.liveStartTs));
+          }
+        } catch (e) {
+          test.liveStartTs = Date.now();
+        }
+      }
+      return test;
+    }
+
+    function getTestStatus(test) {
+      ensureTestWindow(test);
+      const now = Date.now();
+      const durationHours = Number(test.liveDurationHours) || 24;
+      const startTs = Number(test.liveStartTs) || now;
+      const endTs = startTs + durationHours * 3600 * 1000;
+      const isFinalized = Boolean(test.finalized) || now >= endTs;
+      const isUpcoming = !isFinalized && now < startTs;
+      const isLive = !isFinalized && !isUpcoming;
+      const remainingMs = Math.max(0, endTs - now);
+      const startsInMs = Math.max(0, startTs - now);
+      const status = isFinalized ? "completed" : isUpcoming ? "upcoming" : "ongoing";
+      return { status, isUpcoming, isLive, isFinalized, remainingMs, startsInMs, startTs, endTs, durationHours };
+    }
+
+    function formatRemaining(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+    }
+
+    function formatEndTime(ts) {
+      return new Date(ts).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "numeric", minute: "2-digit" });
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem("tp_test_local_results", JSON.stringify(state.results));
+        localStorage.setItem("tp_test_pin", state.adminPin);
+        localStorage.setItem("tp_test_teacher", state.teacherName);
+        localStorage.setItem("tp_test_teacher_photo", state.teacherPhoto || "");
+        localStorage.setItem("tp_test_teacher_sig", state.teacherSignature || "");
+        localStorage.setItem("tp_test_my_attempts", JSON.stringify(state.myAttempts || []));
+        localStorage.setItem("tp_test_cert_theme", state.certTheme || "royal");
+        localStorage.setItem("tp_test_tg", state.telegramUrl);
+        localStorage.setItem("tp_test_yt", state.youtubeUrl);
+        localStorage.setItem("tp_test_cert_top3", state.certTop3Only ? "1" : "0");
+        localStorage.setItem("tp_test_single_attempt", state.singleAttemptLock ? "1" : "0");
+        localStorage.setItem("tp_test_tab_guard", state.tabGuardEnabled ? "1" : "0");
+        localStorage.setItem("tp_test_shuffle_qs", state.shuffleQuestions ? "1" : "0");
+        localStorage.setItem("tp_test_neg_mark", String(state.negativeMarking || 0));
+        localStorage.setItem("tp_test_ann_on", state.announcementEnabled ? "1" : "0");
+        localStorage.setItem("tp_test_ann_txt", state.announcementText || "");
+      } catch (e) {}
+    }
+
+    function loadLocal() {
+      try {
+        const r = localStorage.getItem("tp_test_local_results");
+        if (r) state.results = JSON.parse(r) || {};
+        const p = localStorage.getItem("tp_test_pin");
+        if (p) state.adminPin = p;
+        const t = localStorage.getItem("tp_test_teacher");
+        if (t) state.teacherName = t;
+        const tp = localStorage.getItem("tp_test_teacher_photo");
+        if (tp) state.teacherPhoto = tp;
+        const tsg = localStorage.getItem("tp_test_teacher_sig");
+        if (tsg) state.teacherSignature = tsg;
+        const ma = localStorage.getItem("tp_test_my_attempts");
+        if (ma) state.myAttempts = JSON.parse(ma) || [];
+        const ct = localStorage.getItem("tp_test_cert_theme");
+        if (ct) state.certTheme = ct;
+        const tg = localStorage.getItem("tp_test_tg");
+        if (tg) state.telegramUrl = tg;
+        const yt = localStorage.getItem("tp_test_yt");
+        if (yt) state.youtubeUrl = yt;
+        const c = localStorage.getItem("tp_test_cert_top3");
+        if (c !== null) state.certTop3Only = c === "1";
+        const sa = localStorage.getItem("tp_test_single_attempt");
+        if (sa !== null) state.singleAttemptLock = sa === "1";
+        const tg2 = localStorage.getItem("tp_test_tab_guard");
+        if (tg2 !== null) state.tabGuardEnabled = tg2 === "1";
+        const sq = localStorage.getItem("tp_test_shuffle_qs");
+        if (sq !== null) state.shuffleQuestions = sq === "1";
+        const nm = localStorage.getItem("tp_test_neg_mark");
+        if (nm !== null) state.negativeMarking = Number(nm) || 0;
+        const ao = localStorage.getItem("tp_test_ann_on");
+        if (ao !== null) state.announcementEnabled = ao === "1";
+        const at = localStorage.getItem("tp_test_ann_txt");
+        if (at !== null) state.announcementText = at;
+      } catch (e) {}
+    }
+
+    // ==================== FIREBASE SYNC ====================
+    async function tryFb(url) {
+      const clean = url.trim().replace(/\/+$/, "");
+      if (!clean.startsWith("https://")) return false;
+      try {
+        const r = await fetch(`${clean}/testseries/ping.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ts: Date.now() })
+        });
+        return r.ok;
+      } catch (e) { return false; }
+    }
+
+    async function autoConnectFb() {
+      for (const u of DEFAULT_FB_CANDIDATES) {
+        if (await tryFb(u)) {
+          state.firebaseUrl = u;
+          state.firebaseConnected = true;
+          await pullAllFromFb();
+          renderAll();
+          return;
+        }
+      }
+      renderAll();
+    }
+
+    async function pullAllFromFb() {
+      if (!state.firebaseConnected) return;
+      try {
+        const r = await fetch(`${state.firebaseUrl}/testseries.json`);
+        if (!r.ok) return;
+        const data = await r.json();
+        if (!data) return;
+        if (data.settings) {
+          if (data.settings.teacherName) state.teacherName = data.settings.teacherName;
+          if (typeof data.settings.teacherPhoto === "string") state.teacherPhoto = data.settings.teacherPhoto;
+          if (typeof data.settings.teacherSignature === "string") state.teacherSignature = data.settings.teacherSignature;
+          if (data.settings.certTheme) state.certTheme = data.settings.certTheme;
+          if (data.settings.telegramUrl) state.telegramUrl = data.settings.telegramUrl;
+          if (data.settings.youtubeUrl) state.youtubeUrl = data.settings.youtubeUrl;
+          if (typeof data.settings.certTop3Only === "boolean") state.certTop3Only = data.settings.certTop3Only;
+          if (typeof data.settings.singleAttemptLock === "boolean") state.singleAttemptLock = data.settings.singleAttemptLock;
+          if (typeof data.settings.tabGuardEnabled === "boolean") state.tabGuardEnabled = data.settings.tabGuardEnabled;
+          if (typeof data.settings.shuffleQuestions === "boolean") state.shuffleQuestions = data.settings.shuffleQuestions;
+          if (typeof data.settings.negativeMarking === "number") state.negativeMarking = data.settings.negativeMarking;
+          if (typeof data.settings.announcementEnabled === "boolean") state.announcementEnabled = data.settings.announcementEnabled;
+          if (typeof data.settings.announcementText === "string") state.announcementText = data.settings.announcementText;
+        }
+        if (Array.isArray(data.tests) && data.tests.length > 0) {
+          state.tests = data.tests;
+          if (!state.tests.find(t => t.id === state.lbTestId)) state.lbTestId = state.tests[0].id;
+        }
+        if (data.results) {
+          const parsed = {};
+          Object.entries(data.results).forEach(([tid, map]) => {
+            if (map && typeof map === "object") parsed[tid] = Object.values(map);
+          });
+          state.results = parsed;
+        }
+      } catch (e) {}
+    }
+
+    async function pushTestsAndSettings() {
+      saveLocal();
+      if (!state.firebaseConnected) {
+        showToast("Saved locally (connect Netlify/Firebase to sync live).", "info");
+        return;
+      }
+      try {
+        await fetch(`${state.firebaseUrl}/testseries/tests.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state.tests)
+        });
+        await fetch(`${state.firebaseUrl}/testseries/settings.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            teacherName: state.teacherName,
+            teacherPhoto: state.teacherPhoto || "",
+            teacherSignature: state.teacherSignature || "",
+            certTheme: state.certTheme || "royal",
+            telegramUrl: state.telegramUrl,
+            youtubeUrl: state.youtubeUrl,
+            certTop3Only: state.certTop3Only,
+            singleAttemptLock: state.singleAttemptLock,
+            tabGuardEnabled: state.tabGuardEnabled,
+            shuffleQuestions: state.shuffleQuestions,
+            negativeMarking: Number(state.negativeMarking) || 0,
+            announcementEnabled: !!state.announcementEnabled,
+            announcementText: state.announcementText || ""
+          })
+        });
+        showToast("Published live to all students!", "success");
+      } catch (e) {
+        showToast("Network error publishing to Firebase.", "error");
+      }
+    }
+
+    async function pushResultToFb(testId, entry) {
+      if (!state.results[testId]) state.results[testId] = [];
+      state.results[testId].push(entry);
+      saveLocal();
+      if (!state.firebaseConnected) return;
+      try {
+        await fetch(`${state.firebaseUrl}/testseries/results/${testId}/${entry.id}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry)
+        });
+      } catch (e) {}
+    }
+
+    // ==================== CERTIFICATE GENERATOR (CANVAS PNG) ====================
+    function getCertPalette() {
+      const theme = state.certTheme || "royal";
+      if (theme === "navy") {
+        return {
+          bg1: "#081226", bg2: "#102142", bg3: "#070f20",
+          ribbon1: "#1e3a8a", ribbon2: "#0f2152",
+          gold: "#eab308", goldLight: "#fde047", goldDark: "#a16207",
+          ink: "#ffffff", inkSub: "#cbd5e1", inkMuted: "#94a3b8",
+          cardBg: "rgba(255,255,255,0.06)", cardBorder: "rgba(234,179,8,0.35)",
+          pattern: "rgba(234,179,8,0.05)", isLight: false
+        };
+      }
+      if (theme === "emerald") {
+        return {
+          bg1: "#06201c", bg2: "#0d352e", bg3: "#051916",
+          ribbon1: "#065f46", ribbon2: "#064e3b",
+          gold: "#d97706", goldLight: "#fcd34d", goldDark: "#92400e",
+          ink: "#ffffff", inkSub: "#d1fae5", inkMuted: "#99d6c6",
+          cardBg: "rgba(255,255,255,0.06)", cardBorder: "rgba(252,211,77,0.38)",
+          pattern: "rgba(252,211,77,0.05)", isLight: false
+        };
+      }
+      // Default: Royal Ivory & Gold (brand new editorial diploma look)
+      return {
+        bg1: "#fffdf6", bg2: "#faf3e0", bg3: "#f5ebd0",
+        ribbon1: "#0f2557", ribbon2: "#1b3a80",
+        gold: "#b8860b", goldLight: "#e5b84b", goldDark: "#7a5804",
+        ink: "#0f172a", inkSub: "#334155", inkMuted: "#64748b",
+        cardBg: "rgba(15,37,87,0.045)", cardBorder: "rgba(184,134,11,0.35)",
+        pattern: "rgba(184,134,11,0.055)", isLight: true
+      };
+    }
+
+    function renderCertificateCanvas(entry, testTitle, rank, teacherImg, sigImg) {
+      const canvas = document.getElementById("cert-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = 1200, H = 850;
+      const p = getCertPalette();
+
+      // Background gradient
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, p.bg1);
+      bg.addColorStop(0.5, p.bg2);
+      bg.addColorStop(1, p.bg3);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle diagonal watermark lines
+      ctx.save();
+      ctx.strokeStyle = p.pattern;
+      ctx.lineWidth = 1.5;
+      for (let i = -H; i < W + H; i += 44) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i - H * 0.65, H);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Royal corner diagonal ribbons (top-left & bottom-right)
+      ctx.save();
+      const rGrad1 = ctx.createLinearGradient(0, 0, 260, 260);
+      rGrad1.addColorStop(0, p.ribbon1);
+      rGrad1.addColorStop(1, p.ribbon2);
+      ctx.fillStyle = rGrad1;
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(250, 0); ctx.lineTo(0, 250); ctx.closePath();
+      ctx.fill();
+
+      // Gold trim stripe on top-left ribbon
+      ctx.strokeStyle = p.goldLight;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(266, 0); ctx.lineTo(0, 266);
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = p.gold;
+      ctx.beginPath();
+      ctx.moveTo(280, 0); ctx.lineTo(0, 280);
+      ctx.stroke();
+
+      // Bottom-right matching corner ribbon
+      ctx.fillStyle = rGrad1;
+      ctx.beginPath();
+      ctx.moveTo(W, H); ctx.lineTo(W - 220, H); ctx.lineTo(W, H - 220); ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = p.goldLight;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(W - 236, H); ctx.lineTo(W, H - 236);
+      ctx.stroke();
+      ctx.restore();
+
+      // Double luxury outer frame
+      ctx.strokeStyle = p.gold;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(30, 30, W - 60, H - 60);
+      ctx.strokeStyle = p.goldLight;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      // Rank Colors & Label
+      const medalColor = rank === 1 ? "#eab308" : rank === 2 ? "#94a3b8" : rank === 3 ? "#d97706" : p.ribbon2;
+      const medalBg = rank === 1 ? "#fef3c7" : rank === 2 ? "#f1f5f9" : rank === 3 ? "#ffedd5" : "#e0e7ff";
+      const rankShort = rank === 1 ? "1ST" : rank === 2 ? "2ND" : rank === 3 ? "3RD" : `#${rank}`;
+      const rankLabel = rank === 1 ? "1ST RANK  •  GOLD MEDALIST" : rank === 2 ? "2ND RANK  •  SILVER MEDALIST" : rank === 3 ? "3RD RANK  •  BRONZE MEDALIST" : `MERIT RANK #${rank}`;
+
+      // Top Brand Pill
+      ctx.textAlign = "center";
+      ctx.fillStyle = p.isLight ? "#0f2557" : "rgba(255,255,255,0.12)";
+      ctx.beginPath();
+      ctx.roundRect(W / 2 - 210, 74, 420, 40, 20);
+      ctx.fill();
+      ctx.fillStyle = p.isLight ? "#fde047" : p.goldLight;
+      ctx.font = "800 17px Inter, sans-serif";
+      ctx.fillText("★  TOPPERPULSE ONLINE TEST SERIES  ★", W / 2, 100);
+
+      // Main Title (classic diploma serif)
+      ctx.fillStyle = p.isLight ? "#0f2557" : p.goldLight;
+      ctx.font = "bold 60px Georgia, serif";
+      ctx.fillText("Certificate of Achievement", W / 2, 186);
+
+      // Decorative gold diamond divider
+      ctx.strokeStyle = p.gold;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(W / 2 - 230, 208); ctx.lineTo(W / 2 - 22, 208); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W / 2 + 22, 208); ctx.lineTo(W / 2 + 230, 208); ctx.stroke();
+      ctx.fillStyle = p.gold;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 199); ctx.lineTo(W / 2 + 10, 208); ctx.lineTo(W / 2, 217); ctx.lineTo(W / 2 - 10, 208);
+      ctx.closePath(); ctx.fill();
+
+      // Rank Badge Pill
+      ctx.fillStyle = p.isLight ? medalBg : "rgba(255,255,255,0.08)";
+      ctx.beginPath();
+      ctx.roundRect(W / 2 - 195, 228, 390, 44, 22);
+      ctx.fill();
+      ctx.strokeStyle = medalColor;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = p.isLight ? (rank === 2 ? "#334155" : "#92400e") : medalColor;
+      ctx.font = "800 18px Inter, sans-serif";
+      ctx.fillText(rankLabel, W / 2, 256);
+
+      // Recipient Intro
+      ctx.fillStyle = p.inkSub;
+      ctx.font = "italic 23px Georgia, serif";
+      ctx.fillText("This certificate is proudly awarded to", W / 2, 326);
+
+      // Student Name
+      const stuName = (entry.name || "Student").trim();
+      ctx.fillStyle = p.ink;
+      const nameSize = stuName.length > 24 ? 48 : 62;
+      ctx.font = `bold ${nameSize}px Georgia, serif`;
+      ctx.fillText(stuName, W / 2, 398);
+
+      // Gold Flourish Underline
+      const uGrad = ctx.createLinearGradient(W / 2 - 280, 0, W / 2 + 280, 0);
+      uGrad.addColorStop(0, "transparent");
+      uGrad.addColorStop(0.2, p.gold);
+      uGrad.addColorStop(0.5, p.goldLight);
+      uGrad.addColorStop(0.8, p.gold);
+      uGrad.addColorStop(1, "transparent");
+      ctx.strokeStyle = uGrad;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 280, 420);
+      ctx.lineTo(W / 2 + 280, 420);
+      ctx.stroke();
+
+      // Achievement Text
+      ctx.fillStyle = p.inkSub;
+      ctx.font = "500 22px Inter, sans-serif";
+      ctx.fillText("for securing outstanding performance in the online test", W / 2, 466);
+
+      ctx.fillStyle = p.isLight ? "#1b3a80" : "#93c5fd";
+      ctx.font = "800 26px Inter, sans-serif";
+      const safeTitle = testTitle.length > 60 ? testTitle.slice(0, 57) + "..." : testTitle;
+      ctx.fillText(safeTitle, W / 2, 508);
+
+      // Stats Strip
+      const statsY = 582;
+      const stats = [
+        ["SCORE", `${entry.score} / ${entry.total}`],
+        ["ACCURACY", `${entry.accuracy}%`],
+        ["TIME", `${entry.timeSec}s`],
+        ["CLASS", entry.cls || "CBSE"]
+      ];
+      stats.forEach(([k, v], i) => {
+        const cx = 255 + i * 230;
+        ctx.fillStyle = p.cardBg;
+        ctx.beginPath();
+        ctx.roundRect(cx - 95, statsY - 36, 190, 74, 14);
+        ctx.fill();
+        ctx.strokeStyle = p.cardBorder;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = p.inkMuted;
+        ctx.font = "800 13px Inter, sans-serif";
+        ctx.fillText(k, cx, statsY - 12);
+        ctx.fillStyle = p.ink;
+        ctx.font = "900 24px Inter, sans-serif";
+        ctx.fillText(v, cx, statsY + 23);
+      });
+
+      // Left Footer: Award Medal Seal + Date + Serial ID
+      const dateStr = new Date(entry.ts || Date.now()).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const serial = "TP-" + String(entry.ts || Date.now()).slice(-6) + `-R${rank}`;
+
+      // Rosette Seal
+      const sx = 148, sy = 716;
+      ctx.save();
+      ctx.fillStyle = medalColor;
+      ctx.beginPath();
+      ctx.moveTo(sx - 20, sy + 20); ctx.lineTo(sx - 34, sy + 72); ctx.lineTo(sx - 12, sy + 58); ctx.lineTo(sx - 2, sy + 74); ctx.lineTo(sx + 6, sy + 24);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(sx + 20, sy + 20); ctx.lineTo(sx + 34, sy + 72); ctx.lineTo(sx + 12, sy + 58); ctx.lineTo(sx + 2, sy + 74); ctx.lineTo(sx - 6, sy + 24);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.arc(sx, sy, 42, 0, Math.PI * 2);
+      ctx.fillStyle = p.isLight ? "#0f2557" : "#0b1120";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = medalColor;
+      ctx.stroke();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = p.goldLight;
+      ctx.beginPath(); ctx.arc(sx, sy, 34, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = p.goldLight;
+      ctx.textAlign = "center";
+      ctx.font = "900 22px Inter, sans-serif";
+      ctx.fillText(rankShort, sx, sy + 2);
+      ctx.font = "700 10px Inter, sans-serif";
+      ctx.fillText("RANK", sx, sy + 18);
+      ctx.restore();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = p.inkMuted;
+      ctx.font = "700 14px Inter, sans-serif";
+      ctx.fillText("DATE ISSUED", 215, 698);
+      ctx.fillStyle = p.ink;
+      ctx.font = "800 20px Inter, sans-serif";
+      ctx.fillText(dateStr, 215, 725);
+      ctx.fillStyle = p.inkMuted;
+      ctx.font = "600 13px Inter, sans-serif";
+      ctx.fillText(`Certificate ID: ${serial}`, 215, 754);
+
+      // Right Footer: Educator Portrait Photo + Signature + Handle
+      const teacherDisplay = state.teacherName || "Sikandar Baig";
+      const initials = teacherDisplay.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase() || "SB";
+
+      // Signature block (handwritten PNG image if uploaded, else italic serif)
+      ctx.textAlign = "right";
+      if (sigImg && sigImg.complete && sigImg.naturalWidth > 0) {
+        const maxW = 210, maxH = 58;
+        const ratio = Math.min(maxW / sigImg.naturalWidth, maxH / sigImg.naturalHeight);
+        const dw = sigImg.naturalWidth * ratio;
+        const dh = sigImg.naturalHeight * ratio;
+        ctx.drawImage(sigImg, W - 245 - dw, 714 - dh, dw, dh);
+      } else {
+        ctx.fillStyle = p.isLight ? "#0f2557" : p.goldLight;
+        ctx.font = "italic bold 31px Georgia, serif";
+        ctx.fillText(teacherDisplay, W - 245, 708);
+      }
+
+      ctx.strokeStyle = p.gold;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(W - 490, 720);
+      ctx.lineTo(W - 245, 720);
+      ctx.stroke();
+
+      ctx.fillStyle = p.inkSub;
+      ctx.font = "700 15px Inter, sans-serif";
+      ctx.fillText("Social Science Educator", W - 245, 744);
+      ctx.fillStyle = p.isLight ? "#be123c" : "#fda4af";
+      ctx.font = "700 14px Inter, sans-serif";
+      ctx.fillText("YouTube: @Sikandarbaig", W - 245, 766);
+
+      // Teacher Photo Circular Frame
+      const px = W - 165, py = 716, pr = 60;
+      ctx.save();
+      // Outer soft shadow halo
+      ctx.beginPath();
+      ctx.arc(px, py, pr + 6, 0, Math.PI * 2);
+      ctx.fillStyle = p.isLight ? "rgba(15,37,87,0.12)" : "rgba(234,179,8,0.22)";
+      ctx.fill();
+
+      // Gold rim
+      ctx.beginPath();
+      ctx.arc(px, py, pr + 3, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold;
+      ctx.fill();
+
+      // Clip circle for image or monogram
+      ctx.beginPath();
+      ctx.arc(px, py, pr - 1, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.save();
+      ctx.clip();
+
+      if (teacherImg && teacherImg.complete && teacherImg.naturalWidth > 0) {
+        const iw = teacherImg.naturalWidth, ih = teacherImg.naturalHeight;
+        const side = Math.min(iw, ih);
+        const sxImg = (iw - side) / 2;
+        const syImg = Math.max(0, (ih - side) * 0.2); // slightly bias up for faces
+        ctx.drawImage(teacherImg, sxImg, syImg, side, side, px - pr, py - pr, pr * 2, pr * 2);
+      } else {
+        const mGrad = ctx.createLinearGradient(px - pr, py - pr, px + pr, py + pr);
+        mGrad.addColorStop(0, "#1e3a8a");
+        mGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = mGrad;
+        ctx.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+        ctx.fillStyle = p.goldLight;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "bold 36px Georgia, serif";
+        ctx.fillText(initials, px, py + 2);
+        ctx.textBaseline = "alphabetic";
+      }
+      ctx.restore();
+
+      // Crisp inner ring
+      ctx.beginPath();
+      ctx.arc(px, py, pr - 1, 0, Math.PI * 2);
+      ctx.strokeStyle = p.goldLight;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Small verified check badge on photo rim
+      ctx.beginPath();
+      ctx.arc(px + 42, py + 42, 13, 0, Math.PI * 2);
+      ctx.fillStyle = "#10b981";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(px + 36, py + 42);
+      ctx.lineTo(px + 40, py + 46);
+      ctx.lineTo(px + 48, py + 37);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function getCertSerial(entry, rank) {
+      return "TP-" + String(entry.ts || Date.now()).slice(-6) + `-R${rank}`;
+    }
+
+    function drawAndOpenCertificate(entry, testTitle, rank) {
+      const serial = getCertSerial(entry, rank);
+      state.currentCertMeta = { entry, testTitle, rank, serial };
+      state.certFilename = `TopperPulse_Rank${rank}_${(entry.name || "Student").replace(/\s+/g, "_")}.png`;
+      const sc = document.getElementById("cert-serial-chip");
+      if (sc) sc.textContent = serial;
+      document.getElementById("cert-modal").classList.remove("hidden");
+      if (typeof lucide !== "undefined") lucide.createIcons();
+
+      const loadOptImg = (src) => new Promise(res => {
+        if (!src || !src.trim()) return res(null);
+        const im = new Image();
+        if (src.startsWith("http")) im.crossOrigin = "anonymous";
+        im.onload = () => res(im);
+        im.onerror = () => res(null);
+        im.src = src;
+      });
+      Promise.all([loadOptImg(state.teacherPhoto), loadOptImg(state.teacherSignature)]).then(([pImg, sImg]) => {
+        renderCertificateCanvas(entry, testTitle, rank, pImg, sImg);
+      });
+    }
+
+    // ==================== TEST FLOW ====================
+    function openRegModal(testId) {
+      const test = state.tests.find(t => t.id === testId);
+      if (!test) return;
+      const st = getTestStatus(test);
+      if (st.isUpcoming) {
+        showToast(`This test starts on ${formatEndTime(st.startTs)}!`, "info");
+        return;
+      }
+      if (st.isFinalized) {
+        state.lbTestId = testId;
+        state.activeTab = "leaderboard";
+        renderAll();
+        showToast("This test has ended! View Final Leaderboard & Certificates.", "info");
+        return;
+      }
+      state.selectedTestIdForReg = testId;
+      document.getElementById("reg-test-title").textContent = test.title;
+      document.getElementById("reg-meta-qs").textContent = `${test.questions.length} MCQs`;
+      document.getElementById("reg-meta-time").textContent = `${test.durationMins} Mins`;
+      const regCls = document.getElementById("reg-class");
+      if (regCls && test.cls) regCls.value = test.cls;
+      const pwWrap = document.getElementById("reg-passcode-wrap");
+      const pwInp = document.getElementById("reg-passcode");
+      if (pwWrap && pwInp) {
+        pwInp.value = "";
+        pwWrap.classList.toggle("hidden", !test.passcode);
+      }
+      document.getElementById("reg-modal").classList.remove("hidden");
+    }
+
+    function startTestSession() {
+      const name = document.getElementById("reg-name").value.trim();
+      if (!name) { showToast("Please enter your full name!", "error"); return; }
+      const test = state.tests.find(t => t.id === state.selectedTestIdForReg);
+      if (!test || !test.questions.length) return;
+      if (test.passcode) {
+        const enteredPw = (document.getElementById("reg-passcode")?.value || "").trim();
+        if (enteredPw !== String(test.passcode).trim()) {
+          showToast("Incorrect test passcode! Check with your teacher.", "error");
+          return;
+        }
+      }
+
+      if (state.singleAttemptLock) {
+        const localDone = (() => { try { return localStorage.getItem("tp_test_attempted_" + test.id) === "1"; } catch (e) { return false; } })();
+        const nameLower = name.toLowerCase();
+        const clsVal = document.getElementById("reg-class").value;
+        const dupRemote = getSortedResults(test.id).some(r => String(r.name || "").trim().toLowerCase() === nameLower && r.cls === clsVal);
+        if (localDone || dupRemote) {
+          showToast("Single Attempt Lock: You have already attempted this test!", "error");
+          return;
+        }
+      }
+
+      const qsCopy = test.questions.map(q => ({ ...q, options: [...q.options] }));
+      if (state.shuffleQuestions) {
+        for (let i = qsCopy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [qsCopy[i], qsCopy[j]] = [qsCopy[j], qsCopy[i]];
+        }
+      }
+
+      state.activeTest = { ...test, questions: qsCopy };
+      state.tabSwitchWarnings = 0;
+      const wb = document.getElementById("tk-warning-badge");
+      if (wb) { wb.classList.add("hidden"); wb.textContent = "⚠ 0/3"; }
+      state.activeStudent = {
+        id: "st_" + Math.random().toString(36).slice(2, 9),
+        name,
+        cls: document.getElementById("reg-class").value,
+        city: document.getElementById("reg-city").value.trim(),
+        avatar: state.regAvatar
+      };
+      state.answers = {};
+      state.currentQIdx = 0;
+      state.timeLeftSec = (test.durationMins || 10) * 60;
+      state.startTimeMs = Date.now();
+      document.getElementById("reg-modal").classList.add("hidden");
+
+      if (timerInt) clearInterval(timerInt);
+      timerInt = setInterval(() => {
+        state.timeLeftSec -= 1;
+        document.getElementById("tk-timer-text").textContent = formatTimeMMSS(state.timeLeftSec);
+        if (state.timeLeftSec <= 60) {
+          document.getElementById("tk-timer-pill").className = "px-3.5 py-1.5 rounded-xl bg-rose-600/25 border border-rose-500 text-rose-200 font-black text-base flex items-center gap-1.5 animate-pulse";
+        }
+        if (state.timeLeftSec <= 0) {
+          finishTest();
+        }
+      }, 1000);
+
+      state.activeTab = "taking";
+      renderAll();
+    }
+
+    async function finishTest() {
+      if (timerInt) { clearInterval(timerInt); timerInt = null; }
+      document.getElementById("submit-modal").classList.add("hidden");
+      const t = state.activeTest;
+      if (!t) return;
+
+      let correctCnt = 0;
+      let wrongCnt = 0;
+      t.questions.forEach((q, idx) => {
+        const picked = state.answers[idx];
+        if (picked === undefined) return;
+        if (picked === q.correct) correctCnt++;
+        else wrongCnt++;
+      });
+      const total = t.questions.length;
+      const neg = Number(state.negativeMarking) || 0;
+      const rawScore = correctCnt - wrongCnt * neg;
+      const score = Math.max(0, Math.round(rawScore * 100) / 100);
+      const accuracy = total ? Math.round((correctCnt / total) * 100) : 0;
+      try { localStorage.setItem("tp_test_attempted_" + t.id, "1"); } catch (e) {}
+      const timeSec = Math.max(1, Math.round((Date.now() - state.startTimeMs) / 1000));
+
+      const entry = {
+        id: state.activeStudent.id,
+        name: state.activeStudent.name,
+        cls: state.activeStudent.cls,
+        city: state.activeStudent.city,
+        avatar: state.activeStudent.avatar,
+        score,
+        total,
+        accuracy,
+        timeSec,
+        ts: Date.now()
+      };
+
+      state.myAttempts.unshift({
+        testId: t.id,
+        testTitle: t.title,
+        entryId: entry.id,
+        name: entry.name,
+        cls: entry.cls,
+        score: entry.score,
+        total: entry.total,
+        accuracy: entry.accuracy,
+        timeSec: entry.timeSec,
+        ts: entry.ts
+      });
+      if (state.myAttempts.length > 50) state.myAttempts = state.myAttempts.slice(0, 50);
+      await pushResultToFb(t.id, entry);
+      if (state.firebaseConnected) await pullAllFromFb();
+
+      const sorted = getSortedResults(t.id);
+      const rank = Math.max(1, sorted.findIndex(r => r.id === entry.id) + 1);
+      state.lastResult = { entry, test: t, rank, answers: { ...state.answers } };
+      state.lbTestId = t.id;
+
+      const st = getTestStatus(t);
+      if (rank <= 3 && typeof confetti === "function") {
+        confetti({ particleCount: 110, spread: 80, origin: { y: 0.6 } });
+      }
+      if (!st.isFinalized) {
+        showToast("Submitted! Rank is provisional until the 24h live window ends.", "info");
+      }
+
+      state.activeTab = "result";
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== RENDERERS ====================
+    function renderAnnouncementBanner() {
+      const bar = document.getElementById("top-announcement-bar");
+      const txt = document.getElementById("top-announcement-text");
+      if (!bar || !txt) return;
+      const show = state.announcementEnabled && state.announcementText && state.announcementText.trim();
+      bar.classList.toggle("hidden", !show);
+      if (show) txt.textContent = state.announcementText.trim();
+    }
+
+    function renderAll() {
+      renderAnnouncementBanner();
+      document.getElementById("fb-dot").className = `w-2 h-2 rounded-full inline-block ${state.firebaseConnected ? "bg-emerald-400" : "bg-amber-400"}`;
+      document.getElementById("fb-label").textContent = state.firebaseConnected ? "Live Sync • TopperPulse Firebase" : "Anytime Test Series (Local Preview)";
+      document.getElementById("home-yt-btn").href = state.youtubeUrl || "https://www.youtube.com/@Sikandarbaig";
+      document.getElementById("home-tg-btn").href = state.telegramUrl || "https://t.me/";
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab || (state.activeTab === "taking" && btn.dataset.tab === "home") || (state.activeTab === "result" && btn.dataset.tab === "home");
+        btn.className = `tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${active ? "bg-indigo-600 text-white shadow" : "text-slate-300 hover:text-white"}`;
+      });
+
+      ["home", "taking", "result", "leaderboard", "admin"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", state.activeTab !== v);
+      });
+
+      if (state.activeTab === "home") renderHome();
+      if (state.activeTab === "taking") renderTaking();
+      if (state.activeTab === "result") renderResult();
+      if (state.activeTab === "leaderboard") renderLeaderboard();
+      if (state.activeTab === "admin") renderAdmin();
+
+      const mbn = document.getElementById("mobile-bottom-nav");
+      if (mbn) mbn.classList.toggle("hidden", state.activeTab === "taking");
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function buildTestCard(t) {
+      const attempts = getSortedResults(t.id).length;
+      const st = getTestStatus(t);
+      const statusBadge = st.isFinalized
+        ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black">✓ COMPLETED</span>`
+        : st.isUpcoming
+          ? `<span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[10px] font-black">🕒 UPCOMING</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>ONGOING</span>`;
+      const windowLine = st.isFinalized
+        ? `<div class="text-[11px] font-bold text-amber-300/90">🏆 Final Results &amp; Certificates Unlocked!</div>`
+        : st.isUpcoming
+          ? `<div class="text-[11px] font-semibold text-sky-300/95">Starts in <span data-live-countdown="${t.id}" class="font-black tabular-nums">${formatRemaining(st.startsInMs)}</span> • ${formatEndTime(st.startTs)}</div>`
+          : `<div class="text-[11px] font-semibold text-emerald-300/90">Ends in <span data-live-countdown="${t.id}" class="font-black tabular-nums">${formatRemaining(st.remainingMs)}</span> • ${formatEndTime(st.endTs)}</div>`;
+      const actions = st.isFinalized
+        ? `<button data-view-test-lb="${t.id}" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-colors">View Final Results &amp; Certs</button>`
+        : st.isUpcoming
+          ? `<button disabled class="flex-1 py-2.5 rounded-xl bg-slate-800/80 border border-sky-500/30 text-sky-300/80 text-xs font-bold cursor-not-allowed">Starts Soon (${formatEndTime(st.startTs)})</button>`
+          : `<button data-start-test="${t.id}" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition-colors">Start Test</button>
+             <button data-view-test-lb="${t.id}" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700" title="View Live Leaderboard"><i data-lucide="trophy" class="w-4 h-4"></i></button>`;
+
+      return `
+        <div class="card rounded-3xl p-5 flex flex-col justify-between gap-4 hover:border-indigo-400/50 transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-[10px] font-extrabold">${escapeHtml(t.cls)} • ${escapeHtml(t.subj || "SST")}</span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base font-extrabold text-white leading-snug">${escapeHtml(t.title)}</h3>
+            <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400 font-semibold">
+              <span class="flex items-center gap-1"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-indigo-400"></i>${t.questions.length} MCQs</span>
+              <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i>${t.durationMins} Mins</span>
+              <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5 text-emerald-400"></i>${attempts} Attempt${attempts === 1 ? "" : "s"}</span>
+              ${t.passcode ? `<span class="flex items-center gap-1 text-amber-300 font-bold">🔒 Passcode</span>` : ""}
+            </div>
+            ${windowLine}
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-800/80">${actions}</div>
+        </div>`;
+    }
+
+    function renderHome() {
+      const classKeys = ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"];
+      const elAll = document.getElementById("cls-cnt-all");
+      if (elAll) elAll.textContent = state.tests.length;
+      classKeys.forEach(ck => {
+        const num = ck.replace("Class ", "");
+        const el = document.getElementById("cls-cnt-" + num);
+        if (el) el.textContent = state.tests.filter(t => t.cls === ck).length;
+      });
+
+      const srch = document.getElementById("home-search-input");
+      if (srch) {
+        srch.addEventListener("input", e => {
+          state.homeSearchQuery = e.target.value;
+          renderHome();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      }
+
+      document.querySelectorAll(".class-tab-btn").forEach(btn => {
+        const active = btn.dataset.classPage === state.activeClassPage;
+        if (active) {
+          btn.className = "class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/20";
+        } else {
+          btn.className = "class-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800";
+        }
+      });
+
+      const qLower = (state.homeSearchQuery || "").trim().toLowerCase();
+      const classFiltered = state.tests.filter(t => {
+        if (state.activeClassPage !== "all" && t.cls !== state.activeClassPage) return false;
+        if (!qLower) return true;
+        return (t.title || "").toLowerCase().includes(qLower)
+          || (t.subj || "").toLowerCase().includes(qLower)
+          || (t.cls || "").toLowerCase().includes(qLower);
+      });
+
+      const ongoing = [];
+      const upcoming = [];
+      const completed = [];
+      classFiltered.forEach(t => {
+        const st = getTestStatus(t);
+        if (st.status === "ongoing") ongoing.push(t);
+        else if (st.status === "upcoming") upcoming.push(t);
+        else completed.push(t);
+      });
+
+      const banner = document.getElementById("class-page-banner");
+      if (banner) {
+        if (state.activeClassPage === "all") {
+          banner.classList.add("hidden");
+        } else {
+          banner.classList.remove("hidden");
+          document.getElementById("class-page-title").textContent = `${state.activeClassPage} SST Test Series`;
+          document.getElementById("class-page-sub").textContent = `${ongoing.length} Ongoing • ${upcoming.length} Upcoming • ${completed.length} Completed`;
+        }
+      }
+
+      document.getElementById("cnt-all").textContent = classFiltered.length;
+      document.getElementById("cnt-ongoing").textContent = ongoing.length;
+      document.getElementById("cnt-upcoming").textContent = upcoming.length;
+      document.getElementById("cnt-completed").textContent = completed.length;
+      document.getElementById("tests-count-badge").textContent = `${classFiltered.length} Test${classFiltered.length === 1 ? "" : "s"}`;
+
+      document.querySelectorAll(".class-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeClassPage = btn.dataset.classPage;
+          try {
+            const url = new URL(window.location.href);
+            if (state.activeClassPage === "all") url.searchParams.delete("class");
+            else url.searchParams.set("class", state.activeClassPage.replace("Class ", ""));
+            window.history.replaceState({}, "", url.toString());
+          } catch (e) {}
+          renderHome();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      });
+
+      const backAllBtn = document.getElementById("back-all-classes-btn");
+      if (backAllBtn) {
+        backAllBtn.addEventListener("click", () => {
+          state.activeClassPage = "all";
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("class");
+            window.history.replaceState({}, "", url.toString());
+          } catch (e) {}
+          renderHome();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      }
+
+      const copyClsBtn = document.getElementById("copy-class-link-btn");
+      if (copyClsBtn) {
+        copyClsBtn.addEventListener("click", async () => {
+          const clsNum = state.activeClassPage.replace("Class ", "");
+          const url = new URL(window.location.href);
+          url.searchParams.set("class", clsNum);
+          const linkStr = url.toString();
+          let copied = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(linkStr);
+              copied = true;
+            }
+          } catch (e) {}
+          if (!copied) {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = linkStr;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.focus(); ta.select();
+              copied = document.execCommand("copy");
+              ta.remove();
+            } catch (e) {}
+          }
+          if (copied) {
+            const orig = copyClsBtn.innerHTML;
+            copyClsBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copied!</span>`;
+            if (typeof lucide !== "undefined") lucide.createIcons();
+            showToast(`${state.activeClassPage} link copied!`, "success");
+            setTimeout(() => {
+              copyClsBtn.innerHTML = orig;
+              if (typeof lucide !== "undefined") lucide.createIcons();
+            }, 1800);
+          } else {
+            showToast(`Link: ${linkStr}`, "info");
+          }
+        });
+      }
+
+      document.querySelectorAll(".status-tab-btn").forEach(btn => {
+        const active = btn.dataset.statusFilter === state.homeStatusFilter;
+        if (active) {
+          btn.className = "status-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors bg-indigo-600 text-white shadow-lg shadow-indigo-500/20";
+        } else {
+          const f = btn.dataset.statusFilter;
+          const color = f === "ongoing" ? "text-emerald-300" : f === "upcoming" ? "text-sky-300" : f === "completed" ? "text-amber-300" : "text-slate-300";
+          btn.className = `status-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors bg-slate-900 border border-slate-700 hover:bg-slate-800 ${color}`;
+        }
+      });
+
+      const sections = [
+        { key: "ongoing", title: "Ongoing Tests (Live 24h)", dot: "bg-emerald-400 animate-pulse", titleCls: "text-emerald-300", empty: "No ongoing tests right now. Check Upcoming or Completed!", items: ongoing },
+        { key: "upcoming", title: "Upcoming Tests", dot: "bg-sky-400", titleCls: "text-sky-300", empty: "No upcoming tests scheduled yet.", items: upcoming },
+        { key: "completed", title: "Completed Tests (Final Results & Certs)", dot: "bg-amber-400", titleCls: "text-amber-300", empty: "No completed tests yet — ongoing tests move here after 24 hours.", items: completed }
+      ];
+
+      const visibleSections = state.homeStatusFilter === "all"
+        ? sections
+        : sections.filter(s => s.key === state.homeStatusFilter);
+
+      document.getElementById("tests-sections").innerHTML = visibleSections.map(sec => `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-black flex items-center gap-2 ${sec.titleCls}">
+              <span class="w-2 h-2 rounded-full ${sec.dot}"></span>
+              <span>${sec.title}</span>
+            </h3>
+            <span class="text-[11px] font-bold text-slate-400">${sec.items.length}</span>
+          </div>
+          ${sec.items.length
+            ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${sec.items.map(buildTestCard).join("")}</div>`
+            : `<div class="rounded-2xl border border-dashed border-slate-800 bg-slate-950/40 px-4 py-5 text-xs text-slate-400 text-center">${sec.empty}</div>`
+          }
+        </div>
+      `).join("");
+
+      // Hall of Fame (Completed Test #1 Winners)
+      const hofBox = document.getElementById("hall-of-fame-box");
+      const hofGrid = document.getElementById("hall-of-fame-grid");
+      if (hofBox && hofGrid) {
+        const winners = state.tests
+          .filter(t => getTestStatus(t).isFinalized)
+          .map(t => {
+            const top = getSortedResults(t.id)[0];
+            return top ? { test: t, top } : null;
+          })
+          .filter(Boolean);
+        if (winners.length) {
+          hofBox.classList.remove("hidden");
+          hofGrid.innerHTML = winners.map(({ test, top }) => `
+            <div class="rounded-2xl bg-slate-950/75 border border-amber-400/30 p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${renderAvatar(top.avatar, "w-11 h-11 border-2 border-amber-400/70", "text-2xl")}
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-white truncate">🥇 ${escapeHtml(top.name)}</div>
+                  <div class="text-[11px] font-bold text-amber-300">${top.score}/${top.total} • ${top.timeSec}s</div>
+                  <div class="text-[10px] text-slate-400 truncate">${escapeHtml(test.title)}</div>
+                </div>
+              </div>
+              <button data-view-test-lb="${test.id}" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 text-[10px] font-black shrink-0">View</button>
+            </div>
+          `).join("");
+        } else {
+          hofBox.classList.add("hidden");
+        }
+      }
+
+      document.querySelectorAll("[data-start-test]").forEach(btn => {
+        btn.addEventListener("click", () => openRegModal(btn.dataset.startTest));
+      });
+      document.querySelectorAll("[data-view-test-lb]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.lbTestId = btn.dataset.viewTestLb;
+          state.activeTab = "leaderboard";
+          renderAll();
+        });
+      });
+    }
+
+    function renderTaking() {
+      const t = state.activeTest;
+      if (!t) return;
+      const q = t.questions[state.currentQIdx];
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / t.questions.length) * 100);
+
+      document.getElementById("tk-test-title").textContent = t.title;
+      document.getElementById("tk-student-info").textContent = `${state.activeStudent.name} • ${state.activeStudent.cls}`;
+      document.getElementById("tk-timer-text").textContent = formatTimeMMSS(state.timeLeftSec);
+      document.getElementById("tk-progress-bar").style.width = `${pct}%`;
+      document.getElementById("tk-q-badge").textContent = `Question ${state.currentQIdx + 1} of ${t.questions.length}`;
+      document.getElementById("tk-answered-summary").textContent = `${answeredCount} / ${t.questions.length}`;
+
+      const picked = state.answers[state.currentQIdx];
+      document.getElementById("tk-q-status").textContent = picked !== undefined ? "Answered" : "Not Answered";
+      document.getElementById("tk-q-status").className = `text-xs font-bold ${picked !== undefined ? "text-emerald-400" : "text-slate-400"}`;
+
+      document.getElementById("tk-q-text").textContent = q.text;
+      const img = document.getElementById("tk-q-image");
+      if (q.imageUrl) { img.src = q.imageUrl; img.classList.remove("hidden"); }
+      else { img.classList.add("hidden"); }
+
+      const labels = ["A", "B", "C", "D"];
+      document.getElementById("tk-options-list").innerHTML = q.options.map((opt, idx) => {
+        const isSel = picked === idx;
+        return `
+          <button data-pick="${idx}" class="w-full p-3.5 sm:p-4 rounded-2xl border text-left flex items-center gap-3 transition-all ${isSel ? "bg-indigo-600/30 border-indigo-400 ring-1 ring-indigo-400 text-white" : "bg-slate-950/60 border-slate-800 hover:border-slate-600 text-slate-200"}">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs shrink-0 ${isSel ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-300"}">${labels[idx]}</span>
+            <span class="text-sm font-semibold leading-snug">${escapeHtml(opt)}</span>
+          </button>`;
+      }).join("");
+
+      document.querySelectorAll("[data-pick]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers[state.currentQIdx] = Number(btn.dataset.pick);
+          renderTaking();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      });
+
+      document.getElementById("tk-prev-btn").disabled = state.currentQIdx === 0;
+      document.getElementById("tk-next-btn").textContent = state.currentQIdx === t.questions.length - 1 ? "Finish & Review" : "Next";
+
+      document.getElementById("tk-palette").innerHTML = t.questions.map((_, i) => {
+        const isAns = state.answers[i] !== undefined;
+        const isCur = i === state.currentQIdx;
+        return `<button data-jump="${i}" class="h-9 rounded-lg text-xs font-extrabold transition-all ${isCur ? "ring-2 ring-white " : ""}${isAns ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}">${i + 1}</button>`;
+      }).join("");
+      document.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.currentQIdx = Number(btn.dataset.jump);
+          renderTaking();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      });
+    }
+
+    function renderResult() {
+      const r = state.lastResult;
+      if (!r) return;
+      const { entry, test, rank, answers } = r;
+      const liveTest = state.tests.find(x => x.id === test.id) || test;
+      const st = getTestStatus(liveTest);
+      const sortedNow = getSortedResults(liveTest.id);
+      const liveRank = Math.max(1, sortedNow.findIndex(x => x.id === entry.id) + 1) || rank;
+      const eligible = !state.certTop3Only || liveRank <= 3;
+
+      document.getElementById("res-rank-text").textContent = st.isFinalized
+        ? (eligible ? `🏆 Final Rank #${liveRank} — Certificate Unlocked!` : `Final Rank #${liveRank}`)
+        : `Provisional Rank #${liveRank} • Test Live`;
+      document.getElementById("res-heading").textContent = entry.accuracy >= 80 ? "Outstanding Performance!" : entry.accuracy >= 50 ? "Great Attempt!" : "Keep Practicing!";
+      document.getElementById("res-sub").textContent = `${entry.name} • ${liveTest.title}`;
+      document.getElementById("res-score").textContent = `${entry.score}/${entry.total}`;
+      document.getElementById("res-accuracy").textContent = `${entry.accuracy}%`;
+      document.getElementById("res-time").textContent = `${entry.timeSec}s`;
+      document.getElementById("res-rank-num").textContent = `#${liveRank}`;
+
+      document.getElementById("res-cert-banner").classList.toggle("hidden", !(st.isFinalized && eligible));
+      document.getElementById("res-cert-locked-banner").classList.toggle("hidden", st.isFinalized);
+      if (!st.isFinalized) {
+        const cdEl = document.getElementById("res-live-countdown");
+        cdEl.setAttribute("data-live-countdown", liveTest.id);
+        cdEl.textContent = formatRemaining(st.remainingMs);
+      }
+
+      const labels = ["A", "B", "C", "D"];
+      document.getElementById("res-review-list").innerHTML = test.questions.map((q, idx) => {
+        const picked = answers[idx];
+        const ok = picked === q.correct;
+        return `
+          <div class="p-4 rounded-2xl border ${ok ? "bg-emerald-500/10 border-emerald-500/30" : "bg-rose-500/10 border-rose-500/30"} space-y-1.5 text-xs sm:text-sm">
+            <div class="font-bold text-white">Q${idx + 1}. ${escapeHtml(q.text)}</div>
+            <div class="text-xs font-semibold ${ok ? "text-emerald-300" : "text-rose-300"}">
+              Your answer: ${picked !== undefined ? `${labels[picked]}) ${escapeHtml(q.options[picked])}` : "Not Answered"}
+            </div>
+            ${!ok ? `<div class="text-xs font-bold text-emerald-300">Correct answer: ${labels[q.correct]}) ${escapeHtml(q.options[q.correct])}</div>` : ""}
+            ${q.explanation ? `<div class="text-xs text-slate-200 bg-slate-950/60 border border-slate-700/70 rounded-xl px-3 py-2 mt-1">💡 <strong>Explanation:</strong> ${escapeHtml(q.explanation)}</div>` : ""}
+          </div>`;
+      }).join("");
+    }
+
+    function renderLeaderboard() {
+      const sel = document.getElementById("lb-test-select");
+      sel.innerHTML = state.tests.map(t => `<option value="${t.id}" ${t.id === state.lbTestId ? "selected" : ""}>${escapeHtml(t.title)}</option>`).join("");
+      const activeTest = state.tests.find(t => t.id === state.lbTestId) || state.tests[0];
+      const sorted = activeTest ? getSortedResults(activeTest.id) : [];
+      const lbSt = activeTest ? getTestStatus(activeTest) : { isFinalized: false, remainingMs: 0, endTs: Date.now() };
+      const bannerEl = document.getElementById("lb-status-banner");
+      if (bannerEl && activeTest) {
+        if (lbSt.isFinalized) {
+          bannerEl.className = "rounded-2xl border border-amber-400/45 bg-amber-500/15 p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2 text-xs";
+          bannerEl.innerHTML = `<div class="font-black text-amber-300 flex items-center gap-2"><i data-lucide="award" class="w-4 h-4"></i><span>FINAL LEADERBOARD — Official Results &amp; Certificates Unlocked!</span></div><span class="text-slate-200 font-semibold">${sorted.length} Total Participant${sorted.length === 1 ? "" : "s"}</span>`;
+        } else {
+          bannerEl.className = "rounded-2xl border border-emerald-400/40 bg-emerald-500/10 p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2 text-xs";
+          bannerEl.innerHTML = `<div class="font-bold text-emerald-300 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>LIVE PROVISIONAL LEADERBOARD — Rankings update as students submit. Certificates unlock after 24h!</span></div><span class="px-2.5 py-1 rounded-full bg-slate-950/70 border border-emerald-400/35 text-emerald-300 font-black tabular-nums">Closes in <span data-live-countdown="${activeTest.id}">${formatRemaining(lbSt.remainingMs)}</span></span>`;
+        }
+      }
+
+      const top3 = [sorted[1], sorted[0], sorted[2]];
+      const heights = ["h-28", "h-36", "h-24"];
+      const cols = ["from-slate-400 to-slate-200 text-slate-950", "from-amber-500 to-yellow-300 text-slate-950", "from-orange-700 to-amber-500 text-white"];
+      const lbls = ["2nd 🥈", "1st 🥇", "3rd 🥉"];
+
+      document.getElementById("lb-podium-grid").innerHTML = top3.map((p, idx) => {
+        if (!p) return `<div class="text-xs text-slate-600 pb-4">Open Slot</div>`;
+        return `
+          <div class="flex flex-col items-center">
+            <div class="mb-1.5">${renderAvatar(p.avatar, "w-12 h-12 sm:w-14 sm:h-14 border-2 border-white/30", "text-3xl")}</div>
+            <div class="font-extrabold text-xs text-white truncate max-w-[110px]">${escapeHtml(p.name)}</div>
+            <div class="text-[11px] font-bold text-indigo-300 mb-2">${p.score}/${p.total} • ${p.timeSec}s</div>
+            <div class="w-full ${heights[idx]} rounded-t-2xl bg-gradient-to-t ${cols[idx]} flex items-start justify-center pt-3 font-black text-sm shadow-xl">${lbls[idx]}</div>
+          </div>`;
+      }).join("");
+
+      const tbody = document.getElementById("lb-table-body");
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-xs">No attempts yet — be the first to take this test and claim Rank #1!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = sorted.map((p, idx) => {
+        const rank = idx + 1;
+        const canCert = !state.certTop3Only || rank <= 3;
+        const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
+        return `
+          <tr>
+            <td class="py-3 px-3 font-black text-slate-200">${medal}</td>
+            <td class="py-3 px-3 font-bold text-white"><div class="flex items-center gap-2">${renderAvatar(p.avatar, "w-7 h-7", "text-lg")}<span>${escapeHtml(p.name)}</span></div></td>
+            <td class="py-3 px-3 text-xs text-slate-400 hidden sm:table-cell">${escapeHtml(p.cls || "")}${p.city ? ` • ${escapeHtml(p.city)}` : ""}</td>
+            <td class="py-3 px-3 text-right font-black text-emerald-400">${p.score}/${p.total}</td>
+            <td class="py-3 px-3 text-right font-semibold text-amber-300">${p.timeSec}s</td>
+            <td class="py-3 px-3 text-right">
+              ${canCert
+                ? (lbSt.isFinalized
+                    ? `<button data-cert-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-300 text-[11px] font-bold">Cert</button>`
+                    : `<button data-cert-locked="1" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 text-[10px] font-bold cursor-pointer">🔒 24h</button>`)
+                : `<span class="text-[11px] text-slate-600">—</span>`}
+            </td>
+          </tr>`;
+      }).join("");
+
+      tbody.querySelectorAll("[data-cert-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.certIdx);
+          drawAndOpenCertificate(sorted[idx], activeTest.title, idx + 1);
+        });
+      });
+      tbody.querySelectorAll("[data-cert-locked]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          showToast("Test is still LIVE! Certificates unlock automatically when the 24-hour window ends.", "info");
+        });
+      });
+    }
+
+    function updateTeacherPhotoPreview() {
+      const prev = document.getElementById("adm-teacher-photo-preview");
+      const status = document.getElementById("adm-teacher-photo-status");
+      const clr = document.getElementById("adm-teacher-photo-clear");
+      if (!prev) return;
+      if (state.teacherPhoto && state.teacherPhoto.trim()) {
+        prev.innerHTML = `<img src="${state.teacherPhoto}" alt="Teacher" class="w-full h-full object-cover" />`;
+        if (status) status.textContent = "Photo added — will appear on certificates";
+        if (clr) clr.classList.remove("hidden");
+      } else {
+        const initials = (state.teacherName || "Sikandar Baig").split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase() || "SB";
+        prev.textContent = initials;
+        if (status) status.textContent = "Upload your photo (JPG/PNG)";
+        if (clr) clr.classList.add("hidden");
+      }
+    }
+
+    function updateTeacherSigPreview() {
+      const prev = document.getElementById("adm-sig-preview");
+      const status = document.getElementById("adm-sig-status");
+      const clr = document.getElementById("adm-sig-clear");
+      if (!prev) return;
+      if (state.teacherSignature && state.teacherSignature.trim()) {
+        prev.innerHTML = `<img src="${state.teacherSignature}" alt="Signature" class="max-h-full max-w-full object-contain" />`;
+        if (status) status.textContent = "Signature uploaded — printed on certificates";
+        if (clr) clr.classList.remove("hidden");
+      } else {
+        prev.textContent = "Italic Text";
+        if (status) status.textContent = "Upload transparent signature PNG (optional)";
+        if (clr) clr.classList.add("hidden");
+      }
+    }
+
+    function renderMyAttempts() {
+      const box = document.getElementById("my-attempts-list");
+      if (!box) return;
+      if (!state.myAttempts || !state.myAttempts.length) {
+        box.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400">You haven't attempted any tests on this device yet. Pick an Ongoing test to get started!</div>`;
+        return;
+      }
+      box.innerHTML = state.myAttempts.map((a, idx) => {
+        const test = state.tests.find(t => t.id === a.testId);
+        const st = test ? getTestStatus(test) : { isFinalized: false };
+        const sorted = getSortedResults(a.testId);
+        const rank = Math.max(1, sorted.findIndex(r => r.id === a.entryId) + 1);
+        const eligible = !state.certTop3Only || rank <= 3;
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-extrabold text-white truncate">${escapeHtml(a.testTitle)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(a.name)} • Score: <strong class="text-emerald-400">${a.score}/${a.total}</strong> (${a.accuracy}%) • Time: ${a.timeSec}s • ${st.isFinalized ? `<strong class="text-amber-300">Final Rank #${rank}</strong>` : `<strong class="text-sky-300">Provisional #${rank}</strong>`}</div>
+            </div>
+            <div class="shrink-0">
+              ${st.isFinalized && eligible
+                ? `<button data-att-cert="${idx}" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px]">View Cert</button>`
+                : st.isFinalized
+                  ? `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-[10px] font-bold">Completed</span>`
+                  : `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">🔒 Live (24h)</span>`}
+            </div>
+          </div>`;
+      }).join("");
+      box.querySelectorAll("[data-att-cert]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const a = state.myAttempts[Number(btn.dataset.attCert)];
+          if (!a) return;
+          const sorted = getSortedResults(a.testId);
+          const rank = Math.max(1, sorted.findIndex(r => r.id === a.entryId) + 1);
+          document.getElementById("attempts-modal").classList.add("hidden");
+          drawAndOpenCertificate(a, a.testTitle, rank);
+        });
+      });
+    }
+
+    function renderAdmin() {
+      document.getElementById("adm-lock").classList.toggle("hidden", state.adminUnlocked);
+      document.getElementById("adm-panel").classList.toggle("hidden", !state.adminUnlocked);
+      if (!state.adminUnlocked) return;
+
+      document.getElementById("adm-teacher-input").value = state.teacherName;
+      document.getElementById("adm-tg-input").value = state.telegramUrl;
+      document.getElementById("adm-yt-input").value = state.youtubeUrl;
+      document.getElementById("adm-pin-new").value = state.adminPin;
+      document.getElementById("adm-cert-top3-only").checked = !!state.certTop3Only;
+      const saEl = document.getElementById("adm-single-attempt");
+      if (saEl) saEl.checked = !!state.singleAttemptLock;
+      const tgEl = document.getElementById("adm-tab-guard");
+      if (tgEl) tgEl.checked = !!state.tabGuardEnabled;
+      const sqEl = document.getElementById("adm-shuffle-qs");
+      if (sqEl) sqEl.checked = !!state.shuffleQuestions;
+      const nmEl = document.getElementById("adm-neg-marking");
+      if (nmEl) nmEl.value = String(state.negativeMarking || 0);
+      const aeEl = document.getElementById("adm-ann-enabled");
+      if (aeEl) aeEl.checked = !!state.announcementEnabled;
+      const atEl = document.getElementById("adm-ann-text");
+      if (atEl) atEl.value = state.announcementText || "";
+      const themeSel = document.getElementById("adm-cert-theme");
+      if (themeSel) themeSel.value = state.certTheme || "royal";
+      updateTeacherPhotoPreview();
+      updateTeacherSigPreview();
+
+      document.getElementById("adm-tests-list").innerHTML = state.tests.map(t => {
+        const count = getSortedResults(t.id).length;
+        const st = getTestStatus(t);
+        const stTxt = st.isFinalized
+          ? `<span class="text-amber-300 font-bold">COMPLETED</span>`
+          : st.isUpcoming
+            ? `<span class="text-sky-300 font-bold">UPCOMING (<span data-live-countdown="${t.id}" class="tabular-nums">${formatRemaining(st.startsInMs)}</span>)</span>`
+            : `<span class="text-emerald-300 font-bold">ONGOING (<span data-live-countdown="${t.id}" class="tabular-nums">${formatRemaining(st.remainingMs)}</span>)</span>`;
+        return `
+          <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-white truncate">${escapeHtml(t.title)}</div>
+                <div class="text-[10px] text-slate-400">${t.questions.length} MCQs • ${t.durationMins} mins • ${count} attempt(s) • ${stTxt}</div>
+              </div>
+              <button data-del-test="${t.id}" class="p-1 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${st.isFinalized
+                ? `<button data-restart-24h="${t.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 font-bold text-[10px]">Restart 24h Live</button>`
+                : st.isUpcoming
+                  ? `<button data-restart-24h="${t.id}" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 font-bold text-[10px]">Start Now (Live 24h)</button>`
+                  : `<button data-finalize-now="${t.id}" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 font-bold text-[10px]">Finalize Now (Unlock Certs)</button>
+                     <button data-restart-24h="${t.id}" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 font-bold text-[10px]">Reset 24h</button>`
+              }
+              <button data-csv-test="${t.id}" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold text-[10px]">CSV</button>
+              <button data-clear-lb="${t.id}" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 font-bold text-[10px]">Clear LB</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      document.querySelectorAll("[data-finalize-now]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const t = state.tests.find(x => x.id === btn.dataset.finalizeNow);
+          if (!t) return;
+          t.finalized = true;
+          await pushTestsAndSettings();
+          renderAll();
+          showToast("Test finalized! Leaderboard is FINAL & Certificates unlocked.", "success");
+        });
+      });
+
+      document.querySelectorAll("[data-restart-24h]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const t = state.tests.find(x => x.id === btn.dataset.restart24h);
+          if (!t) return;
+          t.finalized = false;
+          t.liveStartTs = Date.now();
+          t.liveDurationHours = 24;
+          try { localStorage.setItem("tp_test_live_" + t.id, String(t.liveStartTs)); } catch (e) {}
+          await pushTestsAndSettings();
+          renderAll();
+          showToast("Test restarted — LIVE for fresh 24 hours!", "success");
+        });
+      });
+
+      document.querySelectorAll("[data-csv-test]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tid = btn.dataset.csvTest;
+          const rows = [["Rank", "Name", "Class", "City", "Score", "Total", "Accuracy%", "TimeSec"]];
+          getSortedResults(tid).forEach((p, i) => rows.push([i + 1, `"${p.name}"`, p.cls, `"${p.city || ""}"`, p.score, p.total, p.accuracy, p.timeSec]));
+          const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `topperpulse_${tid}_results.csv`;
+          a.click();
+          showToast("CSV downloaded!", "success");
+        });
+      });
+
+      document.querySelectorAll("[data-clear-lb]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const tid = btn.dataset.clearLb;
+          state.results[tid] = [];
+          saveLocal();
+          if (state.firebaseConnected) {
+            fetch(`${state.firebaseUrl}/testseries/results/${tid}.json`, { method: "DELETE" }).catch(() => {});
+          }
+          renderAdmin();
+          showToast("Leaderboard cleared!", "info");
+        });
+      });
+
+      document.querySelectorAll("[data-del-test]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.tests.length <= 1) { showToast("Keep at least 1 test.", "error"); return; }
+          state.tests = state.tests.filter(t => t.id !== btn.dataset.delTest);
+          renderAdmin();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+          showToast("Test deleted (click Publish All Tests to sync).", "info");
+        });
+      });
+    }
+
+    // ==================== EVENTS ====================
+    function initEvents() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.activeTab === "taking" && timerInt) {
+            showToast("Submit or finish your test first!", "error");
+            return;
+          }
+          state.activeTab = btn.dataset.tab;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".status-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.homeStatusFilter = btn.dataset.statusFilter;
+          renderHome();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      });
+
+      document.getElementById("lb-test-select").addEventListener("change", e => {
+        state.lbTestId = e.target.value;
+        renderLeaderboard();
+        if (typeof lucide !== "undefined") lucide.createIcons();
+      });
+
+      // Registration Modal
+      document.getElementById("close-reg-modal").addEventListener("click", () => document.getElementById("reg-modal").classList.add("hidden"));
+      document.getElementById("reg-photo-file").addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            c.width = 120; c.height = 120;
+            const ctx = c.getContext("2d");
+            const s = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 120, 120);
+            state.regAvatar = c.toDataURL("image/jpeg", 0.72);
+            document.getElementById("reg-avatar-preview").innerHTML = renderAvatar(state.regAvatar, "w-full h-full", "text-xl");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      });
+      document.getElementById("reg-start-btn").addEventListener("click", startTestSession);
+
+      // Taking Controls
+      document.getElementById("tk-prev-btn").addEventListener("click", () => {
+        if (state.currentQIdx > 0) { state.currentQIdx--; renderTaking(); if (typeof lucide !== "undefined") lucide.createIcons(); }
+      });
+      document.getElementById("tk-next-btn").addEventListener("click", () => {
+        if (state.currentQIdx < state.activeTest.questions.length - 1) {
+          state.currentQIdx++; renderTaking(); if (typeof lucide !== "undefined") lucide.createIcons();
+        } else {
+          openSubmitModal();
+        }
+      });
+      document.getElementById("tk-clear-btn").addEventListener("click", () => {
+        delete state.answers[state.currentQIdx];
+        renderTaking();
+      });
+      document.getElementById("tk-submit-open-btn").addEventListener("click", openSubmitModal);
+      document.getElementById("cancel-submit-btn").addEventListener("click", () => document.getElementById("submit-modal").classList.add("hidden"));
+      document.getElementById("confirm-submit-btn").addEventListener("click", finishTest);
+
+      function openSubmitModal() {
+        const cnt = Object.keys(state.answers).length;
+        const tot = state.activeTest.questions.length;
+        document.getElementById("submit-modal-msg").textContent = `You have answered ${cnt} of ${tot} questions. Submit now to see your Rank & Score?`;
+        document.getElementById("submit-modal").classList.remove("hidden");
+      }
+
+      // Result Controls
+      document.getElementById("res-download-cert-btn").addEventListener("click", () => {
+        if (state.lastResult) drawAndOpenCertificate(state.lastResult.entry, state.lastResult.test.title, state.lastResult.rank);
+      });
+      document.getElementById("res-view-lb-btn").addEventListener("click", () => { state.activeTab = "leaderboard"; renderAll(); });
+      document.getElementById("res-home-btn").addEventListener("click", () => { state.activeTab = "home"; renderAll(); });
+
+      // Certificate Modal
+      document.getElementById("close-cert-modal").addEventListener("click", () => document.getElementById("cert-modal").classList.add("hidden"));
+      // WhatsApp Share (Result & Certificate)
+      document.getElementById("res-wa-share-btn").addEventListener("click", () => {
+        if (!state.lastResult) return;
+        const { entry, test, rank } = state.lastResult;
+        const st = getTestStatus(state.tests.find(x => x.id === test.id) || test);
+        const rankStr = st.isFinalized ? `Final Rank #${rank}` : `Provisional Rank #${rank}`;
+        const msg = `🏆 TopperPulse Test Result!\nTest: ${test.title}\nStudent: ${entry.name} (${entry.cls})\nScore: ${entry.score}/${entry.total} (${entry.accuracy}%) • Time: ${entry.timeSec}s\n${rankStr}\nJoin TopperPulse by @Sikandarbaig!`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("cert-wa-share-btn").addEventListener("click", async () => {
+        const m = state.currentCertMeta;
+        if (!m) return;
+        const msg = `🎉 I earned Rank #${m.rank} in "${m.testTitle}" on TopperPulse Test!\nScore: ${m.entry.score}/${m.entry.total} (${m.entry.accuracy}%)\nCertificate ID: ${m.serial}\nTeacher: ${state.teacherName || "Sikandar Baig"} (@Sikandarbaig)`;
+        const canvas = document.getElementById("cert-canvas");
+        const filename = state.certFilename || "TopperPulse_Certificate.png";
+
+        try {
+          const blob = await new Promise((resolve, reject) => {
+            canvas.toBlob(b => (b ? resolve(b) : reject(new Error("Blob failed"))), "image/png");
+          });
+          const file = new File([blob], filename, { type: "image/png" });
+
+          // Native mobile share sheet (attaches actual Certificate PNG + text on Android/iOS!)
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: "TopperPulse Official Certificate",
+              text: msg
+            });
+            showToast("Certificate image shared!", "success");
+            return;
+          }
+
+          // Desktop fallback: auto-download PNG + copy caption + open WhatsApp Web
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+          try { await navigator.clipboard.writeText(msg); } catch (e) {}
+          showToast("Certificate PNG downloaded! Attach it in WhatsApp & paste text.", "success");
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        } catch (err) {
+          if (err && err.name === "AbortError") return; // User closed share sheet
+          // Fallback if browser blocks toBlob (e.g. external CORS image)
+          showToast("Download PNG first (use Upload Photo in Admin for direct image sharing).", "error");
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        }
+      });
+
+      // Verify Certificate Modal
+      document.getElementById("open-verify-modal-btn").addEventListener("click", () => {
+        document.getElementById("verify-result-box").classList.add("hidden");
+        document.getElementById("verify-modal").classList.remove("hidden");
+      });
+      document.getElementById("close-verify-modal").addEventListener("click", () => {
+        document.getElementById("verify-modal").classList.add("hidden");
+      });
+      document.getElementById("verify-check-btn").addEventListener("click", () => {
+        const q = document.getElementById("verify-id-input").value.trim().toUpperCase();
+        const box = document.getElementById("verify-result-box");
+        box.classList.remove("hidden");
+        if (!q) {
+          box.className = "rounded-2xl p-4 text-xs border border-rose-500/40 bg-rose-500/10 text-rose-200";
+          box.textContent = "Please enter a Certificate ID (e.g. TP-123456-R1).";
+          return;
+        }
+        let match = null;
+        for (const t of state.tests) {
+          const st = getTestStatus(t);
+          const sorted = getSortedResults(t.id);
+          for (let i = 0; i < sorted.length; i++) {
+            const p = sorted[i];
+            const rank = i + 1;
+            const id = getCertSerial(p, rank).toUpperCase();
+            if (id === q) {
+              match = { test: t, entry: p, rank, isFinalized: st.isFinalized, serial: id };
+              break;
+            }
+          }
+          if (match) break;
+        }
+        if (!match) {
+          box.className = "rounded-2xl p-4 text-xs border border-rose-500/40 bg-rose-500/10 text-rose-200";
+          box.innerHTML = `<div class="font-black text-rose-300">✕ Certificate Not Found</div><div>No verified certificate matches <strong>${escapeHtml(q)}</strong>. Check the ID and try again.</div>`;
+        } else if (!match.isFinalized) {
+          box.className = "rounded-2xl p-4 text-xs border border-amber-500/40 bg-amber-500/10 text-amber-200";
+          box.innerHTML = `<div class="font-black text-amber-300">⏳ Provisional (Test Still Live)</div><div>${escapeHtml(match.entry.name)} is currently Rank #${match.rank}. Official certificate unlocks after the 24-hour window closes.</div>`;
+        } else {
+          box.className = "rounded-2xl p-4 text-xs border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 space-y-1.5";
+          box.innerHTML = `
+            <div class="font-black text-emerald-300 text-sm">✓ Verified Official Certificate</div>
+            <div><strong>Student:</strong> ${escapeHtml(match.entry.name)} (${escapeHtml(match.entry.cls || "")})</div>
+            <div><strong>Test:</strong> ${escapeHtml(match.test.title)}</div>
+            <div><strong>Rank:</strong> #${match.rank} • <strong>Score:</strong> ${match.entry.score}/${match.entry.total} (${match.entry.accuracy}%) • <strong>Time:</strong> ${match.entry.timeSec}s</div>
+            <div><strong>ID:</strong> <code class="text-amber-300">${match.serial}</code></div>
+            <button id="verify-open-cert-btn" type="button" class="mt-2 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px]">View Certificate PNG</button>
+          `;
+          document.getElementById("verify-open-cert-btn").addEventListener("click", () => {
+            document.getElementById("verify-modal").classList.add("hidden");
+            drawAndOpenCertificate(match.entry, match.test.title, match.rank);
+          });
+        }
+      });
+
+      // Tab-Switch Anti-Cheat Guard
+      document.addEventListener("visibilitychange", () => {
+        if (!state.tabGuardEnabled) return;
+        if (document.hidden && state.activeTab === "taking" && timerInt) {
+          state.tabSwitchWarnings += 1;
+          const wb = document.getElementById("tk-warning-badge");
+          if (wb) {
+            wb.classList.remove("hidden");
+            wb.textContent = `⚠ ${state.tabSwitchWarnings}/3`;
+          }
+          if (state.tabSwitchWarnings >= 3) {
+            showToast("3 tab-switch warnings reached! Test auto-submitted.", "error");
+            finishTest();
+          } else {
+            showToast(`Warning ${state.tabSwitchWarnings}/3: Do not switch tabs during the test!`, "error");
+          }
+        }
+      });
+
+      document.getElementById("cert-download-png-btn").addEventListener("click", () => {
+        const canvas = document.getElementById("cert-canvas");
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = state.certFilename;
+        a.click();
+        showToast("Certificate PNG downloaded!", "success");
+      });
+
+      // Admin Controls
+      document.getElementById("adm-unlock-btn").addEventListener("click", () => {
+        if (document.getElementById("adm-pin-input").value.trim() === state.adminPin) {
+          state.adminUnlocked = true;
+          document.getElementById("adm-pin-input").value = "";
+          renderAll();
+          showToast("Admin unlocked!", "success");
+        } else {
+          showToast("Wrong PIN! Default is 1234", "error");
+        }
+      });
+      document.getElementById("adm-lock-btn").addEventListener("click", () => { state.adminUnlocked = false; renderAll(); });
+      document.getElementById("adm-publish-btn").addEventListener("click", pushTestsAndSettings);
+      document.getElementById("adm-import-test-btn").addEventListener("click", async () => {
+        try {
+          const parsed = JSON.parse(document.getElementById("adm-test-json").value);
+          if (!Array.isArray(parsed.questions) || !parsed.questions.length) throw new Error("Invalid");
+          state.tests.unshift({
+            id: "test_" + Date.now(),
+            title: parsed.quizTitle || "Imported Test",
+            cls: document.getElementById("adm-test-class").value,
+            subj: document.getElementById("adm-test-subj").value.trim() || "SST",
+            durationMins: Math.max(1, Number(document.getElementById("adm-test-mins").value) || 15),
+            liveDurationHours: Math.max(1, Number(document.getElementById("adm-test-live-hrs").value) || 24),
+            liveStartTs: (() => {
+              const dtVal = document.getElementById("adm-test-start-dt").value;
+              const parsedTs = dtVal ? new Date(dtVal).getTime() : NaN;
+              return !isNaN(parsedTs) ? parsedTs : Date.now();
+            })(),
+            passcode: (document.getElementById("adm-test-passcode")?.value || "").trim(),
+            finalized: false,
+            questions: parsed.questions
+          });
+          document.getElementById("adm-test-json").value = "";
+          document.getElementById("adm-test-start-dt").value = "";
+          const pwClr = document.getElementById("adm-test-passcode"); if (pwClr) pwClr.value = "";
+          await pushTestsAndSettings();
+          renderAdmin();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        } catch (e) {
+          showToast("Invalid JSON format! Paste your Live Quiz JSON.", "error");
+        }
+      });
+      document.getElementById("adm-teacher-photo-file").addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            c.width = 240; c.height = 240;
+            const ctx = c.getContext("2d");
+            const s = Math.min(img.width, img.height);
+            const sx = (img.width - s) / 2;
+            const sy = Math.max(0, (img.height - s) * 0.2);
+            ctx.drawImage(img, sx, sy, s, s, 0, 0, 240, 240);
+            state.teacherPhoto = c.toDataURL("image/jpeg", 0.82);
+            updateTeacherPhotoPreview();
+            saveLocal();
+            showToast("Photo ready! Click 'Save Settings' to publish live.", "success");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      });
+
+      const mobVerify = document.getElementById("mob-top-verify-btn");
+      if (mobVerify) mobVerify.addEventListener("click", () => {
+        document.getElementById("verify-result-box").classList.add("hidden");
+        document.getElementById("verify-modal").classList.remove("hidden");
+      });
+      const mobAttempts = document.getElementById("mob-attempts-btn");
+      if (mobAttempts) mobAttempts.addEventListener("click", () => {
+        renderMyAttempts();
+        document.getElementById("attempts-modal").classList.remove("hidden");
+      });
+
+      document.getElementById("open-attempts-modal-btn").addEventListener("click", () => {
+        renderMyAttempts();
+        document.getElementById("attempts-modal").classList.remove("hidden");
+      });
+      document.getElementById("close-attempts-modal").addEventListener("click", () => {
+        document.getElementById("attempts-modal").classList.add("hidden");
+      });
+
+      document.getElementById("adm-sig-file").addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 320, maxH = 110;
+            const r = Math.min(maxW / img.width, maxH / img.height, 1);
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(img.width * r));
+            c.height = Math.max(1, Math.round(img.height * r));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            state.teacherSignature = c.toDataURL("image/png");
+            updateTeacherSigPreview();
+            saveLocal();
+            showToast("Signature ready! Click 'Save Settings' to publish live.", "success");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      });
+
+      document.getElementById("adm-sig-clear").addEventListener("click", () => {
+        state.teacherSignature = "";
+        const inp = document.getElementById("adm-sig-file");
+        if (inp) inp.value = "";
+        updateTeacherSigPreview();
+        saveLocal();
+        showToast("Signature removed (click Save Settings to sync).", "info");
+      });
+
+      document.getElementById("adm-teacher-photo-clear").addEventListener("click", () => {
+        state.teacherPhoto = "";
+        const inp = document.getElementById("adm-teacher-photo-file");
+        if (inp) inp.value = "";
+        updateTeacherPhotoPreview();
+        saveLocal();
+        showToast("Photo removed (click Save Settings to sync).", "info");
+      });
+
+      document.getElementById("adm-cert-theme").addEventListener("change", e => {
+        state.certTheme = e.target.value;
+        saveLocal();
+      });
+
+      document.getElementById("adm-preview-cert-btn").addEventListener("click", () => {
+        const tn = document.getElementById("adm-teacher-input").value.trim();
+        if (tn) state.teacherName = tn;
+        state.certTheme = document.getElementById("adm-cert-theme").value || "royal";
+        const sampleTitle = (state.tests[0] && state.tests[0].title) || "Class 10 History Ch 2: Nationalism in India";
+        drawAndOpenCertificate(
+          { name: "Aarav Sharma", cls: "Class 10", score: 10, total: 10, accuracy: 100, timeSec: 118, ts: Date.now() },
+          sampleTitle,
+          1
+        );
+      });
+
+      document.getElementById("adm-save-settings-btn").addEventListener("click", async () => {
+        const tn = document.getElementById("adm-teacher-input").value.trim();
+        const tg = document.getElementById("adm-tg-input").value.trim();
+        const yt = document.getElementById("adm-yt-input").value.trim();
+        const pn = document.getElementById("adm-pin-new").value.trim();
+        if (tn) state.teacherName = tn;
+        if (tg) state.telegramUrl = tg;
+        if (yt) state.youtubeUrl = yt;
+        if (pn) state.adminPin = pn;
+        state.certTheme = document.getElementById("adm-cert-theme").value || "royal";
+        state.certTop3Only = document.getElementById("adm-cert-top3-only").checked;
+        state.singleAttemptLock = document.getElementById("adm-single-attempt").checked;
+        state.tabGuardEnabled = document.getElementById("adm-tab-guard").checked;
+        state.shuffleQuestions = document.getElementById("adm-shuffle-qs").checked;
+        state.negativeMarking = Number(document.getElementById("adm-neg-marking").value) || 0;
+        state.announcementEnabled = document.getElementById("adm-ann-enabled").checked;
+        state.announcementText = document.getElementById("adm-ann-text").value.trim();
+        await pushTestsAndSettings();
+        renderAll();
+      });
+    }
+
+    // ==================== BOOT ====================
+    loadLocal();
+    try {
+      const qp = new URLSearchParams(window.location.search).get("class");
+      if (qp && ["6", "7", "8", "9", "10", "11", "12"].includes(qp.trim())) {
+        state.activeClassPage = "Class " + qp.trim();
+      }
+    } catch (e) {}
+    initEvents();
+    renderAll();
+    autoConnectFb();
+
+    // Live Ongoing / Upcoming / Completed countdown ticker
+    setInterval(() => {
+      let crossed = false;
+      document.querySelectorAll("[data-live-countdown]").forEach(el => {
+        const tid = el.getAttribute("data-live-countdown");
+        const t = state.tests.find(x => x.id === tid);
+        if (!t) return;
+        const st = getTestStatus(t);
+        if (st.isFinalized) {
+          crossed = true;
+        } else if (st.isUpcoming) {
+          if (st.startsInMs <= 1000) crossed = true;
+          else el.textContent = formatRemaining(st.startsInMs);
+        } else {
+          el.textContent = formatRemaining(st.remainingMs);
+        }
+      });
+      if (crossed && state.activeTab !== "taking") renderAll();
+    }, 1000);
+
+    // Silent 20s Auto-Refresh from Firebase (when not actively taking a test)
+    setInterval(async () => {
+      if (!state.firebaseConnected || state.activeTab === "taking") return;
+      if (document.hidden) return;
+      await pullAllFromFb();
+      if (state.activeTab === "leaderboard") {
+        renderLeaderboard();
+        if (typeof lucide !== "undefined") lucide.createIcons();
+      } else if (state.activeTab === "home") {
+        renderAnnouncementBanner();
+        renderHome();
+        if (typeof lucide !== "undefined") lucide.createIcons();
+      }
+    }, 20000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TopperPulse — Live Interactive Classroom & YouTube Quiz</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .bar-fill {
+      transition: height 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .leaderboard-bar {
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2s ease-in-out infinite;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0">
+          <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <button id="brand-name-btn" title="Click to rename your quiz brand" class="text-left group flex items-center gap-1.5">
+            <span id="brand-name-display" class="font-extrabold text-base sm:text-lg tracking-tight text-white truncate">TopperPulse</span>
+            <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"></i>
+          </button>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-400 leading-none">
+            <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            <span id="connection-label" class="truncate">Demo / Classroom Mode</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Tabs -->
+      <nav class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/70 shrink-0">
+        <button id="tab-host" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow">
+          <i data-lucide="presentation" class="w-4 h-4"></i>
+          <span>Host</span>
+        </button>
+        <button id="tab-student" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white relative">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>Student</span>
+          <span id="student-live-badge" class="hidden w-2 h-2 rounded-full bg-emerald-400 absolute top-1 right-1"></span>
+        </button>
+        <button id="tab-editor" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white">
+          <i data-lucide="list-checks" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Quiz Editor</span>
+          <span class="sm:hidden">Edit</span>
+        </button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="open-live-modal-btn" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">Go Live (Firebase)</span>
+          <span class="md:hidden">Live</span>
+        </button>
+        <button id="sound-toggle-btn" title="Toggle Sound Effects" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors">
+          <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+
+    <!-- ==================== HOST VIEW ==================== -->
+    <section id="view-host" class="space-y-5">
+
+      <!-- HOST STAGE: LOBBY -->
+      <div id="host-lobby" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Left: Room Code Card -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold mb-4">
+                <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                LIVE QUIZ ROOM READY
+              </div>
+              <h1 id="lobby-quiz-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight">Class 10 CBSE SST — Board Booster</h1>
+              <p class="text-slate-400 text-sm mt-1.5">
+                Students open the <strong class="text-slate-200">Student</strong> tab (or your hosted link on their phone) and enter this code:
+              </p>
+
+              <!-- Big Code Box -->
+              <div class="mt-6 bg-slate-950/70 border border-slate-700/80 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Room Code</div>
+                  <div id="room-code-display" class="text-4xl sm:text-5xl font-black tracking-[0.18em] text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-violet-300 to-fuchsia-400 mt-1 select-all">482 915</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="copy-code-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition-colors">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>Copy</span>
+                  </button>
+                  <button id="copy-student-link-btn" class="px-3.5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 border border-emerald-500/40 transition-colors" title="Copy direct student join link">
+                    <i data-lucide="link" class="w-4 h-4"></i>
+                    <span>Join Link</span>
+                  </button>
+                  <button id="new-code-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition-colors" title="Generate New Room Code">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="simulate-students-btn" class="px-3.5 py-2 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 border border-violet-500/35 text-violet-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                  <span>Simulate 8 Students</span>
+                </button>
+                <button id="clear-students-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 text-xs font-semibold transition-colors">
+                  Clear Lobby
+                </button>
+              </div>
+              <button id="start-quiz-btn" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 transition-all active:scale-95">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <span>Start Quiz (<span id="lobby-q-count">5</span> Questions)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Joined Players Lobby -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+                <h2 class="font-bold text-white text-base">Joined Students</h2>
+              </div>
+              <span id="lobby-player-count" class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold">0 Joined</span>
+            </div>
+
+            <div id="lobby-players-grid" class="flex-1 min-h-[210px] max-h-[300px] overflow-y-auto flex flex-wrap content-start gap-2.5 p-1">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="hide-bars-toggle" type="checkbox" class="w-4 h-4 rounded accent-indigo-500" />
+                <span>Hide live poll bars until reveal</span>
+              </label>
+              <button id="quick-test-student-btn" class="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
+                <span>Try as Student</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOST STAGE: ACTIVE QUESTION -->
+      <div id="host-question" class="hidden space-y-5">
+        <!-- Top Status Bar -->
+        <div class="glass-card rounded-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="hq-progress-badge" class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold">Q 1 / 5</span>
+            <span id="hq-room-badge" class="text-xs text-slate-400 font-semibold hidden sm:inline">Room: <strong class="text-slate-200 tracking-wider">482915</strong></span>
+          </div>
+
+          <!-- Countdown Pill -->
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-950/70 border border-slate-700">
+              <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+              <span id="hq-response-count" class="text-sm font-bold text-white">0 / 0</span>
+              <span class="text-xs text-slate-400">answered</span>
+            </div>
+            <div id="hq-timer-pill" class="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-200 font-black text-lg min-w-[82px] justify-center">
+              <i data-lucide="timer" class="w-4 h-4"></i>
+              <span id="hq-timer-value">20</span>s
+            </div>
+          </div>
+
+          <!-- Host Controls -->
+          <div class="flex items-center gap-2">
+            <button id="hq-reveal-btn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+              <span>Reveal Answer</span>
+            </button>
+            <button id="hq-leaderboard-btn" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 transition-colors">
+              <i data-lucide="trophy" class="w-4 h-4"></i>
+              <span>Leaderboard</span>
+            </button>
+            <button id="hq-exit-btn" title="Back to Lobby" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Progress Strip -->
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="hq-timer-bar" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 transition-all duration-1000 ease-linear" style="width: 100%"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+          <h2 id="hq-question-text" class="text-xl sm:text-3xl font-extrabold text-white leading-snug max-w-4xl mx-auto">
+            Question text goes here
+          </h2>
+          <img id="hq-question-image" alt="Question illustration" class="hidden max-h-64 w-auto max-w-full mx-auto mt-4 rounded-2xl border border-slate-700/80 bg-slate-950/60 object-contain shadow-lg" />
+          <p id="hq-reveal-banner" class="hidden mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-sm font-bold">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span id="hq-correct-banner-text">Correct Answer: A</span>
+          </p>
+        </div>
+
+        <!-- Menti-Style Live Animated Vertical Bar Chart + Options -->
+        <div class="glass-card rounded-3xl p-5 sm:p-7">
+          <div id="hq-bars-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-end pt-4">
+            <!-- 4 Option Bars rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- HOST STAGE: LEADERBOARD -->
+      <div id="host-leaderboard" class="hidden space-y-5">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-amber-400">Live Standings</div>
+              <h2 class="text-2xl sm:text-3xl font-black text-white mt-0.5 flex items-center gap-2">
+                <i data-lucide="trophy" class="w-7 h-7 text-amber-400"></i>
+                <span>Leaderboard</span>
+              </h2>
+            </div>
+            <button id="hl-next-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-sm shadow-lg flex items-center gap-2 transition-all active:scale-95">
+              <span id="hl-next-label">Next Question</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div id="hl-list" class="space-y-3">
+            <!-- Ranked rows -->
+          </div>
+        </div>
+      </div>
+
+      <!-- HOST STAGE: FINAL PODIUM -->
+      <div id="host-podium" class="hidden space-y-6">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold mb-3">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            QUIZ COMPLETE — FINAL PODIUM
+          </div>
+          <h2 id="podium-quiz-title" class="text-2xl sm:text-4xl font-black text-white">Congratulations Winners!</h2>
+
+          <!-- 3-Step Podium -->
+          <div id="podium-stage" class="mt-8 grid grid-cols-3 gap-3 sm:gap-6 items-end max-w-2xl mx-auto pt-6">
+            <!-- 2nd, 1st, 3rd rendered dynamically -->
+          </div>
+
+          <!-- Actions -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button id="podium-download-csv-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 transition-colors">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download Results (CSV)</span>
+            </button>
+            <button id="podium-restart-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm flex items-center gap-2 transition-colors">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Play Again</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Full Scoreboard -->
+        <div class="glass-card rounded-3xl p-6 max-w-4xl mx-auto">
+          <h3 class="font-bold text-white text-base mb-4">Complete Student Scoreboard</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-800 text-xs uppercase text-slate-400">
+                  <th class="py-2.5 px-3">Rank</th>
+                  <th class="py-2.5 px-3">Student</th>
+                  <th class="py-2.5 px-3 text-right">Correct</th>
+                  <th class="py-2.5 px-3 text-right">Total Points</th>
+                </tr>
+              </thead>
+              <tbody id="podium-full-table" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDENT VIEW ==================== -->
+    <section id="view-student" class="hidden">
+      <div class="max-w-md mx-auto">
+        <!-- Mobile Phone Frame -->
+        <div class="bg-slate-950 rounded-[2.2rem] p-3 border-4 border-slate-800 shadow-2xl">
+          <div class="bg-slate-900 rounded-[1.7rem] min-h-[560px] flex flex-col overflow-hidden border border-slate-800/80">
+            <!-- Phone Status Bar -->
+            <div class="px-5 py-3 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span id="student-brand-header" class="font-bold text-indigo-400">TopperPulse Student</span>
+              <span id="student-room-pill" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold">Not Joined</span>
+            </div>
+
+            <!-- Student Stage 1: Join Form -->
+            <div id="student-join-screen" class="p-6 flex-1 flex flex-col justify-center space-y-5">
+              <div class="text-center">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 flex items-center justify-center shadow-lg mb-3">
+                  <i data-lucide="smartphone" class="w-7 h-7 text-white"></i>
+                </div>
+                <h2 class="text-xl font-black text-white">Join Live Quiz</h2>
+                <p class="text-xs text-slate-400 mt-1">Enter the 6-digit code shown on teacher's screen</p>
+                <div id="sj-joined-pill" class="hidden mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-extrabold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span id="sj-joined-count-text">0 Students Joined</span>
+                </div>
+              </div>
+
+              <div id="sj-details-card" class="hidden bg-indigo-950/60 border border-indigo-500/35 rounded-2xl p-3.5 space-y-1.5 text-left">
+                <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-extrabold text-indigo-300">
+                  <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+                  <span>Upcoming / Live Quiz Details</span>
+                </div>
+                <div id="sj-quiz-topic" class="text-xs font-extrabold text-white leading-snug">Class 10 History Ch 1: The Rise of Nationalism in Europe (100 MCQs)</div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-amber-300 pt-0.5">
+                  <span class="inline-flex items-center gap-1">
+                    <i data-lucide="clock" class="w-3 h-3"></i>
+                    <span id="sj-quiz-datetime">Today • 7:00 PM IST</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-emerald-300">
+                    <i data-lucide="list-checks" class="w-3 h-3"></i>
+                    <span id="sj-quiz-count">100 MCQs</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="space-y-3.5">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label for="student-code-input" class="text-xs font-semibold text-slate-300">Room Code</label>
+                    <button id="autofill-code-btn" class="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold">Auto-fill active code</button>
+                  </div>
+                  <input id="student-code-input" type="text" maxlength="7" placeholder="e.g. 482915" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-500 focus:outline-none text-center text-xl font-black tracking-[0.2em] text-white" />
+                </div>
+
+                <div>
+                  <label for="student-name-input" class="block text-xs font-semibold text-slate-300 mb-1">Your Name</label>
+                  <input id="student-name-input" type="text" maxlength="24" placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-500 focus:outline-none text-sm font-semibold text-white" />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <div class="text-xs font-semibold text-slate-300">Pick Avatar or Upload Photo</div>
+                    <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-indigo-300 text-[11px] font-semibold flex items-center gap-1 transition-colors">
+                      <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                      <span>Upload Photo</span>
+                      <input id="student-avatar-file" type="file" accept="image/*" class="hidden" />
+                    </label>
+                  </div>
+                  <div id="student-photo-preview-row" class="hidden mb-2 p-2 rounded-xl bg-slate-950/80 border border-indigo-500/40 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <img id="student-photo-preview" alt="Your photo" class="w-10 h-10 rounded-full object-cover border-2 border-indigo-400" />
+                      <span class="text-xs font-bold text-indigo-200">Custom photo selected!</span>
+                    </div>
+                    <button id="student-photo-clear-btn" type="button" class="text-[11px] text-rose-400 hover:text-rose-300 font-semibold px-2 py-1">Remove</button>
+                  </div>
+                  <div id="avatar-picker" class="grid grid-cols-6 gap-2">
+                    <!-- Emoji buttons -->
+                  </div>
+                </div>
+
+                <button id="student-join-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-sm shadow-lg transition-all active:scale-95">
+                  Join Quiz Room
+                </button>
+
+                <div class="grid grid-cols-1 gap-2">
+                  <a id="student-notes-join-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 flex items-center justify-between gap-2 transition-colors">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-8 h-8 rounded-lg bg-sky-500/25 flex items-center justify-center shrink-0">
+                        <i data-lucide="book-open" class="w-4 h-4 text-sky-300"></i>
+                      </span>
+                      <div class="text-left min-w-0">
+                        <div class="text-xs font-extrabold text-white leading-tight">Free Notes &amp; PDF Drive</div>
+                        <div class="text-[10px] text-sky-300 truncate">Join our Telegram Channel</div>
+                      </div>
+                    </div>
+                    <i data-lucide="external-link" class="w-4 h-4 text-sky-300 shrink-0"></i>
+                  </a>
+                  <a id="student-yt-join-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 flex items-center justify-between gap-2 transition-colors">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-8 h-8 rounded-lg bg-rose-500/25 flex items-center justify-center shrink-0">
+                        <i data-lucide="youtube" class="w-4 h-4 text-rose-300"></i>
+                      </span>
+                      <div class="text-left min-w-0">
+                        <div class="text-xs font-extrabold text-white leading-tight">Watch Live Classes</div>
+                        <div class="text-[10px] text-rose-300 truncate">Subscribe on YouTube</div>
+                      </div>
+                    </div>
+                    <i data-lucide="external-link" class="w-4 h-4 text-rose-300 shrink-0"></i>
+                  </a>
+                  <a id="student-live-join-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 flex items-center justify-between gap-2 transition-colors">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-8 h-8 rounded-lg bg-amber-500/25 flex items-center justify-center shrink-0">
+                        <i data-lucide="radio" class="w-4 h-4 text-amber-300"></i>
+                      </span>
+                      <div class="text-left min-w-0">
+                        <div class="text-xs font-extrabold text-white leading-tight">Join Live Topper Quiz Session</div>
+                        <div class="text-[10px] text-amber-300 truncate">Watch Live on YouTube</div>
+                      </div>
+                    </div>
+                    <i data-lucide="external-link" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student Stage 2: Waiting Room -->
+            <div id="student-waiting-screen" class="hidden p-6 flex-1 flex flex-col items-center justify-center text-center space-y-4">
+              <div id="student-wait-avatar" class="w-20 h-20 rounded-3xl bg-indigo-500/20 border-2 border-indigo-400/50 flex items-center justify-center text-4xl pulse-ring">🦁</div>
+              <div>
+                <h3 id="student-wait-name" class="text-xl font-black text-white">You're in!</h3>
+                <p class="text-sm text-slate-400 mt-1">Waiting for teacher to start the quiz...</p>
+              </div>
+              <div id="sw-joined-pill" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold">
+                <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                <span id="sw-joined-count-text">0 Students Joined</span>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-slate-800/80 text-xs text-slate-300">
+                Keep your eyes on the host screen!
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <a id="student-notes-wait-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5 text-sky-300"></i>
+                  <span>Free Notes (Telegram)</span>
+                </a>
+                <a id="student-yt-wait-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="youtube" class="w-3.5 h-3.5 text-rose-300"></i>
+                  <span>Subscribe (YouTube)</span>
+                </a>
+                <a id="student-live-wait-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="radio" class="w-3.5 h-3.5 text-amber-300"></i>
+                  <span>Live Topper Quiz Session</span>
+                </a>
+              </div>
+              <button id="student-leave-btn" class="text-xs text-slate-500 hover:text-rose-400 font-semibold pt-2">Leave Room</button>
+            </div>
+
+            <!-- Student Stage 3: Live Question -->
+            <div id="student-question-screen" class="hidden p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between text-xs font-bold mb-3">
+                  <span id="sq-progress" class="text-indigo-400">Question 1 / 5</span>
+                  <span id="sq-timer" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300">20s</span>
+                </div>
+                <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+                  <p id="sq-text" class="text-sm font-bold text-white leading-relaxed">Question text</p>
+                  <img id="sq-question-image" alt="Question illustration" class="hidden max-h-40 w-full mt-2.5 rounded-xl border border-slate-700/80 bg-slate-900 object-contain" />
+                </div>
+              </div>
+
+              <!-- 4 Big Tap Options -->
+              <div id="sq-options" class="space-y-2.5">
+                <!-- Rendered dynamically -->
+              </div>
+
+              <div id="sq-locked-notice" class="hidden text-center py-3 px-4 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-bold">
+                Answer submitted! Waiting for teacher to reveal...
+              </div>
+            </div>
+
+            <!-- Student Stage 4: Round Feedback -->
+            <div id="student-feedback-screen" class="hidden p-6 flex-1 flex flex-col items-center justify-center text-center space-y-4">
+              <div id="sf-icon-box" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl">🎉</div>
+              <div>
+                <h3 id="sf-title" class="text-2xl font-black text-white">Correct!</h3>
+                <p id="sf-points" class="text-base font-bold text-emerald-400 mt-1">+850 points</p>
+                <p id="sf-correct-detail" class="text-xs text-slate-400 mt-2"></p>
+              </div>
+              <div class="w-full bg-slate-950/70 border border-slate-800 rounded-2xl p-4 flex items-center justify-around">
+                <div>
+                  <div class="text-[11px] text-slate-400">Your Score</div>
+                  <div id="sf-total-score" class="text-lg font-black text-white">850</div>
+                </div>
+                <div class="w-px h-8 bg-slate-800"></div>
+                <div>
+                  <div class="text-[11px] text-slate-400">Current Rank</div>
+                  <div id="sf-rank" class="text-lg font-black text-amber-400">#1</div>
+                </div>
+              </div>
+              <div id="sf-leaderboard-box" class="hidden w-full bg-slate-950/75 border border-amber-500/30 rounded-2xl p-3 text-left space-y-2 max-h-52 overflow-y-auto">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                  <span>Live Top Leaderboard</span>
+                </div>
+                <div id="sf-leaderboard-list" class="space-y-1.5"></div>
+              </div>
+              <p class="text-xs text-slate-500">Waiting for teacher to open next question...</p>
+            </div>
+
+            <!-- Student Stage 5: Final Summary -->
+            <div id="student-final-screen" class="hidden p-6 flex-1 flex flex-col items-center justify-center text-center space-y-4">
+              <div class="text-5xl">🏆</div>
+              <div>
+                <div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Quiz Finished</div>
+                <h3 id="sfin-rank-text" class="text-2xl font-black text-white mt-1">You finished #1!</h3>
+              </div>
+              <div class="w-full grid grid-cols-2 gap-3">
+                <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+                  <div class="text-xs text-slate-400">Total Points</div>
+                  <div id="sfin-score" class="text-2xl font-black text-indigo-400 mt-1">0</div>
+                </div>
+                <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+                  <div class="text-xs text-slate-400">Accuracy</div>
+                  <div id="sfin-accuracy" class="text-2xl font-black text-emerald-400 mt-1">0%</div>
+                </div>
+              </div>
+              <div id="sfin-leaderboard-box" class="hidden w-full bg-slate-950/75 border border-amber-500/30 rounded-2xl p-3 text-left space-y-2 max-h-52 overflow-y-auto">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                  <span>Final Top Leaderboard</span>
+                </div>
+                <div id="sfin-leaderboard-list" class="space-y-1.5"></div>
+              </div>
+              <div class="w-full space-y-2">
+                <a id="student-notes-final-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-extrabold flex items-center justify-center gap-2 transition-colors">
+                  <i data-lucide="book-open" class="w-4 h-4 text-sky-300"></i>
+                  <span>Download Free Notes on Telegram</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a id="student-yt-final-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-extrabold flex items-center justify-center gap-2 transition-colors">
+                  <i data-lucide="youtube" class="w-4 h-4 text-rose-300"></i>
+                  <span>Subscribe on YouTube for Live Classes</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <a id="student-live-final-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-extrabold flex items-center justify-center gap-2 transition-colors">
+                  <i data-lucide="radio" class="w-4 h-4 text-amber-300"></i>
+                  <span>Join Live Topper Quiz Session (YouTube)</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <button id="student-rejoin-btn" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+                Join Another Room
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-xs text-slate-500 mt-3">
+          Tip: Switch back to the <strong class="text-slate-300">Host</strong> tab anytime — both screens stay synced live!
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ EDITOR VIEW ==================== -->
+    <section id="view-editor" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-800">
+          <div class="flex-1 min-w-[240px]">
+            <label for="editor-quiz-title" class="block text-xs font-semibold text-slate-400 mb-1">Quiz Title</label>
+            <input id="editor-quiz-title" type="text" class="w-full max-w-lg px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-500 focus:outline-none text-base font-bold text-white" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="preset-select" class="px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 focus:outline-none">
+              <option value="">Load Preset Quiz...</option>
+              <option value="nationalism_europe_100">🔥 Nationalism in Europe (100 MCQs)</option>
+              <option value="sst_history_civics">Class 10 SST: History & Civics</option>
+              <option value="sst_geo_eco">Class 10 SST: Geography & Economics</option>
+              <option value="gk_india">General Knowledge: India Rapid Fire</option>
+            </select>
+            <select id="bulk-timer-select" class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs font-semibold text-amber-300 focus:outline-none" title="Change timer for all questions at once">
+              <option value="">Set All Timers...</option>
+              <option value="10">All → 10s</option>
+              <option value="15">All → 15s</option>
+              <option value="20">All → 20s</option>
+              <option value="30">All → 30s</option>
+              <option value="45">All → 45s</option>
+              <option value="60">All → 60s</option>
+            </select>
+            <button id="export-json-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Export JSON</span>
+            </button>
+            <button id="open-import-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Import</span>
+            </button>
+            <button id="add-question-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Question</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Questions List -->
+        <div id="editor-questions-list" class="space-y-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: BRAND RENAME ==================== -->
+  <div id="brand-modal" class="hidden fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="glass-card rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-3.5 max-h-[90vh] overflow-y-auto my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Customize Your Quiz Brand</h3>
+        <button id="close-brand-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div>
+        <label for="brand-name-input" class="block text-xs font-semibold text-slate-400 mb-1.5">Platform / Channel Name</label>
+        <input id="brand-name-input" type="text" maxlength="28" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold focus:border-indigo-500 focus:outline-none" />
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="text-[11px] text-slate-400 w-full mb-0.5">Quick suggestions:</span>
+        <button class="brand-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-xs font-semibold text-slate-200 transition-colors">QuizPulse</button>
+        <button class="brand-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-xs font-semibold text-slate-200 transition-colors">Sikandar LiveQuiz</button>
+        <button class="brand-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-xs font-semibold text-slate-200 transition-colors">SST Arena</button>
+        <button class="brand-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-xs font-semibold text-slate-200 transition-colors">TopperPulse</button>
+        <button class="brand-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-xs font-semibold text-slate-200 transition-colors">BoardBattle</button>
+      </div>
+      <div>
+        <label for="telegram-url-input" class="block text-xs font-semibold text-sky-300 mb-1.5">Telegram Channel Link (for Free Notes Button)</label>
+        <input id="telegram-url-input" type="url" placeholder="https://t.me/your_channel_name" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-sky-500 focus:outline-none" />
+        <p class="text-[11px] text-slate-400 mt-1">Students will see a <strong class="text-sky-300">Free Notes &amp; PDF Drive</strong> button that opens this link.</p>
+      </div>
+      <div>
+        <label for="youtube-url-input" class="block text-xs font-semibold text-rose-300 mb-1.5">YouTube Channel Link (for Subscribe Button)</label>
+        <input id="youtube-url-input" type="url" placeholder="https://www.youtube.com/@your_channel" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-rose-500 focus:outline-none" />
+        <p class="text-[11px] text-slate-400 mt-1">Students will see a <strong class="text-rose-300">Subscribe on YouTube</strong> button that opens your channel.</p>
+      </div>
+      <div>
+        <label for="live-session-url-input" class="block text-xs font-semibold text-amber-300 mb-1.5">Live Topper Quiz Session Link (YouTube Live)</label>
+        <input id="live-session-url-input" type="url" placeholder="https://www.youtube.com/live/..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-amber-500 focus:outline-none" />
+        <p class="text-[11px] text-slate-400 mt-1">Students see a <strong class="text-amber-300">Join Live Topper Quiz Session</strong> button opening this stream.</p>
+      </div>
+      <div>
+        <label for="quiz-datetime-input" class="block text-xs font-semibold text-emerald-300 mb-1.5">Quiz Start Date &amp; Time (shown on Student Join Screen)</label>
+        <input id="quiz-datetime-input" type="text" maxlength="50" placeholder="e.g., 18 Dec 2026 • 7:00 PM IST" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+      </div>
+      <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">Student Screen Controls (OFF until enabled)</div>
+        <label class="flex items-center justify-between gap-2 text-xs text-slate-200 cursor-pointer">
+          <span>Show Quiz Topic, Date &amp; Time on Join Screen</span>
+          <input id="toggle-join-details" type="checkbox" class="w-4 h-4 accent-indigo-500" />
+        </label>
+        <label class="flex items-center justify-between gap-2 text-xs text-slate-200 cursor-pointer">
+          <span>Show Joined Students Count to Students</span>
+          <input id="toggle-player-count" type="checkbox" class="w-4 h-4 accent-emerald-500" />
+        </label>
+        <label class="flex items-center justify-between gap-2 text-xs text-slate-200 cursor-pointer">
+          <span>Show Live Leaderboard on Student Phones</span>
+          <input id="toggle-student-lb" type="checkbox" class="w-4 h-4 accent-amber-500" />
+        </label>
+      </div>
+      <div class="sticky bottom-0 bg-slate-900/95 backdrop-blur border-t border-slate-800 -mx-5 sm:-mx-6 px-5 sm:px-6 pt-3 pb-1 flex justify-end gap-2">
+        <button id="save-brand-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LIVE FIREBASE MULTIPLAYER ==================== -->
+  <div id="live-modal" class="hidden fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-lg w-full space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="wifi" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="text-lg font-extrabold text-white">Real Multi-Device Live Mode</h3>
+        </div>
+        <button id="close-live-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Connect a free <strong>Firebase Realtime Database</strong> so students on their own phones can join your live room code from anywhere!
+      </p>
+
+      <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 text-xs text-slate-300 space-y-2">
+        <div class="font-bold text-indigo-300">5-Minute Free Setup Steps:</div>
+        <ol class="list-decimal list-inside space-y-1 text-slate-400">
+          <li>Go to <strong class="text-slate-200">console.firebase.google.com</strong> → Create free project.</li>
+          <li>Click <strong class="text-slate-200">Build → Realtime Database → Create Database</strong> (Start in Test Mode).</li>
+          <li>Copy your Database URL (looks like <code class="text-emerald-300">https://your-app-default-rtdb.firebaseio.com</code>).</li>
+          <li>Paste it below, then host this single HTML file free on <strong class="text-slate-200">Netlify Drop</strong> or <strong class="text-slate-200">GitHub Pages</strong>!</li>
+        </ol>
+      </div>
+
+      <div>
+        <label for="firebase-url-input" class="block text-xs font-semibold text-slate-300 mb-1.5">Firebase Realtime Database URL</label>
+        <input id="firebase-url-input" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+      </div>
+
+      <div id="firebase-status-msg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button id="disconnect-firebase-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+          Use Demo Mode
+        </button>
+        <button id="connect-firebase-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="plug-zap" class="w-4 h-4"></i>
+          <span>Connect & Test</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: IMPORT JSON ==================== -->
+  <div id="import-modal" class="hidden fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-lg w-full space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Import Quiz JSON</h3>
+        <button id="close-import-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <textarea id="import-json-textarea" rows="7" placeholder='Paste exported JSON here...' class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-slate-200 focus:border-indigo-500 focus:outline-none"></textarea>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-import-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Load Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== PRESET QUIZZES ====================
+    const PRESETS = {
+      nationalism_europe_100: {
+        title: "Class 10 History Ch 1: The Rise of Nationalism in Europe (100 MCQs)",
+        questions: [
+          {
+                    "id": "ne_1",
+                    "text": "Who was Frédéric Sorrieu, who prepared a series of four prints in 1848?",
+                    "options": [
+                              "A German economist",
+                              "A French artist",
+                              "An Italian revolutionary",
+                              "A British historian"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_2",
+                    "text": "In Sorrieu's 1848 print, what does the Statue of Liberty hold in her two hands?",
+                    "options": [
+                              "A sword and a shield",
+                              "A torch of Enlightenment and the Charter of the Rights of Man",
+                              "A globe and a pen",
+                              "An olive branch and a crown"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_3",
+                    "text": "In Sorrieu's utopian vision, what lies shattered on the earth in the foreground of the image?",
+                    "options": [
+                              "Symbols of absolutist institutions",
+                              "Merchant ships",
+                              "Church bells",
+                              "Ancient books"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_4",
+                    "text": "Which two countries had already become nation-states and passed the Statue of Liberty in Sorrieu's print?",
+                    "options": [
+                              "France and Germany",
+                              "United States and Switzerland",
+                              "Britain and Russia",
+                              "Italy and Austria"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_5",
+                    "text": "In Sorrieu's print, which country is identifiable by its revolutionary tricolour flag just reaching the statue?",
+                    "options": [
+                              "Germany",
+                              "France",
+                              "Poland",
+                              "Hungary"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_6",
+                    "text": "What colour flag were the German peoples carrying in Sorrieu's 1848 painting?",
+                    "options": [
+                              "Blue, white and red",
+                              "Black, red and gold",
+                              "Green, white and red",
+                              "Yellow and black"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_7",
+                    "text": "What does the term 'Absolutist' literally refer to?",
+                    "options": [
+                              "A democratic republic",
+                              "A system of rule with no restraints on the power exercised",
+                              "A constitutional monarchy",
+                              "Rule by a parliament"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_8",
+                    "text": "What is a 'Utopian' vision according to Chapter 1?",
+                    "options": [
+                              "A practical military plan",
+                              "A vision of a society so ideal that it is unlikely to actually exist",
+                              "A secret revolutionary treaty",
+                              "An economic customs union"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_9",
+                    "text": "According to Ernst Renan, what is a 'plebiscite'?",
+                    "options": [
+                              "A royal tax on salt",
+                              "A direct vote by which all people of a region accept or reject a proposal",
+                              "A military alliance",
+                              "A parliament of nobles"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_10",
+                    "text": "Which French philosopher delivered the famous 1882 lecture 'What is a Nation?' at the University of Sorbonne?",
+                    "options": [
+                              "Jean-Jacques Rousseau",
+                              "Voltaire",
+                              "Ernst Renan",
+                              "Montesquieu"
+                    ],
+                    "correct": 2,
+                    "time": 25
+          },
+          {
+                    "id": "ne_11",
+                    "text": "In which year did the French Revolution begin, marking the first clear expression of nationalism?",
+                    "options": [
+                              "1776",
+                              "1789",
+                              "1799",
+                              "1804"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_12",
+                    "text": "What did the ideas of 'la patrie' and 'le citoyen' emphasize in revolutionary France?",
+                    "options": [
+                              "Loyalty to the king",
+                              "The fatherland and the citizen enjoying equal rights under a constitution",
+                              "Power of the clergy",
+                              "Supremacy of the nobility"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_13",
+                    "text": "What was the Estates General renamed during the French Revolution?",
+                    "options": [
+                              "National Assembly",
+                              "Frankfurt Parliament",
+                              "House of Commons",
+                              "Imperial Diet"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_14",
+                    "text": "Which language became the common language of the French nation, replacing regional dialects?",
+                    "options": [
+                              "Latin",
+                              "German",
+                              "Parisian French",
+                              "Italian"
+                    ],
+                    "correct": 2,
+                    "time": 25
+          },
+          {
+                    "id": "ne_15",
+                    "text": "What was the main objective of the French revolutionaries in Europe after 1789?",
+                    "options": [
+                              "To build a global colonial empire",
+                              "To liberate other peoples of Europe from despotism and help them become nations",
+                              "To restore feudal dues",
+                              "To abolish trade unions"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_16",
+                    "text": "Which student and educated middle-class clubs were set up across European cities inspired by France?",
+                    "options": [
+                              "Jacobin clubs",
+                              "Carbonari clubs",
+                              "Zollverein clubs",
+                              "Guild clubs"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_17",
+                    "text": "What is the Civil Code of 1804 commonly known as?",
+                    "options": [
+                              "Vienna Code",
+                              "Napoleonic Code",
+                              "Frankfurt Code",
+                              "Prussian Code"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_18",
+                    "text": "Which of the following was NOT abolished by the Napoleonic Code of 1804?",
+                    "options": [
+                              "Privileges based on birth",
+                              "Feudal system and serfdom",
+                              "Equality before the law",
+                              "Guild restrictions in towns"
+                    ],
+                    "correct": 2,
+                    "time": 25
+          },
+          {
+                    "id": "ne_19",
+                    "text": "Under Napoleon, what was secured for citizens across France and conquered territories?",
+                    "options": [
+                              "Right to property",
+                              "Universal adult suffrage",
+                              "Freedom from all taxes",
+                              "Free parliamentary press"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_20",
+                    "text": "Which countries were included in the areas where Napoleon introduced administrative reforms?",
+                    "options": [
+                              "Dutch Republic, Switzerland, Italy and Germany",
+                              "Britain, Russia and Spain",
+                              "Sweden, Norway and Denmark",
+                              "Greece, Serbia and Bulgaria"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_21",
+                    "text": "Why did local populations in conquered territories eventually turn hostile to French rule?",
+                    "options": [
+                              "Lack of schools",
+                              "Increased taxation, censorship, and forced conscription into French armies",
+                              "Abolition of railways",
+                              "Closure of ports"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_22",
+                    "text": "After which battle in 1813 is Napoleon depicted as a postman losing letters representing lost territories?",
+                    "options": [
+                              "Battle of Waterloo",
+                              "Battle of Leipzig",
+                              "Battle of Austerlitz",
+                              "Battle of Trafalgar"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_23",
+                    "text": "What did the 'Planting of Tree of Liberty' in Zweibrücken, Germany depict sarcastically?",
+                    "options": [
+                              "True French friendship",
+                              "French soldiers forcibly imposing freedom and seizing property",
+                              "A harvest festival",
+                              "German victory over Prussia"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_24",
+                    "text": "Which system of measurements did Napoleon introduce to replace differing regional systems?",
+                    "options": [
+                              "Imperial British system",
+                              "Standardised weights and measures",
+                              "Barter system",
+                              "Ancient Roman system"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_25",
+                    "text": "Which language was commonly spoken by the landed aristocracy in Europe for diplomacy and high society?",
+                    "options": [
+                              "German",
+                              "French",
+                              "English",
+                              "Italian"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_26",
+                    "text": "In the mid-18th century, what was the dominant social and political class on the European continent?",
+                    "options": [
+                              "Industrial workers",
+                              "Landed aristocracy",
+                              "Urban merchants",
+                              "Liberal professors"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_27",
+                    "text": "The majority of the population in Europe during the 18th century consisted of:",
+                    "options": [
+                              "Aristocrats",
+                              "Peasantry",
+                              "Factory owners",
+                              "University students"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_28",
+                    "text": "In which country did industrialisation begin in the second half of the eighteenth century?",
+                    "options": [
+                              "France",
+                              "England",
+                              "Germany",
+                              "Russia"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_29",
+                    "text": "When did industrialisation begin in France and parts of the German states?",
+                    "options": [
+                              "Early 18th century",
+                              "Nineteenth century",
+                              "Late 17th century",
+                              "Twentieth century"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_30",
+                    "text": "From which Latin root does the term 'liberalism' derive?",
+                    "options": [
+                              "Liber (meaning free)",
+                              "Legis (meaning law)",
+                              "Locus (meaning place)",
+                              "Lucis (meaning light)"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_31",
+                    "text": "For the new middle classes, what did liberalism stand for politically?",
+                    "options": [
+                              "Absolute monarchy",
+                              "Freedom for the individual, equality before the law, and government by consent",
+                              "Clerical rule",
+                              "Feudal land ownership"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_32",
+                    "text": "Under revolutionary France, who was initially granted the right to vote (suffrage)?",
+                    "options": [
+                              "All adults including women",
+                              "Only property-owning men",
+                              "Only soldiers",
+                              "Only nobles and clergy"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_33",
+                    "text": "During which brief period did all adult males enjoy suffrage in France?",
+                    "options": [
+                              "Under Louis XVI",
+                              "Under the Jacobins",
+                              "Under Metternich",
+                              "After 1815"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_34",
+                    "text": "In the economic sphere, what did liberalism strongly advocate?",
+                    "options": [
+                              "High state tariffs",
+                              "Freedom of markets and abolition of state-imposed restrictions on goods and capital",
+                              "Banning private property",
+                              "Guild monopolies"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_35",
+                    "text": "How many states formed the confederation created by Napoleon out of countless German principalities?",
+                    "options": [
+                              "19",
+                              "29",
+                              "39",
+                              "49"
+                    ],
+                    "correct": 2,
+                    "time": 25
+          },
+          {
+                    "id": "ne_36",
+                    "text": "In 1834, at the initiative of Prussia, which customs union was formed?",
+                    "options": [
+                              "Carbonari",
+                              "Zollverein",
+                              "Young Europe",
+                              "Diet of Frankfurt"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_37",
+                    "text": "What was the primary achievement of the Zollverein?",
+                    "options": [
+                              "Abolished tariff barriers and reduced the number of currencies from over thirty to two",
+                              "Created a unified German army",
+                              "Defeated Napoleon at Waterloo",
+                              "Granted voting rights to women"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_38",
+                    "text": "Which German economist described the aim of Zollverein as binding Germans economically into a nation?",
+                    "options": [
+                              "Karl Marx",
+                              "Friedrich List",
+                              "Max Weber",
+                              "Adam Smith"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_39",
+                    "text": "In which year was Napoleon finally defeated at the Battle of Waterloo?",
+                    "options": [
+                              "1813",
+                              "1814",
+                              "1815",
+                              "1820"
+                    ],
+                    "correct": 2,
+                    "time": 25
+          },
+          {
+                    "id": "ne_40",
+                    "text": "Which four European powers jointly defeated Napoleon in 1815?",
+                    "options": [
+                              "Britain, Russia, Prussia and Austria",
+                              "France, Spain, Italy and Poland",
+                              "Sweden, Denmark, Prussia and France",
+                              "Britain, USA, Russia and Greece"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_41",
+                    "text": "Who hosted the Congress of Vienna in 1815?",
+                    "options": [
+                              "Otto von Bismarck",
+                              "Duke Metternich",
+                              "Giuseppe Mazzini",
+                              "Count Cavour"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_42",
+                    "text": "What was the main intention of the Treaty of Vienna (1815)?",
+                    "options": [
+                              "To spread democracy",
+                              "To restore the monarchies overthrown by Napoleon and create a conservative order",
+                              "To unify Germany and Italy",
+                              "To abolish censorship"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_43",
+                    "text": "Which dynasty was restored to power in France under the Treaty of Vienna (1815)?",
+                    "options": [
+                              "Habsburg dynasty",
+                              "Bourbon dynasty",
+                              "Hohenzollern dynasty",
+                              "Romanov dynasty"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_44",
+                    "text": "Which kingdom was set up in the north on the boundaries of France to prevent future French expansion?",
+                    "options": [
+                              "Kingdom of Sweden",
+                              "Kingdom of the Netherlands (including Belgium)",
+                              "Kingdom of Naples",
+                              "Kingdom of Poland"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_45",
+                    "text": "Which state was added to Piedmont in the south under the Treaty of Vienna?",
+                    "options": [
+                              "Genoa",
+                              "Venetia",
+                              "Sicily",
+                              "Tuscany"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_46",
+                    "text": "Which empire was given control of northern Italy after the Congress of Vienna?",
+                    "options": [
+                              "Prussia",
+                              "Russia",
+                              "Austria",
+                              "Britain"
+                    ],
+                    "correct": 2,
+                    "time": 25
+          },
+          {
+                    "id": "ne_47",
+                    "text": "Which region of Poland was given to Russia under the Treaty of Vienna?",
+                    "options": [
+                              "All of Poland",
+                              "Part of Poland",
+                              "None of Poland",
+                              "Danzig only"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_48",
+                    "text": "What was a major feature of the conservative regimes set up in 1815?",
+                    "options": [
+                              "Freedom of press",
+                              "Autocratic rule with strict censorship laws and intolerance to criticism",
+                              "Universal suffrage",
+                              "Abolition of monarchy"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_49",
+                    "text": "Who was the famous Italian revolutionary born in Genoa in 1805?",
+                    "options": [
+                              "Count Cavour",
+                              "Giuseppe Garibaldi",
+                              "Giuseppe Mazzini",
+                              "Victor Emmanuel II"
+                    ],
+                    "correct": 2,
+                    "time": 25
+          },
+          {
+                    "id": "ne_50",
+                    "text": "Which secret society did Mazzini become a member of in his youth?",
+                    "options": [
+                              "Jacobin Club",
+                              "Carbonari",
+                              "Young Turks",
+                              "Zollverein"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_51",
+                    "text": "Which two underground societies were founded by Giuseppe Mazzini?",
+                    "options": [
+                              "Young Italy (in Marseilles) and Young Europe (in Berne)",
+                              "Young Germany and Young France",
+                              "Carbonari and Zollverein",
+                              "Red Shirts and Black Shirts"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_52",
+                    "text": "Who famously described Giuseppe Mazzini as 'the most dangerous enemy of our social order'?",
+                    "options": [
+                              "Napoleon Bonaparte",
+                              "Duke Metternich",
+                              "Otto von Bismarck",
+                              "Kaiser William I"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_53",
+                    "text": "Where did the first major upheaval of the 1830s occur in July 1830?",
+                    "options": [
+                              "Germany",
+                              "France",
+                              "Italy",
+                              "Russia"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_54",
+                    "text": "Who was installed as the constitutional monarch of France after the July 1830 revolution?",
+                    "options": [
+                              "Louis XVI",
+                              "Louis Philippe",
+                              "Charles X",
+                              "Napoleon III"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_55",
+                    "text": "Who remarked, 'When France sneezes, the rest of Europe catches cold'?",
+                    "options": [
+                              "Otto von Bismarck",
+                              "Duke Metternich",
+                              "Ernst Renan",
+                              "Lord Byron"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_56",
+                    "text": "Which country broke away from the United Kingdom of the Netherlands after the July 1830 revolution?",
+                    "options": [
+                              "Luxembourg",
+                              "Belgium",
+                              "Switzerland",
+                              "Denmark"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_57",
+                    "text": "Since which century had Greece been a part of the Ottoman Empire?",
+                    "options": [
+                              "13th century",
+                              "15th century",
+                              "17th century",
+                              "18th century"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_58",
+                    "text": "Which English poet organised funds and went to fight in the Greek war of independence, dying of fever in 1824?",
+                    "options": [
+                              "William Wordsworth",
+                              "Lord Byron",
+                              "John Keats",
+                              "P. B. Shelley"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_59",
+                    "text": "Which treaty of 1832 recognised Greece as an independent nation?",
+                    "options": [
+                              "Treaty of Vienna",
+                              "Treaty of Constantinople",
+                              "Treaty of Versailles",
+                              "Treaty of Frankfurt"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_60",
+                    "text": "What cultural movement sought to develop a particular form of nationalist sentiment through emotions, intuition, and folk culture?",
+                    "options": [
+                              "Industrialism",
+                              "Romanticism",
+                              "Conservatism",
+                              "Mercantilism"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_61",
+                    "text": "Which German philosopher claimed that true German culture was to be discovered among the common people (das volk)?",
+                    "options": [
+                              "Friedrich List",
+                              "Johann Gottfried Herder",
+                              "Karl Marx",
+                              "Immanuel Kant"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_62",
+                    "text": "What did 'volksgeist' mean in Johann Gottfried Herder's philosophy?",
+                    "options": [
+                              "Royal decree",
+                              "True spirit of the nation",
+                              "Military alliance",
+                              "Trade barrier"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_63",
+                    "text": "Who celebrated the Polish national struggle through operas, music, and folk dances like the polonaise and mazurka?",
+                    "options": [
+                              "Karol Kurpinski",
+                              "Frédéric Sorrieu",
+                              "Jacob Grimm",
+                              "Wilhelm Grimm"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_64",
+                    "text": "Which language was forced out of schools in Poland after Russian occupation?",
+                    "options": [
+                              "Russian",
+                              "Polish",
+                              "German",
+                              "French"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_65",
+                    "text": "Which brothers collected German folktales and saw them as expressions of a pure German spirit?",
+                    "options": [
+                              "Wright Brothers",
+                              "Grimm Brothers (Jacob and Wilhelm)",
+                              "Lumière Brothers",
+                              "Marx Brothers"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_66",
+                    "text": "In 1845, weavers in which region led a revolt against contractors who drastically reduced their payments?",
+                    "options": [
+                              "Lombardy",
+                              "Silesia",
+                              "Galicia",
+                              "Bohemia"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_67",
+                    "text": "In May 1848, where did 831 elected representatives march to draft a constitution for a German nation?",
+                    "options": [
+                              "Reichstag in Berlin",
+                              "St Paul's Church in Frankfurt",
+                              "Palace of Versailles",
+                              "Vienna Hofburg"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_68",
+                    "text": "Which king of Prussia rejected the crown offered by the Frankfurt Parliament in 1848?",
+                    "options": [
+                              "Kaiser William I",
+                              "Friedrich Wilhelm IV",
+                              "Frederick the Great",
+                              "Wilhelm II"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_69",
+                    "text": "Who was the chief minister of Prussia and the architect of German unification?",
+                    "options": [
+                              "Kaiser William I",
+                              "Otto von Bismarck",
+                              "Count Cavour",
+                              "Duke Metternich"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_70",
+                    "text": "How many wars over seven years did Prussia fight to complete German unification?",
+                    "options": [
+                              "Two wars",
+                              "Three wars",
+                              "Four wars",
+                              "Five wars"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_71",
+                    "text": "Which three countries did Prussia fight during the wars of German unification?",
+                    "options": [
+                              "Austria, Denmark and France",
+                              "Russia, Britain and Spain",
+                              "Italy, Greece and Turkey",
+                              "Holland, Belgium and Sweden"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_72",
+                    "text": "In January 1871, where was the Prussian King William I proclaimed German Emperor?",
+                    "options": [
+                              "Berlin",
+                              "Hall of Mirrors, Palace of Versailles",
+                              "Frankfurt",
+                              "Munich"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_73",
+                    "text": "In the mid-19th century, Italy was divided into how many states?",
+                    "options": [
+                              "Five states",
+                              "Seven states",
+                              "Nine states",
+                              "Twelve states"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_74",
+                    "text": "Of the seven Italian states in the mid-19th century, which was the ONLY one ruled by an Italian princely house?",
+                    "options": [
+                              "Papal States",
+                              "Sardinia-Piedmont",
+                              "Lombardy-Venetia",
+                              "Kingdom of the Two Sicilies"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_75",
+                    "text": "Who was the Chief Minister of Sardinia-Piedmont who led the diplomatic movement to unify Italy?",
+                    "options": [
+                              "Giuseppe Mazzini",
+                              "Count Camillo di Cavour",
+                              "Giuseppe Garibaldi",
+                              "Victor Emmanuel II"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_76",
+                    "text": "Which country helped Sardinia-Piedmont defeat Austrian forces in 1859 through a tactful diplomatic alliance?",
+                    "options": [
+                              "Britain",
+                              "France",
+                              "Prussia",
+                              "Russia"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_77",
+                    "text": "Who led the famous volunteer army known as the 'Red Shirts' during Italian unification?",
+                    "options": [
+                              "Giuseppe Mazzini",
+                              "Giuseppe Garibaldi",
+                              "Count Cavour",
+                              "Duke Metternich"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_78",
+                    "text": "In 1860, Garibaldi and his volunteers marched into which region to drive out the Spanish rulers?",
+                    "options": [
+                              "Lombardy",
+                              "South Italy and the Kingdom of the Two Sicilies",
+                              "Venetia",
+                              "Rome"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_79",
+                    "text": "In 1861, who was proclaimed King of united Italy?",
+                    "options": [
+                              "Count Cavour",
+                              "Victor Emmanuel II",
+                              "Giuseppe Garibaldi",
+                              "King Ferdinand"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_80",
+                    "text": "Who were often unaware of 'liberal-nationalist' ideology in Italy, mistaking 'La Talia' for Victor Emmanuel's wife?",
+                    "options": [
+                              "Industrial workers",
+                              "Illiterate peasant population",
+                              "Aristocratic landlords",
+                              "University professors"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_81",
+                    "text": "After 1871, the new German state placed strong emphasis on modernising:",
+                    "options": [
+                              "Currency, banking, legal and judicial systems",
+                              "Agricultural serfdom",
+                              "Absolute royal censorship",
+                              "Regional guild monopolies"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_82",
+                    "text": "Which two regions of Italy were ruled by the Austrian Habsburgs and the Pope respectively?",
+                    "options": [
+                              "Sardinia & Sicily",
+                              "North Italy (Habsburgs) and Centre (Pope)",
+                              "Piedmont & Genoa",
+                              "Milan & Turin only"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_83",
+                    "text": "Before the eighteenth century, what were the primary identities of people inhabiting the British Isles?",
+                    "options": [
+                              "Only British",
+                              "Ethnic identities like English, Welsh, Scot or Irish",
+                              "French and German",
+                              "Spanish and Dutch"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_84",
+                    "text": "In which year did the English Parliament seize power from the monarchy?",
+                    "options": [
+                              "1649",
+                              "1688",
+                              "1707",
+                              "1801"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_85",
+                    "text": "Which Act of 1707 resulted in the formation of the 'United Kingdom of Great Britain'?",
+                    "options": [
+                              "Act of Settlement",
+                              "Act of Union between England and Scotland",
+                              "Reform Act",
+                              "Magna Carta"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_86",
+                    "text": "In which year was Ireland forcibly incorporated into the United Kingdom?",
+                    "options": [
+                              "1707",
+                              "1789",
+                              "1801",
+                              "1815"
+                    ],
+                    "correct": 2,
+                    "time": 25
+          },
+          {
+                    "id": "ne_87",
+                    "text": "Who led the failed Irish revolt against British domination in 1798?",
+                    "options": [
+                              "Wolfe Tone and his United Irishmen",
+                              "Lord Byron",
+                              "Giuseppe Mazzini",
+                              "Daniel O'Connell"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_88",
+                    "text": "What is the name of the female allegory chosen to represent the nation in France?",
+                    "options": [
+                              "Germania",
+                              "Marianne",
+                              "Britannia",
+                              "Liberty"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_89",
+                    "text": "What is the name of the female allegory representing the German nation?",
+                    "options": [
+                              "Marianne",
+                              "Germania",
+                              "Helvetia",
+                              "Italia"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_90",
+                    "text": "In visual allegories, what does a 'crown of oak leaves' worn by Germania stand for?",
+                    "options": [
+                              "Peace",
+                              "Heroism",
+                              "Readiness to fight",
+                              "Wealth"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_91",
+                    "text": "What does a 'broken chain' symbolize in 19th-century nationalist allegories?",
+                    "options": [
+                              "Readiness to fight",
+                              "Being freed",
+                              "Strength",
+                              "Beginning of a new era"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_92",
+                    "text": "What do 'rays of the rising sun' symbolize in Philip Veit's Germania painting?",
+                    "options": [
+                              "Willingness to make peace",
+                              "Beginning of a new era",
+                              "Heroism",
+                              "Strength"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_93",
+                    "text": "Which region was the most serious source of nationalist tension in Europe after 1871?",
+                    "options": [
+                              "Iberian Peninsula",
+                              "The Balkans",
+                              "Scandinavia",
+                              "British Isles"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_94",
+                    "text": "A large part of the Balkans was under the control of which empire?",
+                    "options": [
+                              "Habsburg Empire",
+                              "Ottoman Empire",
+                              "Russian Empire",
+                              "German Empire"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_95",
+                    "text": "The inhabitants of the Balkans were broadly known as the:",
+                    "options": [
+                              "Teutons",
+                              "Slavs",
+                              "Celts",
+                              "Franks"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_96",
+                    "text": "Which major European powers engaged in big-power rivalry over trade, colonies, and influence in the Balkans?",
+                    "options": [
+                              "Russia, Germany, England and Austro-Hungary",
+                              "Spain, Portugal, Italy and France",
+                              "USA, China, Japan and Britain",
+                              "Denmark, Sweden, Norway and Holland"
+                    ],
+                    "correct": 0,
+                    "time": 25
+          },
+          {
+                    "id": "ne_97",
+                    "text": "What major global conflict was ultimately triggered by the intense rivalries and wars in the Balkans?",
+                    "options": [
+                              "Napoleonic Wars",
+                              "First World War (1914)",
+                              "Seven Years' War",
+                              "Crimean War"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_98",
+                    "text": "In what way did nationalism change by the last quarter of the nineteenth century?",
+                    "options": [
+                              "It became a purely peaceful cultural movement",
+                              "It lost its idealistic liberal-democratic sentiment and became a narrow creed with limited ends",
+                              "It disappeared from Europe",
+                              "It united all empires into one republic"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_99",
+                    "text": "Which symbol represents 'willingness to make peace' in nationalist iconography?",
+                    "options": [
+                              "Sword",
+                              "Olive branch around the sword",
+                              "Breastplate with eagle",
+                              "Black, red and gold tricolour"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          },
+          {
+                    "id": "ne_100",
+                    "text": "Which symbol represents the 'German empire — strength' in Germania's attributes?",
+                    "options": [
+                              "Broken chain",
+                              "Breastplate with eagle",
+                              "Crown of oak leaves",
+                              "Rays of the rising sun"
+                    ],
+                    "correct": 1,
+                    "time": 25
+          }
+]
+      },
+      sst_history_civics: {
+        title: "Class 10 CBSE SST — History & Civics Booster",
+        questions: [
+          {
+            id: "q1",
+            text: "In which year did the Jallianwala Bagh incident take place in Amritsar?",
+            options: ["1917", "1919", "1921", "1922"],
+            correct: 1,
+            time: 20
+          },
+          {
+            id: "q2",
+            text: "The Poona Pact of September 1932 was signed between Mahatma Gandhi and:",
+            options: ["Jawaharlal Nehru", "Subhas Chandra Bose", "Dr. B. R. Ambedkar", "Sardar Patel"],
+            correct: 2,
+            time: 20
+          },
+          {
+            id: "q3",
+            text: "Which European country successfully accommodated linguistic diversity through a 'Community Government'?",
+            options: ["Sri Lanka", "Belgium", "France", "Germany"],
+            correct: 1,
+            time: 20
+          },
+          {
+            id: "q4",
+            text: "Under the Indian Constitution, subjects like Police, Trade, and Agriculture fall under which list?",
+            options: ["Union List", "State List", "Concurrent List", "Residuary List"],
+            correct: 1,
+            time: 20
+          },
+          {
+            id: "q5",
+            text: "Who designed the Swaraj Flag (tricolour with a spinning wheel in the centre) in 1921?",
+            options: ["Rabindranath Tagore", "Mahatma Gandhi", "Abanindranath Tagore", "Bankim Chandra"],
+            correct: 1,
+            time: 20
+          }
+        ]
+      },
+      sst_geo_eco: {
+        title: "Class 10 CBSE SST — Geography & Economics Rapid Fire",
+        questions: [
+          {
+            id: "g1",
+            text: "Black soil, ideal for growing cotton in the Deccan plateau, is also known as:",
+            options: ["Alluvial Soil", "Laterite Soil", "Regur Soil", "Arid Soil"],
+            correct: 2,
+            time: 20
+          },
+          {
+            id: "g2",
+            text: "Which sector of the Indian economy is also called the 'Service Sector'?",
+            options: ["Primary Sector", "Secondary Sector", "Tertiary Sector", "Unorganised Sector"],
+            correct: 2,
+            time: 15
+          },
+          {
+            id: "g3",
+            text: "In India, who issues currency notes on behalf of the Central Government?",
+            options: ["State Bank of India", "Reserve Bank of India", "Ministry of Commerce", "NITI Aayog"],
+            correct: 1,
+            time: 15
+          },
+          {
+            id: "g4",
+            text: "Which of the following is a Rabi crop grown in winter and harvested in summer?",
+            options: ["Rice", "Cotton", "Wheat", "Jowar"],
+            correct: 2,
+            time: 20
+          },
+          {
+            id: "g5",
+            text: "What does MGNREGA 2005 guarantee to rural households in India?",
+            options: ["Free housing", "100 days of guaranteed wage employment", "Interest-free farm loans", "Free higher education"],
+            correct: 1,
+            time: 20
+          }
+        ]
+      },
+      gk_india: {
+        title: "India Rapid Fire — General Knowledge Live",
+        questions: [
+          {
+            id: "k1",
+            text: "Which Indian city is famously known as the 'Education City' for JEE & NEET preparation?",
+            options: ["Jaipur", "Kota", "Indore", "Pune"],
+            correct: 1,
+            time: 15
+          },
+          {
+            id: "k2",
+            text: "Which planet is known as the 'Red Planet'?",
+            options: ["Venus", "Jupiter", "Mars", "Saturn"],
+            correct: 2,
+            time: 15
+          },
+          {
+            id: "k3",
+            text: "The Constitution of India came into effect on:",
+            options: ["15 August 1947", "26 November 1949", "26 January 1950", "2 October 1950"],
+            correct: 2,
+            time: 15
+          }
+        ]
+      }
+    };
+
+    const OPTION_THEMES = [
+      { label: "A", bg: "bg-indigo-500", bar: "from-indigo-600 to-indigo-400", border: "border-indigo-400/50", badge: "bg-indigo-600" },
+      { label: "B", bg: "bg-rose-500", bar: "from-rose-600 to-rose-400", border: "border-rose-400/50", badge: "bg-rose-600" },
+      { label: "C", bg: "bg-amber-500", bar: "from-amber-500 to-yellow-400", border: "border-amber-400/50", badge: "bg-amber-600" },
+      { label: "D", bg: "bg-emerald-500", bar: "from-emerald-600 to-teal-400", border: "border-emerald-400/50", badge: "bg-emerald-600" }
+    ];
+
+    const AVATARS = ["🦁", "🦊", "🐼", "🚀", "⚡", "🦉", "🐯", "🎯", "🌟", "🧠", "🔥", "🎓"];
+    const DEMO_STUDENT_NAMES = [
+      "Aarav Sharma", "Priya Verma", "Rohan Meena", "Ananya Gupta",
+      "Kabir Singh", "Sneha Joshi", "Devansh Jain", "Ishita Rathore",
+      "Yashraj Patel", "Meera Nair"
+    ];
+
+    // ==================== APP STATE ====================
+    const state = {
+      brandName: "TopperPulse",
+      telegramUrl: "https://t.me/",
+      youtubeUrl: "https://www.youtube.com/",
+      liveSessionUrl: "",
+      quizDateTime: "18 Dec 2026 • 7:00 PM IST",
+      showJoinDetails: false,
+      showPlayerCount: false,
+      showStudentLeaderboard: false,
+      activeTab: "host", // host | student | editor
+      roomCode: generateRoomCode(),
+      quizTitle: PRESETS.nationalism_europe_100.title,
+      questions: JSON.parse(JSON.stringify(PRESETS.nationalism_europe_100.questions)),
+      stage: "lobby", // lobby | question | revealed | leaderboard | podium
+      currentQIndex: 0,
+      timeLeft: 20,
+      questionStartTime: 0,
+      hideBarsUntilReveal: false,
+      soundEnabled: true,
+      players: {}, // { id: { id, name, avatar, score, lastGain, streak, correctCount, isBot } }
+      responses: {}, // { qIndex: { playerId: { option, timeMs } } }
+      localStudentId: null,
+      selectedAvatar: AVATARS[0],
+      firebaseUrl: "https://topperpulse-default-rtdb.firebaseio.com",
+      firebaseConnected: false,
+      role: "host", // host | student
+      studentLocked: false
+    };
+
+    let timerInterval = null;
+    let botTimeouts = [];
+    let firebasePollInterval = null;
+    let audioCtx = null;
+
+    // ==================== SOUND ENGINE (Web Audio API) ====================
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = "sine", vol = 0.08) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playJoinSound() { playTone(587.33, 0.09, "triangle", 0.06); setTimeout(() => playTone(880, 0.12, "triangle", 0.06), 70); }
+    function playTickSound() { playTone(740, 0.05, "sine", 0.04); }
+    function playRevealSound() {
+      playTone(523.25, 0.12, "triangle", 0.08);
+      setTimeout(() => playTone(659.25, 0.12, "triangle", 0.08), 100);
+      setTimeout(() => playTone(783.99, 0.22, "triangle", 0.09), 200);
+    }
+    function playFanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.25, "triangle", 0.09), idx * 110);
+      });
+    }
+
+    // ==================== UTILITIES ====================
+    function generateRoomCode() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function formatRoomCode(code) {
+      return code.slice(0, 3) + " " + code.slice(3);
+    }
+
+    function renderAvatarHtml(avatar, sizeClass = "w-6 h-6", textClass = "text-base") {
+      if (avatar && String(avatar).startsWith("data:image/")) {
+        return `<img src="${avatar}" alt="avatar" class="${sizeClass} rounded-full object-cover border border-white/20 shrink-0 inline-block" />`;
+      }
+      return `<span class="${textClass} leading-none inline-flex items-center justify-center shrink-0">${escapeHtml(avatar || "🎓")}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const colors = {
+        info: "bg-slate-800 border-slate-700 text-white",
+        success: "bg-emerald-600 border-emerald-500 text-white",
+        error: "bg-rose-600 border-rose-500 text-white"
+      };
+      el.className = `pop-in pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-bold shadow-xl ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+
+    function saveLocalPrefs() {
+      try {
+        localStorage.setItem("quizpulse_brand", state.brandName);
+        localStorage.setItem("topperpulse_telegram", state.telegramUrl);
+        localStorage.setItem("topperpulse_youtube", state.youtubeUrl);
+        localStorage.setItem("topperpulse_live_session", state.liveSessionUrl);
+        localStorage.setItem("topperpulse_quiz_datetime", state.quizDateTime);
+        localStorage.setItem("topperpulse_show_join_details", state.showJoinDetails ? "1" : "0");
+        localStorage.setItem("topperpulse_show_player_count", state.showPlayerCount ? "1" : "0");
+        localStorage.setItem("topperpulse_show_student_lb", state.showStudentLeaderboard ? "1" : "0");
+        localStorage.setItem("quizpulse_fb_url", state.firebaseUrl);
+      } catch (e) {}
+    }
+
+    function loadLocalPrefs() {
+      try {
+        const b = localStorage.getItem("quizpulse_brand");
+        if (b) state.brandName = b;
+        const tg = localStorage.getItem("topperpulse_telegram");
+        if (tg) state.telegramUrl = tg;
+        const yt = localStorage.getItem("topperpulse_youtube");
+        if (yt) state.youtubeUrl = yt;
+        const ls = localStorage.getItem("topperpulse_live_session");
+        if (ls) state.liveSessionUrl = ls;
+        const dt = localStorage.getItem("topperpulse_quiz_datetime");
+        if (dt) state.quizDateTime = dt;
+        state.showJoinDetails = localStorage.getItem("topperpulse_show_join_details") === "1";
+        state.showPlayerCount = localStorage.getItem("topperpulse_show_player_count") === "1";
+        state.showStudentLeaderboard = localStorage.getItem("topperpulse_show_student_lb") === "1";
+        const fb = localStorage.getItem("quizpulse_fb_url");
+        if (fb) {
+          state.firebaseUrl = fb;
+          document.getElementById("firebase-url-input").value = fb;
+        }
+      } catch (e) {}
+    }
+
+    // ==================== FIREBASE REST SYNC (LIVE MULTI-DEVICE) ====================
+    const DEFAULT_FB_CANDIDATES = [
+      "https://topperpulse-default-rtdb.firebaseio.com",
+      "https://topperpulse-default-rtdb.asia-southeast1.firebasedatabase.app",
+      "https://topperpulse-default-rtdb.europe-west1.firebasedatabase.app"
+    ];
+
+    async function tryConnectFirebaseUrl(url) {
+      const clean = url.trim().replace(/\/+$/, "");
+      if (!clean.startsWith("https://")) return false;
+      try {
+        const res = await fetch(`${clean}/health.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ok: true, ts: Date.now() })
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function autoConnectTopperPulseFirebase() {
+      const candidates = [];
+      if (state.firebaseUrl) candidates.push(state.firebaseUrl);
+      DEFAULT_FB_CANDIDATES.forEach(c => { if (!candidates.includes(c)) candidates.push(c); });
+      for (const url of candidates) {
+        if (await tryConnectFirebaseUrl(url)) {
+          state.firebaseUrl = url;
+          state.firebaseConnected = true;
+          saveLocalPrefs();
+          if (state.role === "host") {
+            await syncRoomToFirebase();
+          } else if (state.role === "student" && /^[0-9]{6}$/.test(state.roomCode)) {
+            try {
+              const mr = await fetch(`${state.firebaseUrl}/rooms/${state.roomCode}/meta.json`);
+              const m = mr.ok ? await mr.json() : null;
+              if (m) {
+                if (m.brandName) state.brandName = m.brandName;
+                if (m.quizTitle) state.quizTitle = m.quizTitle;
+                if (m.quizDateTime) state.quizDateTime = m.quizDateTime;
+          if (typeof m.showJoinDetails === "boolean") state.showJoinDetails = m.showJoinDetails;
+          if (typeof m.showPlayerCount === "boolean") state.showPlayerCount = m.showPlayerCount;
+          if (typeof m.showStudentLeaderboard === "boolean") state.showStudentLeaderboard = m.showStudentLeaderboard;
+                if (typeof m.showJoinDetails === "boolean") state.showJoinDetails = m.showJoinDetails;
+                if (typeof m.showPlayerCount === "boolean") state.showPlayerCount = m.showPlayerCount;
+                if (typeof m.showStudentLeaderboard === "boolean") state.showStudentLeaderboard = m.showStudentLeaderboard;
+                if (m.telegramUrl) state.telegramUrl = m.telegramUrl;
+                if (m.youtubeUrl) state.youtubeUrl = m.youtubeUrl;
+                if (m.liveSessionUrl !== undefined) state.liveSessionUrl = m.liveSessionUrl;
+                if (Array.isArray(m.questions) && m.questions.length > 0) state.questions = m.questions;
+              }
+            } catch (e) {}
+          }
+          startFirebasePolling();
+          renderAll();
+          return true;
+        }
+      }
+      return false;
+    }
+
+    async function syncRoomToFirebase(syncScores = false) {
+      if (!state.firebaseConnected || !state.firebaseUrl || state.role !== "host") return;
+      try {
+        const payload = {
+          brandName: state.brandName,
+          telegramUrl: state.telegramUrl,
+          youtubeUrl: state.youtubeUrl,
+          liveSessionUrl: state.liveSessionUrl,
+          quizDateTime: state.quizDateTime,
+          showJoinDetails: state.showJoinDetails,
+          showPlayerCount: state.showPlayerCount,
+          showStudentLeaderboard: state.showStudentLeaderboard,
+          quizTitle: state.quizTitle,
+          stage: state.stage,
+          currentQIndex: state.currentQIndex,
+          timeLeft: state.timeLeft,
+          questions: state.questions,
+          questionStartTime: state.questionStartTime,
+          updatedAt: Date.now()
+        };
+        if (syncScores && Object.keys(state.players).length > 0) {
+          await fetch(`${state.firebaseUrl}/rooms/${state.roomCode}/players.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(state.players)
+          });
+        }
+        await fetch(`${state.firebaseUrl}/rooms/${state.roomCode}/meta.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    async function pollFirebaseRoom() {
+      if (!state.firebaseConnected || !state.firebaseUrl) return;
+      try {
+        const res = await fetch(`${state.firebaseUrl}/rooms/${state.roomCode}.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+
+        if (state.role === "student" && !state.localStudentId && data.meta) {
+          const m = data.meta;
+          if (m.brandName) state.brandName = m.brandName;
+          if (m.quizTitle) state.quizTitle = m.quizTitle;
+          if (m.quizDateTime) state.quizDateTime = m.quizDateTime;
+          if (typeof m.showJoinDetails === "boolean") state.showJoinDetails = m.showJoinDetails;
+          if (typeof m.showPlayerCount === "boolean") state.showPlayerCount = m.showPlayerCount;
+          if (typeof m.showStudentLeaderboard === "boolean") state.showStudentLeaderboard = m.showStudentLeaderboard;
+          if (m.telegramUrl) state.telegramUrl = m.telegramUrl;
+          if (m.youtubeUrl) state.youtubeUrl = m.youtubeUrl;
+          if (m.liveSessionUrl !== undefined) state.liveSessionUrl = m.liveSessionUrl;
+          if (Array.isArray(m.questions) && m.questions.length > 0) state.questions = m.questions;
+          if (data.players) state.players = data.players;
+          renderAll();
+          return;
+        }
+        if (state.role === "student" && state.localStudentId && data.meta) {
+          // Remote student syncs stage, questions, timer, and scores from Host
+          const m = data.meta;
+          state.brandName = m.brandName || state.brandName;
+          if (m.telegramUrl) state.telegramUrl = m.telegramUrl;
+          if (m.youtubeUrl) state.youtubeUrl = m.youtubeUrl;
+          if (m.liveSessionUrl !== undefined) state.liveSessionUrl = m.liveSessionUrl;
+          if (m.quizDateTime) state.quizDateTime = m.quizDateTime;
+          state.quizTitle = m.quizTitle || state.quizTitle;
+          if (Array.isArray(m.questions) && m.questions.length > 0) {
+            state.questions = m.questions;
+          }
+          const prevMe = state.players[state.localStudentId];
+          const prevScore = prevMe ? prevMe.score : 0;
+          const prevGain = prevMe ? prevMe.lastGain : 0;
+          const stageChanged = state.stage !== m.stage || state.currentQIndex !== m.currentQIndex;
+          state.stage = m.stage || state.stage;
+          state.currentQIndex = m.currentQIndex || 0;
+          if (m.questionStartTime) state.questionStartTime = m.questionStartTime;
+          if (m.stage === "question" && m.questionStartTime) {
+            const q = state.questions[state.currentQIndex];
+            const elapsed = Math.floor((Date.now() - m.questionStartTime) / 1000);
+            state.timeLeft = Math.max(0, (q ? q.time : 20) - elapsed);
+          } else {
+            state.timeLeft = m.timeLeft || 0;
+          }
+          if (data.players) state.players = data.players;
+          if (data.responses) state.responses = data.responses;
+          const newMe = state.players[state.localStudentId];
+          const scoreChanged = newMe && (newMe.score !== prevScore || newMe.lastGain !== prevGain);
+          if (stageChanged || scoreChanged || m.stage === "question") renderAll();
+          return;
+        }
+
+        // Host pulls newly joined students, removes students who left, and merges responses
+        let changed = false;
+        const remotePlayers = data.players || {};
+        Object.entries(remotePlayers).forEach(([pid, p]) => {
+          if (!state.players[pid]) {
+            state.players[pid] = p;
+            playJoinSound();
+            changed = true;
+          } else {
+            state.players[pid].name = p.name;
+            state.players[pid].avatar = p.avatar;
+          }
+        });
+        Object.keys(state.players).forEach(pid => {
+          if (!state.players[pid].isBot && !remotePlayers[pid]) {
+            delete state.players[pid];
+            changed = true;
+          }
+        });
+        if (data.responses) {
+          Object.entries(data.responses).forEach(([qi, map]) => {
+            if (!state.responses[qi]) state.responses[qi] = {};
+            const before = Object.keys(state.responses[qi]).length;
+            Object.assign(state.responses[qi], map);
+            if (Object.keys(state.responses[qi]).length > before) changed = true;
+          });
+        }
+        if (changed) renderAll();
+      } catch (e) {}
+    }
+
+    function startFirebasePolling() {
+      if (firebasePollInterval) clearInterval(firebasePollInterval);
+      if (state.firebaseConnected) {
+        firebasePollInterval = setInterval(pollFirebaseRoom, 1400);
+      }
+    }
+
+    // ==================== QUIZ LOGIC ====================
+    function clearTimers() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      botTimeouts.forEach(t => clearTimeout(t));
+      botTimeouts = [];
+    }
+
+    function getSortedPlayers() {
+      return Object.values(state.players).sort((a, b) => b.score - a.score || b.correctCount - a.correctCount);
+    }
+
+    function startQuiz() {
+      if (state.questions.length === 0) {
+        showToast("Please add at least 1 question in Quiz Editor!", "error");
+        return;
+      }
+      if (Object.keys(state.players).length === 0) {
+        // Auto-add a few demo students if none joined so host isn't staring at 0
+        simulateStudents(5);
+      }
+      Object.values(state.players).forEach(p => {
+        p.score = 0; p.lastGain = 0; p.streak = 0; p.correctCount = 0;
+      });
+      state.responses = {};
+      state.currentQIndex = 0;
+      startQuestion(0);
+    }
+
+    function startQuestion(index) {
+      clearTimers();
+      state.currentQIndex = index;
+      state.stage = "question";
+      const q = state.questions[index];
+      state.timeLeft = q.time || 20;
+      state.questionStartTime = Date.now();
+      if (!state.responses[index]) state.responses[index] = {};
+
+      syncRoomToFirebase();
+      renderAll();
+
+      // Schedule simulated bots to answer realistically
+      Object.values(state.players).filter(p => p.isBot).forEach(bot => {
+        const delay = 1200 + Math.random() * Math.max(2500, (q.time - 3) * 1000);
+        const t = setTimeout(() => {
+          if (state.stage !== "question" || state.currentQIndex !== index) return;
+          const isSmart = Math.random() < 0.68;
+          const opt = isSmart ? q.correct : Math.floor(Math.random() * 4);
+          submitResponse(bot.id, index, opt, delay);
+        }, delay);
+        botTimeouts.push(t);
+      });
+
+      timerInterval = setInterval(() => {
+        state.timeLeft -= 1;
+        if (state.timeLeft <= 5 && state.timeLeft > 0) playTickSound();
+        updateTimerUI();
+        if (state.timeLeft <= 0) {
+          revealAnswer();
+        }
+      }, 1000);
+    }
+
+    function submitResponse(playerId, qIndex, optionIdx, elapsedMs = null) {
+      if (state.stage !== "question" || state.currentQIndex !== qIndex) return;
+      if (!state.responses[qIndex]) state.responses[qIndex] = {};
+      if (state.responses[qIndex][playerId]) return; // already answered
+
+      const q = state.questions[qIndex];
+      const maxMs = ((q && q.time) ? q.time : 20) * 1000;
+      const rawElapsed = elapsedMs !== null ? elapsedMs : (state.questionStartTime ? (Date.now() - state.questionStartTime) : 2000);
+      const timeMs = Math.max(200, Math.min(maxMs, rawElapsed));
+      state.responses[qIndex][playerId] = { option: optionIdx, timeMs };
+
+      if (state.firebaseConnected && state.firebaseUrl && playerId === state.localStudentId) {
+        fetch(`${state.firebaseUrl}/rooms/${state.roomCode}/responses/${qIndex}/${playerId}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ option: optionIdx, timeMs })
+        }).catch(() => {});
+      }
+
+      renderAll();
+
+      // Only Host auto-reveals when everyone has answered (in demo or live mode)
+      if (!state.firebaseConnected || state.role === "host") {
+        const totalPlayers = Object.keys(state.players).length;
+        const totalAnswered = Object.keys(state.responses[qIndex]).length;
+        if (totalPlayers > 0 && totalAnswered >= totalPlayers) {
+          setTimeout(() => {
+            if (state.stage === "question" && state.currentQIndex === qIndex) revealAnswer();
+          }, 650);
+        }
+      }
+    }
+
+    function revealAnswer() {
+      if (state.stage !== "question") return;
+      if (state.firebaseConnected && state.role !== "host") return;
+      clearTimers();
+      state.stage = "revealed";
+      const q = state.questions[state.currentQIndex];
+      const maxMs = (q.time || 20) * 1000;
+      const qResp = state.responses[state.currentQIndex] || {};
+
+      Object.values(state.players).forEach(p => {
+        const r = qResp[p.id];
+        if (r && r.option === q.correct) {
+          const speedRatio = Math.max(0, Math.min(1, 1 - r.timeMs / maxMs));
+          const pts = Math.round(500 + speedRatio * 500);
+          p.score += pts;
+          p.lastGain = pts;
+          p.streak = (p.streak || 0) + 1;
+          p.correctCount = (p.correctCount || 0) + 1;
+        } else {
+          p.lastGain = 0;
+          p.streak = 0;
+        }
+      });
+
+      playRevealSound();
+      syncRoomToFirebase(true);
+      renderAll();
+    }
+
+    function showLeaderboard() {
+      clearTimers();
+      state.stage = "leaderboard";
+      syncRoomToFirebase(true);
+      renderAll();
+    }
+
+    function nextStepFromLeaderboard() {
+      if (state.currentQIndex + 1 < state.questions.length) {
+        startQuestion(state.currentQIndex + 1);
+      } else {
+        showPodium();
+      }
+    }
+
+    function showPodium() {
+      clearTimers();
+      state.stage = "podium";
+      playFanfare();
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
+        setTimeout(() => confetti({ particleCount: 70, spread: 90, origin: { y: 0.5 } }), 450);
+      }
+      syncRoomToFirebase(true);
+      renderAll();
+    }
+
+    function simulateStudents(count = 8) {
+      const existingNames = new Set(Object.values(state.players).map(p => p.name));
+      const available = DEMO_STUDENT_NAMES.filter(n => !existingNames.has(n));
+      const toAdd = available.slice(0, count);
+      if (toAdd.length === 0) {
+        showToast("Demo students are already in the lobby!", "info");
+        return;
+      }
+      toAdd.forEach((name, i) => {
+        setTimeout(() => {
+          const id = "bot_" + Math.random().toString(36).slice(2, 8);
+          state.players[id] = {
+            id,
+            name,
+            avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)],
+            score: 0,
+            lastGain: 0,
+            streak: 0,
+            correctCount: 0,
+            isBot: true
+          };
+          playJoinSound();
+          renderAll();
+        }, i * 160);
+      });
+    }
+
+    function downloadCSV() {
+      const rows = [["Rank", "Student Name", "Correct Answers", "Total Questions", "Total Points"]];
+      getSortedPlayers().forEach((p, idx) => {
+        rows.push([idx + 1, `"${p.name.replace(/"/g, '""')}"`, p.correctCount || 0, state.questions.length, p.score]);
+      });
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${state.brandName.toLowerCase().replace(/\s+/g, "_")}_results.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Results CSV downloaded!", "success");
+    }
+
+    // ==================== RENDERERS ====================
+    function renderAll() {
+      // Brand & Connection
+      document.getElementById("brand-name-display").textContent = state.brandName;
+      const safeTg = (state.telegramUrl && state.telegramUrl.startsWith("http")) ? state.telegramUrl : "https://t.me/";
+      ["student-notes-join-link", "student-notes-wait-link", "student-notes-final-link"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = safeTg;
+      });
+      const safeYt = (state.youtubeUrl && state.youtubeUrl.startsWith("http")) ? state.youtubeUrl : "https://www.youtube.com/";
+      ["student-yt-join-link", "student-yt-wait-link", "student-yt-final-link"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = safeYt;
+      });
+      const safeLive = (state.liveSessionUrl && state.liveSessionUrl.startsWith("http")) ? state.liveSessionUrl : safeYt;
+      ["student-live-join-link", "student-live-wait-link", "student-live-final-link"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = safeLive;
+      });
+      const sjTopic = document.getElementById("sj-quiz-topic");
+      const sjDt = document.getElementById("sj-quiz-datetime");
+      const sjCnt = document.getElementById("sj-quiz-count");
+      if (sjTopic) sjTopic.textContent = state.quizTitle;
+      if (sjDt) sjDt.textContent = state.quizDateTime || "Live Soon";
+      if (sjCnt) sjCnt.textContent = `${state.questions.length} MCQs`;
+      const detailsCard = document.getElementById("sj-details-card");
+      if (detailsCard) detailsCard.classList.toggle("hidden", !state.showJoinDetails);
+
+      const joinedNum = Object.keys(state.players).length;
+      const joinedLabel = `${joinedNum} Student${joinedNum === 1 ? "" : "s"} Joined`;
+      const sjPill = document.getElementById("sj-joined-pill");
+      const swPill = document.getElementById("sw-joined-pill");
+      if (sjPill) sjPill.classList.toggle("hidden", !state.showPlayerCount);
+      if (swPill) swPill.classList.toggle("hidden", !state.showPlayerCount);
+      const sjTxt = document.getElementById("sj-joined-count-text");
+      const swTxt = document.getElementById("sw-joined-count-text");
+      if (sjTxt) sjTxt.textContent = joinedLabel;
+      if (swTxt) swTxt.textContent = joinedLabel;
+      document.getElementById("student-brand-header").textContent = state.brandName + " Student";
+      document.getElementById("connection-dot").className = `w-2 h-2 rounded-full inline-block ${state.firebaseConnected ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`;
+      document.getElementById("connection-label").textContent = state.firebaseConnected ? "Live Multiplayer (Firebase)" : "Demo / Classroom Mode";
+
+      // Live dot on Student tab
+      const liveBadge = document.getElementById("student-live-badge");
+      if (state.stage === "question") liveBadge.classList.remove("hidden");
+      else liveBadge.classList.add("hidden");
+
+      // Active View Switching
+      ["host", "student", "editor"].forEach(tab => {
+        document.getElementById(`view-${tab}`).classList.toggle("hidden", state.activeTab !== tab);
+        const btn = document.getElementById(`tab-${tab}`);
+        if (state.activeTab === tab) {
+          btn.className = "nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow relative";
+        } else {
+          btn.className = "nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white relative";
+        }
+      });
+
+      renderHost();
+      renderStudent();
+      if (state.activeTab === "editor") renderEditor();
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function updateTimerUI() {
+      const q = state.questions[state.currentQIndex];
+      const total = (q && q.time) ? q.time : 20;
+      const pct = Math.max(0, (state.timeLeft / total) * 100);
+      const pill = document.getElementById("hq-timer-pill");
+      document.getElementById("hq-timer-value").textContent = Math.max(0, state.timeLeft);
+      document.getElementById("hq-timer-bar").style.width = pct + "%";
+      document.getElementById("sq-timer").textContent = Math.max(0, state.timeLeft) + "s";
+
+      if (state.timeLeft <= 5) {
+        pill.className = "flex items-center gap-2 px-4 py-1.5 rounded-xl bg-rose-600/30 border border-rose-500 text-rose-200 font-black text-lg min-w-[82px] justify-center animate-pulse";
+      } else if (state.timeLeft <= 10) {
+        pill.className = "flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 font-black text-lg min-w-[82px] justify-center";
+      } else {
+        pill.className = "flex items-center gap-2 px-4 py-1.5 rounded-xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-200 font-black text-lg min-w-[82px] justify-center";
+      }
+    }
+
+    function renderHost() {
+      const stages = ["lobby", "question", "leaderboard", "podium"];
+      const activeStageKey = state.stage === "revealed" ? "question" : state.stage;
+      stages.forEach(s => {
+        document.getElementById(`host-${s}`).classList.toggle("hidden", activeStageKey !== s);
+      });
+
+      if (activeStageKey === "lobby") {
+        document.getElementById("lobby-quiz-title").textContent = state.quizTitle;
+        document.getElementById("room-code-display").textContent = formatRoomCode(state.roomCode);
+        document.getElementById("lobby-q-count").textContent = state.questions.length;
+        const players = Object.values(state.players);
+        document.getElementById("lobby-player-count").textContent = `${players.length} Joined`;
+
+        const grid = document.getElementById("lobby-players-grid");
+        if (players.length === 0) {
+          grid.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center text-center py-8 text-slate-500">
+              <div class="text-3xl mb-2">👋</div>
+              <p class="text-sm font-semibold text-slate-400">Waiting for students to join...</p>
+              <p class="text-xs mt-1">Click <strong class="text-violet-300">Simulate 8 Students</strong> or join via the Student tab.</p>
+            </div>`;
+        } else {
+          grid.innerHTML = players.map(p => `
+            <div class="pop-in inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-bold text-white shadow-sm">
+              ${renderAvatarHtml(p.avatar, "w-6 h-6", "text-base")}
+              <span>${escapeHtml(p.name)}</span>
+              ${p.id === state.localStudentId ? '<span class="px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-300 text-[10px]">YOU</span>' : ''}
+            </div>
+          `).join("");
+        }
+      }
+
+      if (activeStageKey === "question") {
+        const q = state.questions[state.currentQIndex];
+        const qResp = state.responses[state.currentQIndex] || {};
+        const totalPlayers = Object.keys(state.players).length;
+        const respList = Object.values(qResp);
+        const isRevealed = state.stage === "revealed";
+
+        document.getElementById("hq-progress-badge").textContent = `Q ${state.currentQIndex + 1} / ${state.questions.length}`;
+        document.getElementById("hq-room-badge").innerHTML = `Room: <strong class="text-slate-200 tracking-wider">${formatRoomCode(state.roomCode)}</strong>`;
+        document.getElementById("hq-response-count").textContent = `${respList.length} / ${totalPlayers}`;
+        document.getElementById("hq-question-text").textContent = q.text;
+        const hqImg = document.getElementById("hq-question-image");
+        if (q.imageUrl) {
+          hqImg.src = q.imageUrl;
+          hqImg.classList.remove("hidden");
+        } else {
+          hqImg.removeAttribute("src");
+          hqImg.classList.add("hidden");
+        }
+        updateTimerUI();
+
+        document.getElementById("hq-reveal-btn").classList.toggle("hidden", isRevealed);
+        document.getElementById("hq-leaderboard-btn").classList.toggle("hidden", !isRevealed);
+        const banner = document.getElementById("hq-reveal-banner");
+        banner.classList.toggle("hidden", !isRevealed);
+        if (isRevealed) {
+          document.getElementById("hq-correct-banner-text").textContent = `Correct Answer: ${OPTION_THEMES[q.correct].label} — ${q.options[q.correct]}`;
+        }
+
+        // Count votes per option
+        const counts = [0, 0, 0, 0];
+        respList.forEach(r => { if (r.option >= 0 && r.option < 4) counts[r.option]++; });
+        const maxCount = Math.max(1, ...counts);
+        const showBars = isRevealed || !state.hideBarsUntilReveal;
+
+        const barsGrid = document.getElementById("hq-bars-grid");
+        barsGrid.innerHTML = q.options.map((optText, idx) => {
+          const theme = OPTION_THEMES[idx];
+          const count = counts[idx];
+          const pctHeight = showBars ? Math.max(8, Math.round((count / maxCount) * 100)) : 8;
+          const isCorrect = idx === q.correct;
+          const dimClass = isRevealed && !isCorrect ? "opacity-40" : "opacity-100";
+          const ringClass = isRevealed && isCorrect ? "ring-2 ring-emerald-400 shadow-lg shadow-emerald-500/20" : "";
+
+          return `
+            <div class="flex flex-col items-stretch transition-opacity duration-300 ${dimClass}">
+              <div class="h-40 sm:h-48 flex flex-col justify-end items-center pb-2">
+                <div class="text-sm font-black ${isRevealed && isCorrect ? 'text-emerald-300' : 'text-slate-300'} mb-1.5 flex items-center gap-1">
+                  ${showBars ? count : '?'}
+                  ${isRevealed && isCorrect ? '<span class="text-emerald-400">✓</span>' : ''}
+                </div>
+                <div class="w-16 sm:w-20 bg-slate-800/70 rounded-t-2xl h-32 sm:h-36 flex items-end overflow-hidden border border-slate-700/60">
+                  <div class="bar-fill w-full bg-gradient-to-t ${theme.bar} rounded-t-xl" style="height: ${pctHeight}%"></div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-900/90 border ${theme.border} ${ringClass} flex items-start gap-2.5 min-h-[72px]">
+                <span class="w-7 h-7 rounded-lg ${theme.badge} text-white font-black text-xs flex items-center justify-center shrink-0">${theme.label}</span>
+                <span class="text-xs sm:text-sm font-bold text-white leading-snug">${escapeHtml(optText)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (activeStageKey === "leaderboard") {
+        const sorted = getSortedPlayers().slice(0, 10);
+        const maxScore = Math.max(1000, sorted[0]?.score || 1000);
+        const isLast = state.currentQIndex + 1 >= state.questions.length;
+        document.getElementById("hl-next-label").textContent = isLast ? "Show Final Podium 🏆" : "Next Question";
+
+        document.getElementById("hl-list").innerHTML = sorted.map((p, idx) => {
+          const widthPct = Math.max(12, Math.round((p.score / maxScore) * 100));
+          const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+          return `
+            <div class="bg-slate-950/60 border ${p.id === state.localStudentId ? 'border-indigo-500' : 'border-slate-800'} rounded-2xl p-3 sm:p-3.5 flex items-center gap-3">
+              <div class="w-9 text-center font-black text-base ${idx < 3 ? '' : 'text-slate-400'}">${medal}</div>
+              <div class="w-9 h-9 flex items-center justify-center shrink-0">${renderAvatarHtml(p.avatar, "w-9 h-9", "text-2xl")}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-bold text-sm text-white truncate">${escapeHtml(p.name)}</span>
+                    ${p.streak >= 2 ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">🔥 ${p.streak}</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${p.lastGain > 0 ? `<span class="text-xs font-bold text-emerald-400">+${p.lastGain}</span>` : ''}
+                    <span class="font-black text-sm text-white">${p.score.toLocaleString()} pts</span>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="leaderboard-bar h-full rounded-full ${idx === 0 ? 'bg-gradient-to-r from-amber-500 to-yellow-300' : 'bg-gradient-to-r from-indigo-600 to-violet-400'}" style="width: ${widthPct}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (activeStageKey === "podium") {
+        document.getElementById("podium-quiz-title").textContent = state.quizTitle;
+        const sorted = getSortedPlayers();
+        const top3 = [sorted[1], sorted[0], sorted[2]]; // 2nd, 1st, 3rd visual order
+        const heights = ["h-28 sm:h-36", "h-40 sm:h-48", "h-24 sm:h-28"];
+        const colors = [
+          "from-slate-500 to-slate-300 text-slate-950",
+          "from-amber-500 to-yellow-300 text-slate-950",
+          "from-orange-700 to-amber-500 text-white"
+        ];
+        const ranks = ["2nd", "1st 👑", "3rd"];
+
+        document.getElementById("podium-stage").innerHTML = top3.map((p, idx) => {
+          if (!p) return `<div></div>`;
+          return `
+            <div class="flex flex-col items-center">
+              <div class="mb-1.5 flex items-center justify-center">${renderAvatarHtml(p.avatar, "w-14 h-14 sm:w-16 sm:h-16 border-2 border-white/30 shadow-lg", "text-3xl sm:text-4xl")}</div>
+              <div class="font-extrabold text-xs sm:text-sm text-white truncate max-w-[110px]">${escapeHtml(p.name)}</div>
+              <div class="text-[11px] font-bold text-indigo-300 mb-2">${p.score.toLocaleString()} pts</div>
+              <div class="w-full ${heights[idx]} rounded-t-2xl bg-gradient-to-t ${colors[idx]} flex flex-col items-center justify-start pt-3 font-black text-sm sm:text-lg shadow-xl">
+                ${ranks[idx]}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("podium-full-table").innerHTML = sorted.map((p, idx) => `
+          <tr class="${p.id === state.localStudentId ? 'bg-indigo-500/10' : ''}">
+            <td class="py-2.5 px-3 font-bold text-slate-300">#${idx + 1}</td>
+            <td class="py-2.5 px-3 font-bold text-white flex items-center gap-2">${renderAvatarHtml(p.avatar, "w-7 h-7", "text-lg")}<span>${escapeHtml(p.name)}</span></td>
+            <td class="py-2.5 px-3 text-right text-emerald-400 font-semibold">${p.correctCount || 0} / ${state.questions.length}</td>
+            <td class="py-2.5 px-3 text-right font-black text-white">${p.score.toLocaleString()}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function renderStudent() {
+      const screens = ["join", "waiting", "question", "feedback", "final"];
+      const player = state.localStudentId ? state.players[state.localStudentId] : null;
+      const pill = document.getElementById("student-room-pill");
+
+      let activeScreen = "join";
+      if (player) {
+        pill.textContent = `Room ${formatRoomCode(state.roomCode)}`;
+        pill.className = "px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold";
+        if (state.stage === "lobby") activeScreen = "waiting";
+        else if (state.stage === "question") activeScreen = "question";
+        else if (state.stage === "revealed" || state.stage === "leaderboard") activeScreen = "feedback";
+        else if (state.stage === "podium") activeScreen = "final";
+      } else {
+        pill.textContent = "Not Joined";
+        pill.className = "px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold";
+      }
+
+      screens.forEach(s => {
+        document.getElementById(`student-${s}-screen`).classList.toggle("hidden", activeScreen !== s);
+      });
+
+      if (activeScreen === "waiting" && player) {
+        document.getElementById("student-wait-avatar").innerHTML = renderAvatarHtml(player.avatar, "w-full h-full", "text-4xl");
+        document.getElementById("student-wait-name").textContent = `Welcome, ${player.name}!`;
+      }
+
+      if (activeScreen === "question" && player) {
+        const q = state.questions[state.currentQIndex];
+        const myResp = (state.responses[state.currentQIndex] || {})[player.id];
+        document.getElementById("sq-progress").textContent = `Question ${state.currentQIndex + 1} / ${state.questions.length}`;
+        document.getElementById("sq-timer").textContent = Math.max(0, state.timeLeft) + "s";
+        document.getElementById("sq-text").textContent = q.text;
+        const sqImg = document.getElementById("sq-question-image");
+        if (q.imageUrl) {
+          sqImg.src = q.imageUrl;
+          sqImg.classList.remove("hidden");
+        } else {
+          sqImg.removeAttribute("src");
+          sqImg.classList.add("hidden");
+        }
+        document.getElementById("sq-locked-notice").classList.toggle("hidden", !myResp);
+
+        const optBox = document.getElementById("sq-options");
+        optBox.innerHTML = q.options.map((opt, idx) => {
+          const theme = OPTION_THEMES[idx];
+          const isPicked = myResp && myResp.option === idx;
+          const disabledClass = myResp ? (isPicked ? "ring-2 ring-white scale-[1.01]" : "opacity-40") : "hover:brightness-110 active:scale-95";
+          return `
+            <button data-opt-idx="${idx}" ${myResp ? "disabled" : ""} class="student-opt-btn w-full p-3.5 rounded-2xl ${theme.bg} text-white font-bold text-left text-sm flex items-center gap-3 shadow-md transition-all ${disabledClass}">
+              <span class="w-7 h-7 rounded-lg bg-black/25 flex items-center justify-center font-black text-xs shrink-0">${theme.label}</span>
+              <span class="leading-snug">${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join("");
+
+        optBox.querySelectorAll(".student-opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-opt-idx"));
+            playTone(660, 0.08, "sine", 0.07);
+            submitResponse(player.id, state.currentQIndex, idx);
+          });
+        });
+      }
+
+      if (activeScreen === "feedback" && player) {
+        const q = state.questions[state.currentQIndex];
+        const myResp = (state.responses[state.currentQIndex] || {})[player.id];
+        const isCorrect = myResp && myResp.option === q.correct;
+        const sorted = getSortedPlayers();
+        const myRank = sorted.findIndex(p => p.id === player.id) + 1;
+
+        const iconBox = document.getElementById("sf-icon-box");
+        iconBox.textContent = isCorrect ? "🎉" : "💡";
+        iconBox.className = `w-16 h-16 rounded-2xl flex items-center justify-center text-3xl ${isCorrect ? "bg-emerald-500/20 border border-emerald-400/40" : "bg-rose-500/20 border border-rose-400/40"}`;
+        document.getElementById("sf-title").textContent = isCorrect ? "Correct!" : (myResp ? "Not quite!" : "Time's up!");
+        document.getElementById("sf-points").textContent = isCorrect ? `+${player.lastGain} points` : "+0 points";
+        document.getElementById("sf-points").className = `text-base font-bold mt-1 ${isCorrect ? "text-emerald-400" : "text-rose-400"}`;
+        document.getElementById("sf-correct-detail").textContent = `Correct Answer: ${OPTION_THEMES[q.correct].label} — ${q.options[q.correct]}`;
+        document.getElementById("sf-total-score").textContent = player.score.toLocaleString();
+        document.getElementById("sf-rank").textContent = `#${myRank} of ${sorted.length}`;
+        const buildMiniLb = () => sorted.slice(0, 10).map((p, idx) => {
+          const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+          return `
+            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl ${p.id === player.id ? "bg-indigo-600/30 border border-indigo-400/50" : "bg-slate-900/80 border border-slate-800"} text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 text-center font-black shrink-0">${medal}</span>
+                ${renderAvatarHtml(p.avatar, "w-5 h-5", "text-sm")}
+                <span class="font-bold text-white truncate">${escapeHtml(p.name)}</span>
+              </div>
+              <span class="font-black text-amber-300 shrink-0">${p.score.toLocaleString()}</span>
+            </div>`;
+        }).join("");
+        const sfLbBox = document.getElementById("sf-leaderboard-box");
+        const sfLbList = document.getElementById("sf-leaderboard-list");
+        if (sfLbBox && sfLbList) {
+          sfLbBox.classList.toggle("hidden", !state.showStudentLeaderboard);
+          if (state.showStudentLeaderboard) sfLbList.innerHTML = buildMiniLb();
+        }
+      }
+
+      if (activeScreen === "final" && player) {
+        const sorted = getSortedPlayers();
+        const myRank = sorted.findIndex(p => p.id === player.id) + 1;
+        const acc = state.questions.length ? Math.round(((player.correctCount || 0) / state.questions.length) * 100) : 0;
+        document.getElementById("sfin-rank-text").textContent = `You finished #${myRank} of ${sorted.length}!`;
+        document.getElementById("sfin-score").textContent = player.score.toLocaleString();
+        document.getElementById("sfin-accuracy").textContent = `${acc}%`;
+        const sfinLbBox = document.getElementById("sfin-leaderboard-box");
+        const sfinLbList = document.getElementById("sfin-leaderboard-list");
+        if (sfinLbBox && sfinLbList) {
+          sfinLbBox.classList.toggle("hidden", !state.showStudentLeaderboard);
+          if (state.showStudentLeaderboard) {
+            sfinLbList.innerHTML = sorted.slice(0, 10).map((p, idx) => {
+              const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+              return `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl ${p.id === player.id ? "bg-indigo-600/30 border border-indigo-400/50" : "bg-slate-900/80 border border-slate-800"} text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-6 text-center font-black shrink-0">${medal}</span>
+                    ${renderAvatarHtml(p.avatar, "w-5 h-5", "text-sm")}
+                    <span class="font-bold text-white truncate">${escapeHtml(p.name)}</span>
+                  </div>
+                  <span class="font-black text-amber-300 shrink-0">${p.score.toLocaleString()}</span>
+                </div>`;
+            }).join("");
+          }
+        }
+      }
+    }
+
+    function renderEditor() {
+      document.getElementById("editor-quiz-title").value = state.quizTitle;
+      const list = document.getElementById("editor-questions-list");
+      list.innerHTML = state.questions.map((q, qIdx) => `
+        <div class="bg-slate-950/65 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-bold">Question ${qIdx + 1}</span>
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-slate-400 flex items-center gap-1.5">
+                <span>Timer:</span>
+                <select data-q-time="${qIdx}" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white font-semibold">
+                  ${[10, 15, 20, 30, 45, 60].map(sec => `<option value="${sec}" ${q.time === sec ? "selected" : ""}>${sec}s</option>`).join("")}
+                </select>
+              </label>
+              <button data-q-del="${qIdx}" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/30 text-slate-400 hover:text-rose-300 transition-colors" title="Delete Question">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <input data-q-text="${qIdx}" type="text" value="${escapeHtml(q.text)}" placeholder="Type your question here..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-500 focus:outline-none text-sm font-bold text-white" />
+
+          <div class="flex flex-wrap items-center gap-2 bg-slate-900/70 border border-slate-800 rounded-xl p-2.5">
+            <i data-lucide="image" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+            <input data-q-img-url="${qIdx}" type="text" value="${escapeHtml(q.imageUrl && !q.imageUrl.startsWith('data:') ? q.imageUrl : '')}" placeholder="Optional: Paste image URL (map/cartoon/photo) or upload →" class="flex-1 min-w-[180px] bg-transparent text-xs text-slate-200 focus:outline-none" />
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-indigo-300 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Upload Image</span>
+              <input data-q-img-file="${qIdx}" type="file" accept="image/*" class="hidden" />
+            </label>
+            ${q.imageUrl ? `<button type="button" data-q-img-clear="${qIdx}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold shrink-0">Remove</button>` : ''}
+          </div>
+          ${q.imageUrl ? `<img src="${q.imageUrl}" alt="Preview" class="max-h-36 rounded-xl border border-slate-700 object-contain bg-slate-950/60" />` : ''}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.options.map((opt, oIdx) => `
+              <div class="flex items-center gap-2 bg-slate-900/90 border ${q.correct === oIdx ? 'border-emerald-500/70' : 'border-slate-800'} rounded-xl px-3 py-2">
+                <input type="radio" name="correct_${qIdx}" value="${oIdx}" ${q.correct === oIdx ? "checked" : ""} data-q-correct="${qIdx}" class="w-4 h-4 accent-emerald-500 cursor-pointer" title="Mark as Correct Answer" />
+                <span class="w-6 h-6 rounded-md ${OPTION_THEMES[oIdx].badge} text-white text-xs font-black flex items-center justify-center shrink-0">${OPTION_THEMES[oIdx].label}</span>
+                <input data-q-opt="${qIdx}_${oIdx}" type="text" value="${escapeHtml(opt)}" placeholder="Option ${OPTION_THEMES[oIdx].label}" class="flex-1 bg-transparent text-xs sm:text-sm text-white focus:outline-none font-medium" />
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      // Attach listeners
+      list.querySelectorAll("[data-q-text]").forEach(inp => {
+        inp.addEventListener("input", e => { state.questions[Number(inp.dataset.qText)].text = e.target.value; });
+      });
+      list.querySelectorAll("[data-q-img-url]").forEach(inp => {
+        inp.addEventListener("change", e => {
+          const qi = Number(inp.dataset.qImgUrl);
+          state.questions[qi].imageUrl = e.target.value.trim();
+          renderEditor();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      });
+      list.querySelectorAll("[data-q-img-file]").forEach(inp => {
+        inp.addEventListener("change", e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const qi = Number(inp.dataset.qImgFile);
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+              const maxW = 720;
+              const scale = Math.min(1, maxW / img.width);
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              state.questions[qi].imageUrl = canvas.toDataURL("image/jpeg", 0.72);
+              renderEditor();
+              if (typeof lucide !== "undefined") lucide.createIcons();
+              showToast("Image added & optimized for live quiz!", "success");
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+      list.querySelectorAll("[data-q-img-clear]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.questions[Number(btn.dataset.qImgClear)].imageUrl = "";
+          renderEditor();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+          showToast("Image removed.", "info");
+        });
+      });
+      list.querySelectorAll("[data-q-time]").forEach(sel => {
+        sel.addEventListener("change", e => { state.questions[Number(sel.dataset.qTime)].time = Number(e.target.value); });
+      });
+      list.querySelectorAll("[data-q-correct]").forEach(rad => {
+        rad.addEventListener("change", e => {
+          state.questions[Number(rad.dataset.qCorrect)].correct = Number(e.target.value);
+          renderEditor();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      });
+      list.querySelectorAll("[data-q-opt]").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const [qi, oi] = inp.dataset.qOpt.split("_").map(Number);
+          state.questions[qi].options[oi] = e.target.value;
+        });
+      });
+      list.querySelectorAll("[data-q-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.questions.length <= 1) {
+            showToast("At least 1 question is required.", "error");
+            return;
+          }
+          state.questions.splice(Number(btn.dataset.qDel), 1);
+          renderEditor();
+          if (typeof lucide !== "undefined") lucide.createIcons();
+          showToast("Question removed.", "info");
+        });
+      });
+    }
+
+    function syncPhotoPreviewUI() {
+      const row = document.getElementById("student-photo-preview-row");
+      const img = document.getElementById("student-photo-preview");
+      if (state.selectedAvatar && state.selectedAvatar.startsWith("data:image/")) {
+        img.src = state.selectedAvatar;
+        row.classList.remove("hidden");
+      } else {
+        row.classList.add("hidden");
+      }
+    }
+
+    function renderAvatarPicker() {
+      const box = document.getElementById("avatar-picker");
+      box.innerHTML = AVATARS.map(av => `
+        <button type="button" data-av="${av}" class="av-btn h-10 rounded-xl flex items-center justify-center text-xl border transition-all ${state.selectedAvatar === av ? 'bg-indigo-600/30 border-indigo-400 scale-105' : 'bg-slate-950 border-slate-800 hover:border-slate-600'}">${av}</button>
+      `).join("");
+      box.querySelectorAll(".av-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedAvatar = btn.dataset.av;
+          syncPhotoPreviewUI();
+          renderAvatarPicker();
+        });
+      });
+    }
+
+    // ==================== EVENT WIRING ====================
+    function initEvents() {
+      // Tabs
+      document.getElementById("tab-host").addEventListener("click", () => { if (state.studentLocked) return; state.activeTab = "host"; state.role = "host"; renderAll(); });
+      document.getElementById("tab-student").addEventListener("click", () => { state.activeTab = "student"; renderAll(); });
+      document.getElementById("tab-editor").addEventListener("click", () => { if (state.studentLocked) return; state.activeTab = "editor"; renderAll(); });
+      document.getElementById("quick-test-student-btn").addEventListener("click", () => {
+        state.activeTab = "student";
+        document.getElementById("student-code-input").value = state.roomCode;
+        renderAll();
+      });
+
+      // Sound toggle
+      document.getElementById("sound-toggle-btn").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById("sound-icon").setAttribute("data-lucide", state.soundEnabled ? "volume-2" : "volume-x");
+        if (typeof lucide !== "undefined") lucide.createIcons();
+        showToast(state.soundEnabled ? "Sound On" : "Sound Muted", "info");
+      });
+
+      // Copy & New Room Code
+      document.getElementById("copy-code-btn").addEventListener("click", () => {
+        const text = state.roomCode;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`Room code ${text} copied!`, "success")).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(`Room code ${text} copied!`, "success");
+      }
+
+      document.getElementById("copy-student-link-btn").addEventListener("click", () => {
+        const base = window.location.href.split("?")[0];
+        const joinUrl = `${base}?mode=student&room=${state.roomCode}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(joinUrl).then(() => showToast("Student join link copied!", "success")).catch(() => fallbackCopy(joinUrl));
+        } else {
+          fallbackCopy(joinUrl);
+        }
+      });
+
+      document.getElementById("new-code-btn").addEventListener("click", () => {
+        state.roomCode = generateRoomCode();
+        state.players = {};
+        state.localStudentId = null;
+        syncRoomToFirebase();
+        renderAll();
+        showToast("New room code generated!", "info");
+      });
+
+      // Host Lobby Controls
+      document.getElementById("simulate-students-btn").addEventListener("click", () => simulateStudents(8));
+      document.getElementById("clear-students-btn").addEventListener("click", () => {
+        state.players = {};
+        state.responses = {};
+        state.localStudentId = null;
+        if (state.firebaseConnected && state.firebaseUrl) {
+          fetch(`${state.firebaseUrl}/rooms/${state.roomCode}/players.json`, { method: "DELETE" }).catch(() => {});
+          fetch(`${state.firebaseUrl}/rooms/${state.roomCode}/responses.json`, { method: "DELETE" }).catch(() => {});
+        }
+        renderAll();
+        showToast("Lobby cleared.", "info");
+      });
+      document.getElementById("hide-bars-toggle").addEventListener("change", e => {
+        state.hideBarsUntilReveal = e.target.checked;
+      });
+      document.getElementById("start-quiz-btn").addEventListener("click", startQuiz);
+
+      // Host Active Question Controls
+      document.getElementById("hq-reveal-btn").addEventListener("click", revealAnswer);
+      document.getElementById("hq-leaderboard-btn").addEventListener("click", showLeaderboard);
+      document.getElementById("hq-exit-btn").addEventListener("click", () => {
+        clearTimers();
+        state.stage = "lobby";
+        syncRoomToFirebase();
+        renderAll();
+      });
+      document.getElementById("hl-next-btn").addEventListener("click", nextStepFromLeaderboard);
+      document.getElementById("podium-download-csv-btn").addEventListener("click", downloadCSV);
+      document.getElementById("podium-restart-btn").addEventListener("click", () => {
+        clearTimers();
+        state.stage = "lobby";
+        syncRoomToFirebase();
+        renderAll();
+      });
+
+      // Student Join Controls
+      document.getElementById("student-avatar-file").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 120;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            state.selectedAvatar = canvas.toDataURL("image/jpeg", 0.72);
+            syncPhotoPreviewUI();
+            renderAvatarPicker();
+            showToast("Profile photo added!", "success");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("student-photo-clear-btn").addEventListener("click", () => {
+        state.selectedAvatar = AVATARS[0];
+        document.getElementById("student-avatar-file").value = "";
+        syncPhotoPreviewUI();
+        renderAvatarPicker();
+      });
+
+      document.getElementById("autofill-code-btn").addEventListener("click", () => {
+        document.getElementById("student-code-input").value = state.roomCode;
+      });
+      document.getElementById("student-join-btn").addEventListener("click", async () => {
+        const enteredCode = document.getElementById("student-code-input").value.replace(/\s+/g, "");
+        const name = document.getElementById("student-name-input").value.trim();
+        if (!/^[0-9]{6}$/.test(enteredCode)) {
+          showToast("Please enter a valid 6-digit Room Code.", "error");
+          return;
+        }
+        if (!name) {
+          showToast("Please enter your name to join!", "error");
+          return;
+        }
+
+        if (state.firebaseConnected && state.firebaseUrl) {
+          try {
+            const res = await fetch(`${state.firebaseUrl}/rooms/${enteredCode}/meta.json`);
+            const meta = res.ok ? await res.json() : null;
+            if (!meta) {
+              showToast(`Room ${enteredCode} not found! Check the code on teacher's screen.`, "error");
+              return;
+            }
+            state.roomCode = enteredCode;
+            state.role = "student";
+            state.stage = meta.stage || "lobby";
+            state.quizTitle = meta.quizTitle || state.quizTitle;
+            state.questions = Array.isArray(meta.questions) ? meta.questions : state.questions;
+            state.currentQIndex = meta.currentQIndex || 0;
+          } catch (e) {
+            showToast("Network error joining room. Please try again.", "error");
+            return;
+          }
+        } else if (enteredCode !== state.roomCode) {
+          showToast(`Invalid code! Active demo room code is ${state.roomCode}`, "error");
+          return;
+        }
+
+        const id = "stu_" + Math.random().toString(36).slice(2, 9);
+        const newPlayer = {
+          id,
+          name,
+          avatar: state.selectedAvatar,
+          score: 0,
+          lastGain: 0,
+          streak: 0,
+          correctCount: 0,
+          isBot: false
+        };
+        state.players[id] = newPlayer;
+        state.localStudentId = id;
+        playJoinSound();
+
+        if (state.firebaseConnected && state.firebaseUrl) {
+          try {
+            await fetch(`${state.firebaseUrl}/rooms/${state.roomCode}/players/${id}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(newPlayer)
+            });
+            startFirebasePolling();
+          } catch (e) {}
+        }
+
+        renderAll();
+        showToast(`Joined Room ${state.roomCode} as ${name}!`, "success");
+      });
+
+      async function removeStudentFromRoom(studentId, keepalive = false) {
+        if (!studentId) return;
+        delete state.players[studentId];
+        if (state.firebaseConnected && state.firebaseUrl) {
+          try {
+            await fetch(`${state.firebaseUrl}/rooms/${state.roomCode}/players/${studentId}.json`, {
+              method: "DELETE",
+              keepalive
+            });
+          } catch (e) {}
+        }
+      }
+
+      document.getElementById("student-leave-btn").addEventListener("click", async () => {
+        const sid = state.localStudentId;
+        state.localStudentId = null;
+        await removeStudentFromRoom(sid);
+        renderAll();
+        showToast("You left the quiz room.", "info");
+      });
+      document.getElementById("student-rejoin-btn").addEventListener("click", async () => {
+        const sid = state.localStudentId;
+        state.localStudentId = null;
+        await removeStudentFromRoom(sid);
+        renderAll();
+      });
+      window.addEventListener("pagehide", () => {
+        if (state.role === "student" && state.localStudentId && state.firebaseConnected && state.firebaseUrl) {
+          removeStudentFromRoom(state.localStudentId, true);
+        }
+      });
+
+      // Editor Controls
+      document.getElementById("editor-quiz-title").addEventListener("input", e => {
+        state.quizTitle = e.target.value;
+      });
+      document.getElementById("bulk-timer-select").addEventListener("change", e => {
+        const sec = Number(e.target.value);
+        if (!sec) return;
+        state.questions.forEach(q => { q.time = sec; });
+        e.target.value = "";
+        syncRoomToFirebase();
+        renderEditor();
+        if (typeof lucide !== "undefined") lucide.createIcons();
+        showToast(`All ${state.questions.length} questions set to ${sec}s!`, "success");
+      });
+      document.getElementById("preset-select").addEventListener("change", e => {
+        const key = e.target.value;
+        if (key && PRESETS[key]) {
+          state.quizTitle = PRESETS[key].title;
+          state.questions = JSON.parse(JSON.stringify(PRESETS[key].questions));
+          e.target.value = "";
+          renderAll();
+          showToast("Preset quiz loaded!", "success");
+        }
+      });
+      document.getElementById("add-question-btn").addEventListener("click", () => {
+        state.questions.push({
+          id: "q_" + Date.now(),
+          text: "New Question — edit text here",
+          options: ["Option A", "Option B", "Option C", "Option D"],
+          correct: 0,
+          time: 20
+        });
+        renderEditor();
+        if (typeof lucide !== "undefined") lucide.createIcons();
+        showToast("New question added!", "success");
+      });
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const data = JSON.stringify({ quizTitle: state.quizTitle, questions: state.questions }, null, 2);
+        const blob = new Blob([data], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "quiz_backup.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Quiz JSON exported!", "success");
+      });
+
+      // Import Modal
+      document.getElementById("open-import-btn").addEventListener("click", () => {
+        document.getElementById("import-modal").classList.remove("hidden");
+      });
+      document.getElementById("close-import-modal").addEventListener("click", () => {
+        document.getElementById("import-modal").classList.add("hidden");
+      });
+      document.getElementById("confirm-import-btn").addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(document.getElementById("import-json-textarea").value);
+          if (!Array.isArray(parsed.questions) || parsed.questions.length === 0) throw new Error("Invalid format");
+          state.quizTitle = parsed.quizTitle || "Imported Quiz";
+          state.questions = parsed.questions;
+          document.getElementById("import-modal").classList.add("hidden");
+          document.getElementById("import-json-textarea").value = "";
+          renderAll();
+          showToast("Quiz imported successfully!", "success");
+        } catch (err) {
+          showToast("Invalid JSON format. Please check and try again.", "error");
+        }
+      });
+
+      // Brand Modal
+      document.getElementById("brand-name-btn").addEventListener("click", () => {
+        if (state.studentLocked) return;
+        document.getElementById("brand-name-input").value = state.brandName;
+        document.getElementById("telegram-url-input").value = state.telegramUrl;
+        document.getElementById("youtube-url-input").value = state.youtubeUrl;
+        document.getElementById("live-session-url-input").value = state.liveSessionUrl;
+        document.getElementById("quiz-datetime-input").value = state.quizDateTime;
+        document.getElementById("toggle-join-details").checked = !!state.showJoinDetails;
+        document.getElementById("toggle-player-count").checked = !!state.showPlayerCount;
+        document.getElementById("toggle-student-lb").checked = !!state.showStudentLeaderboard;
+        document.getElementById("brand-modal").classList.remove("hidden");
+      });
+      document.getElementById("close-brand-modal").addEventListener("click", () => {
+        document.getElementById("brand-modal").classList.add("hidden");
+      });
+      document.querySelectorAll(".brand-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.getElementById("brand-name-input").value = chip.textContent;
+        });
+      });
+      document.getElementById("save-brand-btn").addEventListener("click", () => {
+        const val = document.getElementById("brand-name-input").value.trim();
+        const tg = document.getElementById("telegram-url-input").value.trim();
+        const yt = document.getElementById("youtube-url-input").value.trim();
+        const ls = document.getElementById("live-session-url-input").value.trim();
+        if (val) state.brandName = val;
+        if (tg) state.telegramUrl = tg.startsWith("http") ? tg : "https://" + tg;
+        if (yt) state.youtubeUrl = yt.startsWith("http") ? yt : "https://" + yt;
+        state.liveSessionUrl = ls ? (ls.startsWith("http") ? ls : "https://" + ls) : "";
+        const dt = document.getElementById("quiz-datetime-input").value.trim();
+        if (dt) state.quizDateTime = dt;
+        state.showJoinDetails = document.getElementById("toggle-join-details").checked;
+        state.showPlayerCount = document.getElementById("toggle-player-count").checked;
+        state.showStudentLeaderboard = document.getElementById("toggle-student-lb").checked;
+        saveLocalPrefs();
+        syncRoomToFirebase();
+        document.getElementById("brand-modal").classList.add("hidden");
+        renderAll();
+        showToast("Settings, Telegram & YouTube links saved!", "success");
+      });
+
+      // Live Firebase Modal
+      document.getElementById("open-live-modal-btn").addEventListener("click", () => {
+        document.getElementById("live-modal").classList.remove("hidden");
+      });
+      document.getElementById("close-live-modal").addEventListener("click", () => {
+        document.getElementById("live-modal").classList.add("hidden");
+      });
+      document.getElementById("disconnect-firebase-btn").addEventListener("click", () => {
+        state.firebaseConnected = false;
+        if (firebasePollInterval) clearInterval(firebasePollInterval);
+        document.getElementById("live-modal").classList.add("hidden");
+        renderAll();
+        showToast("Switched to Demo / Classroom Mode.", "info");
+      });
+      document.getElementById("connect-firebase-btn").addEventListener("click", async () => {
+        let url = document.getElementById("firebase-url-input").value.trim().replace(/\/+$/, "");
+        const statusBox = document.getElementById("firebase-status-msg");
+        if (!url.startsWith("https://")) {
+          statusBox.textContent = "Please enter a valid https:// Firebase Realtime Database URL.";
+          statusBox.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300";
+          statusBox.classList.remove("hidden");
+          return;
+        }
+        statusBox.textContent = "Testing connection...";
+        statusBox.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-indigo-500/20 text-indigo-300";
+        statusBox.classList.remove("hidden");
+
+        try {
+          const res = await fetch(`${url}/rooms/${state.roomCode}/ping.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ts: Date.now() })
+          });
+          if (!res.ok) throw new Error("Permission denied or invalid DB URL");
+          state.firebaseUrl = url;
+          state.firebaseConnected = true;
+          saveLocalPrefs();
+          await syncRoomToFirebase();
+          startFirebasePolling();
+          statusBox.textContent = "Connected! Live Multiplayer mode is active.";
+          statusBox.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-300";
+          renderAll();
+          setTimeout(() => document.getElementById("live-modal").classList.add("hidden"), 900);
+        } catch (err) {
+          statusBox.textContent = "Could not connect. Ensure Realtime Database is created in Test Mode and URL is correct.";
+          statusBox.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300";
+        }
+      });
+    }
+
+    // ==================== BOOT ====================
+    loadLocalPrefs();
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("mode") === "student") {
+      state.role = "student";
+      state.activeTab = "student";
+      state.studentLocked = true;
+      const hostTab = document.getElementById("tab-host");
+      const editorTab = document.getElementById("tab-editor");
+      const liveBtn = document.getElementById("open-live-modal-btn");
+      const brandBtn = document.getElementById("brand-name-btn");
+      if (hostTab) hostTab.classList.add("hidden");
+      if (editorTab) editorTab.classList.add("hidden");
+      if (liveBtn) liveBtn.classList.add("hidden");
+      if (brandBtn) {
+        brandBtn.classList.remove("group");
+        brandBtn.style.cursor = "default";
+        brandBtn.removeAttribute("title");
+      }
+      const nav = hostTab && hostTab.parentElement;
+      if (nav) nav.classList.add("hidden");
+    }
+    const urlRoom = (urlParams.get("room") || "").replace(/\D/g, "");
+    if (urlRoom.length === 6) {
+      state.roomCode = urlRoom;
+      document.getElementById("student-code-input").value = urlRoom;
+    }
+    document.getElementById("firebase-url-input").value = state.firebaseUrl;
+    renderAvatarPicker();
+    initEvents();
+    renderAll();
+    autoConnectTopperPulseFirebase();
+  </script>
+</body>
+</html>
