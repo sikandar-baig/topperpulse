@@ -38,7 +38,7 @@
 <body class="min-h-screen flex flex-col pb-20 md:pb-0 antialiased selection:bg-indigo-500 selection:text-white">
 
   <!-- Toast Container -->
-  <div id="toast-box" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-box" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 glass border-b border-slate-800/80">
@@ -143,8 +143,16 @@
 
     <!-- ==================== VIEW: NOTES PDF ==================== -->
     <section id="view-notes" class="hidden space-y-4">
-      <div class="flex items-center justify-between text-xs text-slate-400">
-        <span id="notes-count-label">Showing 0 notes</span>
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-note-cat="All" class="cat-pill px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all border">All Categories</button>
+          <button data-note-cat="chapter" class="cat-pill px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all border">📘 Chapter Notes</button>
+          <button data-note-cat="pyqs" class="cat-pill px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all border">📝 PYQs</button>
+          <button data-note-cat="mcqs" class="cat-pill px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all border">✅ MCQs</button>
+          <button data-note-cat="mindmap" class="cat-pill px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all border">🧠 Mind Maps</button>
+          <button data-note-cat="other" class="cat-pill px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all border">🗺️ Map Work &amp; Imp</button>
+        </div>
+        <span id="notes-count-label" class="text-xs text-slate-400 shrink-0">Showing 0 notes</span>
       </div>
       <div id="notes-grid" class="space-y-8"></div>
     </section>
@@ -563,6 +571,7 @@
       activeTab: "notes", // notes | lectures | saved | quiz | admin
       filterClass: "All",
       filterSubj: "All",
+      filterNoteCat: "All",
       searchQuery: "",
       brandName: "TopperPulse",
       telegramUrl: "https://t.me/",
@@ -896,14 +905,24 @@
     }
 
     function renderNotes() {
-      const items = filterItems(state.notes);
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        const act = btn.dataset.noteCat === state.filterNoteCat;
+        btn.className = `cat-pill px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all border ${act ? "bg-emerald-600/30 border-emerald-400 text-white shadow" : "bg-slate-900/70 border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white"}`;
+      });
+      let items = filterItems(state.notes);
+      if (state.filterNoteCat && state.filterNoteCat !== "All") {
+        items = items.filter(n => getNoteCategory(n) === state.filterNoteCat);
+      }
       document.getElementById("notes-count-label").textContent = `Showing ${items.length} PDF note${items.length === 1 ? "" : "s"}`;
       const container = document.getElementById("notes-grid");
       if (items.length === 0) {
         container.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">No notes match this filter yet.</div>`;
         return;
       }
-      const sections = NOTE_CATEGORIES.map(cat => {
+      const visibleCats = (state.filterNoteCat && state.filterNoteCat !== "All")
+        ? NOTE_CATEGORIES.filter(c => c.key === state.filterNoteCat)
+        : NOTE_CATEGORIES;
+      const sections = visibleCats.map(cat => {
         const group = items.filter(n => getNoteCategory(n) === cat.key);
         if (!group.length) return "";
         return `
@@ -968,7 +987,7 @@
       } catch (e) { return null; }
     }
 
-    async function saveLeadAndOpen(note, student) {
+    function saveLeadAndOpen(note, student) {
       const lead = {
         id: "lead_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
         name: student.name,
@@ -1009,8 +1028,11 @@
           });
         } catch (e) {}
       }
-      const safeUrl = (note.url && note.url.startsWith("http")) ? note.url : state.telegramUrl;
-      window.open(safeUrl, "_blank", "noopener,noreferrer");
+      const safeUrl = (note.url && note.url.startsWith("http")) ? note.url : (state.telegramUrl || "https://t.me/");
+      const win = window.open(safeUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = safeUrl;
+      }
       showToast("Opening PDF notes...", "success");
     }
 
@@ -1025,6 +1047,8 @@
       window.__pendingDlNoteId = note.id;
       document.getElementById("lead-note-title").textContent = note.title;
       document.getElementById("lead-class-select").value = String(note.cls || "10");
+      const errBox = document.getElementById("lead-error-msg");
+      if (errBox) { errBox.textContent = ""; errBox.classList.add("hidden"); }
       document.getElementById("lead-modal").classList.remove("hidden");
       if (typeof lucide !== "undefined") lucide.createIcons();
     }
@@ -1191,6 +1215,9 @@
       document.querySelectorAll(".subj-pill").forEach(btn => {
         btn.addEventListener("click", () => { state.filterSubj = btn.dataset.subject; renderAll(); });
       });
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => { state.filterNoteCat = btn.dataset.noteCat; renderAll(); });
+      });
       document.getElementById("search-input").addEventListener("input", e => {
         state.searchQuery = e.target.value;
         if (state.activeTab === "lectures") renderLectures();
@@ -1324,15 +1351,26 @@
       const m = document.getElementById("lead-modal");
       const close = () => m && m.classList.add("hidden");
       document.getElementById("lead-close-btn")?.addEventListener("click", close);
+      ["lead-name-input", "lead-phone-input", "lead-email-input"].forEach(id => {
+        document.getElementById(id)?.addEventListener("keydown", e => {
+          if (e.key === "Enter") document.getElementById("lead-submit-btn")?.click();
+        });
+      });
       document.getElementById("lead-submit-btn")?.addEventListener("click", () => {
         const name = (document.getElementById("lead-name-input")?.value || "").trim();
         const rawPhone = (document.getElementById("lead-phone-input")?.value || "").trim();
         const email = (document.getElementById("lead-email-input")?.value || "").trim();
         const digits = rawPhone.replace(/\D/g, "");
         const cls = document.getElementById("lead-class-select")?.value || "10";
-        if (!name) { showToast("Please enter your name!", "error"); return; }
-        if (digits.length < 10) { showToast("Please enter a valid 10-digit mobile number!", "error"); return; }
-        if (!email || !email.includes("@")) { showToast("Please enter a valid Gmail / Email address!", "error"); return; }
+        const errBox = document.getElementById("lead-error-msg");
+        const showErr = msg => {
+          if (errBox) { errBox.textContent = msg; errBox.classList.remove("hidden"); }
+          showToast(msg, "error");
+        };
+        if (!name) { showErr("Please enter your full name."); document.getElementById("lead-name-input")?.focus(); return; }
+        if (digits.length < 10) { showErr("Please enter a valid 10-digit mobile number."); document.getElementById("lead-phone-input")?.focus(); return; }
+        if (!email || !email.includes("@")) { showErr("Please enter a valid Gmail / Email address."); document.getElementById("lead-email-input")?.focus(); return; }
+        if (errBox) errBox.classList.add("hidden");
         const student = { name, phone: rawPhone, email, cls };
         try { localStorage.setItem("tp_acad_student", JSON.stringify(student)); } catch (e) {}
         const note = state.notes.find(n => n.id === window.__pendingDlNoteId);
@@ -1418,7 +1456,8 @@
           <option value="12">Class 12</option>
         </select>
       </div>
-      <button id="lead-submit-btn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors">
+      <div id="lead-error-msg" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-bold"></div>
+      <button id="lead-submit-btn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
         <i data-lucide="download" class="w-4 h-4"></i>
         <span>Unlock &amp; Download PDF</span>
       </button>
