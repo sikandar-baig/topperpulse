@@ -53,15 +53,15 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0">
+        <a href="./index.html" class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0 hover:opacity-90 transition-opacity">
           <i data-lucide="zap" class="w-5 h-5 text-white"></i>
-        </div>
+        </a>
         <div class="min-w-0">
-          <button id="brand-name-btn" class="text-left flex items-center gap-1.5 cursor-default">
+          <button id="brand-name-btn" class="text-left flex items-center gap-1.5 cursor-pointer hover:opacity-90 transition-opacity">
             <span id="brand-name-display" class="font-extrabold text-base sm:text-lg tracking-tight text-white truncate">TopperPulse</span>
             <i id="brand-pencil-icon" data-lucide="pencil" class="hidden w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"></i>
           </button>
-          <div class="flex items-center gap-1.5 text-[11px] text-slate-400 leading-none">
+          <div id="live-fb-secret-trigger" class="flex items-center gap-1.5 text-[11px] text-slate-400 leading-none select-none cursor-default">
             <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
             <span id="connection-label" class="truncate">Demo / Classroom Mode</span>
           </div>
@@ -3746,13 +3746,21 @@
       if (liveBtn) liveBtn.classList.add("hidden");
       const nav = hostTab && hostTab.parentElement;
       if (nav) nav.classList.add("hidden");
-      // Secret 5-tap unlock on brand logo for teacher
+      // Clicking TopperPulse logo in Student Mode navigates back to Home Portal (index.html)
       if (brandBtn) {
-        let hostTaps = 0, lastHostTap = 0;
         brandBtn.addEventListener("click", (e) => {
           if (!state.studentLocked) return;
           e.preventDefault();
           e.stopPropagation();
+          window.location.href = "./index.html";
+        }, true);
+      }
+      // Secret 5-tap unlock on Firebase status text for teacher
+      const fbTrigger = document.getElementById("live-fb-secret-trigger");
+      if (fbTrigger) {
+        let hostTaps = 0, lastHostTap = 0;
+        fbTrigger.addEventListener("click", () => {
+          if (!state.studentLocked) return;
           const now = Date.now();
           hostTaps = (now - lastHostTap < 1200) ? hostTaps + 1 : 1;
           lastHostTap = now;
@@ -3760,7 +3768,7 @@
             hostTaps = 0;
             unlockHostMode(true);
           }
-        }, true);
+        });
       }
     }
     const urlRoom = (urlParams.get("room") || "").replace(/\D/g, "");

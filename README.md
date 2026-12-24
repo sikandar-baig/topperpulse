@@ -1,16 +1,15 @@
 # TopperPulse — GitHub Pages Ready Bundle
 
 Files included:
-- `index.html` — Main Portal Hub (links Test Series, Live Quiz, Academy)
-- `test.html` — Self-paced Online Test Series (Class 6–12)
+- `index.html` — Main Portal Hub (real YouTube SVG logo + links Test Series, Live Quiz, Academy)
+- `test.html` — Self-paced Online Test Series (Class 6–12) + ALL 22 Class 10 CBSE NCERT SST tests (daily 10 PM from 11 Jan 2027) + Google Sheet TestResults sync
 - `live.html` — Live Quiz Arena (Student-only by default + Upcoming YouTube Live Quiz Schedule)
-- `academy.html` — Class 8–10 SST Lectures & PDF Notes PWA
+- `academy.html` — Class 6–12 SST Notes PDF & Lectures PWA (Categorized notes + Edit PDF Notes + Student Name/Mobile/Email Download Leads synced to Firebase AND Google Sheet)
 
-## Teacher / Admin Secret Links
-- Portal Admin: `index.html?admin=1` (or 5 quick taps on the TopperPulse logo)
-- Test Series Admin: `test.html?admin=1` (or 5 quick taps on the TopperPulse logo)
-- Live Quiz Host / Schedule: `live.html?host=1` (or 5 quick taps on the TopperPulse logo)
-- Academy Admin: `academy.html?admin=1` (or 5 quick taps on the TopperPulse logo)
+## Navigation & Secret Teacher Unlock
+- Click the **TopperPulse logo** on any page to return to the Home Portal (`index.html`).
+- **5 quick clicks on the Firebase / sync status text** right below the logo unlocks Admin / Host mode on every page (or use `?admin=1` / `?host=1` in the URL).
+- Paste the SAME Google Apps Script Web App URL in both **Academy Admin** and **Test Admin** to auto-log PDF downloads (`Leads` tab) and Test Attempts (`TestResults` tab).
 
 ## Updating on GitHub
 1. Unzip this file on your computer.

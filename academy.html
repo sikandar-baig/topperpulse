@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TopperPulse" />
-  <title>TopperPulse Academy — Class 8, 9 & 10 SST Lectures & Notes</title>
+  <title>TopperPulse Academy — Class 6 to 12 SST Lectures & Notes</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -45,25 +45,25 @@
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+        <a href="./index.html" class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0 hover:opacity-90 transition-opacity">
           <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
-        </div>
+        </a>
         <div class="min-w-0">
-          <div id="app-brand-name" class="font-black text-base sm:text-lg tracking-tight text-white leading-tight truncate">TopperPulse</div>
-          <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-400 leading-none">
+          <a href="./index.html" id="app-brand-name" class="block font-black text-base sm:text-lg tracking-tight text-white leading-tight truncate hover:opacity-90 transition-opacity">TopperPulse</a>
+          <div id="acad-fb-secret-trigger" class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-400 leading-none select-none cursor-default">
             <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
-            <span id="sync-label" class="truncate">Class 8–10 SST Hub</span>
+            <span id="sync-label" class="truncate">Class 6–12 SST Hub</span>
           </div>
         </div>
       </div>
 
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 gap-1">
-        <button data-nav="lectures" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
-          <i data-lucide="play-circle" class="w-4 h-4"></i><span>Lectures</span>
-        </button>
         <button data-nav="notes" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
           <i data-lucide="file-text" class="w-4 h-4"></i><span>Notes PDF</span>
+        </button>
+        <button data-nav="lectures" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
+          <i data-lucide="play-circle" class="w-4 h-4"></i><span>Lectures</span>
         </button>
         <button data-nav="saved" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all">
           <i data-lucide="bookmark" class="w-4 h-4"></i><span>Saved</span>
@@ -96,7 +96,7 @@
         <div>
           <div id="hero-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-[11px] font-bold mb-2">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>SOCIAL SCIENCE (SST) • CLASSES 8, 9 &amp; 10</span>
+            <span>SOCIAL SCIENCE (SST) • CLASSES 6 TO 12</span>
           </div>
           <h1 id="hero-title" class="text-xl sm:text-2xl font-black text-white tracking-tight">Video Lectures Library</h1>
           <p id="hero-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1">Watch chapter-wise one-shot revisions, concept classes &amp; exam tips anytime.</p>
@@ -113,9 +113,13 @@
         <!-- Class Tabs -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <button data-class="All" class="class-pill px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all">All Classes</button>
+          <button data-class="6" class="class-pill px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all">Class 6</button>
+          <button data-class="7" class="class-pill px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all">Class 7</button>
           <button data-class="8" class="class-pill px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all">Class 8</button>
           <button data-class="9" class="class-pill px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all">Class 9</button>
           <button data-class="10" class="class-pill px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all">Class 10</button>
+          <button data-class="11" class="class-pill px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all">Class 11</button>
+          <button data-class="12" class="class-pill px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all">Class 12</button>
         </div>
 
         <!-- Subject Pills -->
@@ -142,7 +146,7 @@
       <div class="flex items-center justify-between text-xs text-slate-400">
         <span id="notes-count-label">Showing 0 notes</span>
       </div>
-      <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="notes-grid" class="space-y-8"></div>
     </section>
 
     <!-- ==================== VIEW: SAVED / BOOKMARKS ==================== -->
@@ -247,9 +251,13 @@
             </h3>
             <div class="grid grid-cols-2 gap-2.5">
               <select id="adm-lec-class" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
                 <option value="8">Class 8</option>
                 <option value="9">Class 9</option>
                 <option value="10" selected>Class 10</option>
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
               </select>
               <select id="adm-lec-subj" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
                 <option value="History">History</option>
@@ -275,17 +283,24 @@
             </button>
           </div>
 
-          <!-- Add Note Form -->
-          <div class="card-surface rounded-3xl p-5 space-y-3.5">
-            <h3 class="font-extrabold text-white text-sm flex items-center gap-2">
-              <i data-lucide="file-plus" class="w-4 h-4 text-emerald-400"></i>
-              <span>Add New PDF Note</span>
-            </h3>
+          <!-- Add / Edit Note Form -->
+          <div id="adm-note-form-card" class="card-surface rounded-3xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-white text-sm flex items-center gap-2">
+                <i data-lucide="file-plus" class="w-4 h-4 text-emerald-400"></i>
+                <span id="adm-note-form-heading">Add New PDF Note</span>
+              </h3>
+              <button id="adm-cancel-note-edit-btn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold">Cancel Edit</button>
+            </div>
             <div class="grid grid-cols-2 gap-2.5">
               <select id="adm-note-class" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
                 <option value="8">Class 8</option>
                 <option value="9">Class 9</option>
                 <option value="10" selected>Class 10</option>
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
               </select>
               <select id="adm-note-subj" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
                 <option value="History">History</option>
@@ -299,15 +314,18 @@
             <div class="grid grid-cols-2 gap-2.5">
               <input id="adm-note-pages" type="text" placeholder="Pages (e.g., 8 pages)" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
               <select id="adm-note-tag" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
-                <option value="Free PDF">Free PDF</option>
-                <option value="Important">Important</option>
+                <option value="Chapter Notes">Chapter Notes</option>
                 <option value="Handwritten">Handwritten</option>
+                <option value="Free PDF">Free PDF</option>
+                <option value="PYQ Bank">PYQ Bank (PYQs)</option>
+                <option value="MCQs">MCQs</option>
                 <option value="Mind Map">Mind Map</option>
-                <option value="PYQ Bank">PYQ Bank</option>
+                <option value="Map Work">Map Work</option>
+                <option value="Important">Important</option>
               </select>
             </div>
             <button id="adm-add-note-btn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5">
-              <i data-lucide="plus" class="w-4 h-4"></i><span>Add PDF Note</span>
+              <i data-lucide="plus" class="w-4 h-4"></i><span id="adm-add-note-btn-label">Add PDF Note</span>
             </button>
           </div>
         </div>
@@ -340,6 +358,10 @@
               <input id="adm-fb-input" type="url" placeholder="https://topperpulse-default-rtdb.firebaseio.com" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
             </div>
             <div>
+              <label class="text-[11px] font-bold text-slate-300 block mb-1">Google Sheet Webhook URL (for PDF Leads)</label>
+              <input id="adm-gsheet-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+            </div>
+            <div>
               <label class="block text-[11px] font-semibold text-amber-300 mb-1">Admin PIN</label>
               <input id="adm-pin-new" type="text" maxlength="8" placeholder="New PIN" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
             </div>
@@ -360,6 +382,22 @@
             <div id="adm-note-list" class="max-h-64 overflow-y-auto space-y-2 pr-1"></div>
           </div>
         </div>
+
+        <!-- Student PDF Download Leads (Name + Mobile) -->
+        <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-amber-300 uppercase">Student Downloads / Leads (<span id="adm-leads-count">0</span>)</div>
+              <div class="text-[11px] text-slate-400">Har student jo PDF download karega uska Name, Mobile &amp; Email yahan save hoga.</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="adm-leads-refresh-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">Refresh</button>
+              <button id="adm-leads-csv-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold">Export CSV</button>
+              <button id="adm-leads-clear-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px] font-bold">Clear</button>
+            </div>
+          </div>
+          <div id="adm-leads-list" class="max-h-72 overflow-y-auto space-y-2 pr-1"></div>
+        </div>
       </div>
     </section>
 
@@ -367,11 +405,11 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-slate-800 px-2 py-1.5 flex items-center justify-around">
-    <button data-nav="lectures" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold">
-      <i data-lucide="play-circle" class="w-5 h-5"></i><span>Lectures</span>
-    </button>
     <button data-nav="notes" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold">
       <i data-lucide="file-text" class="w-5 h-5"></i><span>Notes</span>
+    </button>
+    <button data-nav="lectures" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold">
+      <i data-lucide="play-circle" class="w-5 h-5"></i><span>Lectures</span>
     </button>
     <button data-nav="saved" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold">
       <i data-lucide="bookmark" class="w-5 h-5"></i><span>Saved</span>
@@ -450,7 +488,7 @@
       Economics: { emoji: "📊", badge: "bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/30", grad: "from-fuchsia-900/50 to-violet-900/30" }
     };
 
-    // ==================== DEFAULT STARTER CONTENT (CLASSES 8, 9, 10) ====================
+    // ==================== DEFAULT STARTER CONTENT (CLASSES 6 TO 12) ====================
     const DEFAULT_LECTURES = [
       // Class 10
       { id: "l10h1", cls: "10", subj: "History", title: "The Rise of Nationalism in Europe — One Shot", url: "", duration: "55 min", tag: "One-Shot" },
@@ -467,7 +505,19 @@
       { id: "l8h1", cls: "8", subj: "History", title: "How, When and Where — Modern India Intro", url: "", duration: "26 min", tag: "Concept" },
       { id: "l8c1", cls: "8", subj: "Civics", title: "The Indian Constitution — Key Features", url: "", duration: "31 min", tag: "One-Shot" },
       { id: "l8g1", cls: "8", subj: "Geography", title: "Resources — Natural & Human-Made", url: "", duration: "24 min", tag: "Free" },
-      { id: "l8e1", cls: "8", subj: "Economics", title: "Understanding Public Facilities & Budget Basics", url: "", duration: "22 min", tag: "Concept" }
+      { id: "l8e1", cls: "8", subj: "Economics", title: "Understanding Public Facilities & Budget Basics", url: "", duration: "22 min", tag: "Concept" },
+      // Class 7
+      { id: "l7h1", cls: "7", subj: "History", title: "Tracing Changes Through a Thousand Years", url: "", duration: "26 min", tag: "Concept" },
+      { id: "l7g1", cls: "7", subj: "Geography", title: "Environment — Natural & Human Ecosystem", url: "", duration: "22 min", tag: "Concept" },
+      // Class 6
+      { id: "l6h1", cls: "6", subj: "History", title: "What, Where, How and When?", url: "", duration: "24 min", tag: "Concept" },
+      { id: "l6g1", cls: "6", subj: "Geography", title: "The Earth in the Solar System", url: "", duration: "25 min", tag: "One-Shot" },
+      // Class 11
+      { id: "l11h1", cls: "11", subj: "History", title: "Writing and City Life — Mesopotamia", url: "", duration: "45 min", tag: "One-Shot" },
+      { id: "l11c1", cls: "11", subj: "Civics", title: "Indian Constitution: Why and How?", url: "", duration: "38 min", tag: "Concept" },
+      // Class 12
+      { id: "l12h1", cls: "12", subj: "History", title: "Bricks, Beads and Bones — Harappan Civilisation", url: "", duration: "50 min", tag: "One-Shot" },
+      { id: "l12c1", cls: "12", subj: "Civics", title: "The End of Bipolarity — Full Chapter", url: "", duration: "42 min", tag: "One-Shot" }
     ];
 
     const DEFAULT_NOTES = [
@@ -477,6 +527,7 @@
       { id: "n10c1", cls: "10", subj: "Civics", title: "Federalism & Power Sharing — Board PYQ Bank", url: "https://t.me/", pages: "10 pages", tag: "PYQ Bank" },
       { id: "n10g1", cls: "10", subj: "Geography", title: "Class 10 SST Complete Map Work Booklet", url: "https://t.me/", pages: "9 pages", tag: "Important" },
       { id: "n10e1", cls: "10", subj: "Economics", title: "Sectors of Indian Economy & Money/Credit Notes", url: "https://t.me/", pages: "8 pages", tag: "Free PDF" },
+      { id: "n10m1", cls: "10", subj: "History", title: "Nationalism in Europe & India — 100 Important MCQs", url: "https://t.me/", pages: "14 pages", tag: "MCQs" },
       // Class 9
       { id: "n9h1", cls: "9", subj: "History", title: "The French Revolution — Important Dates & Events", url: "https://t.me/", pages: "7 pages", tag: "Important" },
       { id: "n9c1", cls: "9", subj: "Civics", title: "Constitutional Design — Quick Revision PDF", url: "https://t.me/", pages: "6 pages", tag: "Free PDF" },
@@ -486,7 +537,19 @@
       { id: "n8h1", cls: "8", subj: "History", title: "From Trade to Territory — Chapter Notes", url: "https://t.me/", pages: "7 pages", tag: "Free PDF" },
       { id: "n8c1", cls: "8", subj: "Civics", title: "Understanding Secularism & Parliament Notes", url: "https://t.me/", pages: "6 pages", tag: "Handwritten" },
       { id: "n8g1", cls: "8", subj: "Geography", title: "Land, Soil, Water & Natural Vegetation PDF", url: "https://t.me/", pages: "5 pages", tag: "Free PDF" },
-      { id: "n8e1", cls: "8", subj: "Economics", title: "Class 8 Intro Economics & Markets Summary", url: "https://t.me/", pages: "4 pages", tag: "Free PDF" }
+      { id: "n8e1", cls: "8", subj: "Economics", title: "Class 8 Intro Economics & Markets Summary", url: "https://t.me/", pages: "4 pages", tag: "Free PDF" },
+      // Class 7
+      { id: "n7h1", cls: "7", subj: "History", title: "Tracing Changes & New Kings — Chapter Notes", url: "https://t.me/", pages: "6 pages", tag: "Free PDF" },
+      { id: "n7g1", cls: "7", subj: "Geography", title: "Environment & Inside Our Earth — Quick PDF", url: "https://t.me/", pages: "5 pages", tag: "Mind Map" },
+      // Class 6
+      { id: "n6h1", cls: "6", subj: "History", title: "Early Humans & First Cities — Chapter Notes", url: "https://t.me/", pages: "6 pages", tag: "Free PDF" },
+      { id: "n6g1", cls: "6", subj: "Geography", title: "Solar System, Globe & Maps — Summary Sheet", url: "https://t.me/", pages: "5 pages", tag: "Free PDF" },
+      // Class 11
+      { id: "n11h1", cls: "11", subj: "History", title: "Themes in World History — Short Notes PDF", url: "https://t.me/", pages: "10 pages", tag: "Handwritten" },
+      { id: "n11c1", cls: "11", subj: "Civics", title: "Indian Constitution at Work — Key Notes", url: "https://t.me/", pages: "9 pages", tag: "Important" },
+      // Class 12
+      { id: "n12h1", cls: "12", subj: "History", title: "Bricks, Beads and Bones — Board Revision PDF", url: "https://t.me/", pages: "11 pages", tag: "PYQ Bank" },
+      { id: "n12c1", cls: "12", subj: "Civics", title: "Contemporary World Politics — Notes Booklet", url: "https://t.me/", pages: "12 pages", tag: "Important" }
     ];
 
     // ==================== STATE ====================
@@ -497,7 +560,7 @@
     ];
 
     const state = {
-      activeTab: "lectures", // lectures | notes | saved | quiz | admin
+      activeTab: "notes", // notes | lectures | saved | quiz | admin
       filterClass: "All",
       filterSubj: "All",
       searchQuery: "",
@@ -506,6 +569,7 @@
       youtubeUrl: "https://www.youtube.com/",
       liveQuizUrl: "",
       firebaseUrl: "https://topperpulse-default-rtdb.firebaseio.com",
+      gsheetUrl: "",
       firebaseConnected: false,
       adminPin: "1234",
       adminUnlocked: false,
@@ -607,6 +671,7 @@
         const data = await r.json();
         if (!data) return;
         if (data.brandName) state.brandName = data.brandName;
+        if (typeof data.gsheetUrl === "string" && data.gsheetUrl) { state.gsheetUrl = data.gsheetUrl; try { localStorage.setItem("tp_acad_gsheet_url", data.gsheetUrl); } catch (e) {} }
         if (data.telegramUrl) state.telegramUrl = data.telegramUrl;
         if (data.youtubeUrl) state.youtubeUrl = data.youtubeUrl;
         if (data.liveQuizUrl) state.liveQuizUrl = data.liveQuizUrl;
@@ -623,6 +688,7 @@
       try {
         const payload = {
           brandName: state.brandName,
+          gsheetUrl: state.gsheetUrl || "",
           telegramUrl: state.telegramUrl,
           youtubeUrl: state.youtubeUrl,
           liveQuizUrl: state.liveQuizUrl,
@@ -657,7 +723,7 @@
     function renderAll() {
       document.getElementById("app-brand-name").textContent = state.brandName;
       document.getElementById("sync-dot").className = `w-2 h-2 rounded-full inline-block ${state.firebaseConnected ? "bg-emerald-400" : "bg-amber-400"}`;
-      document.getElementById("sync-label").textContent = state.firebaseConnected ? "Live Sync • Class 8–10 SST" : "Class 8–10 SST Hub";
+      document.getElementById("sync-label").textContent = state.firebaseConnected ? "Firebase Live • Class 6–12 SST" : "Class 6–12 SST Hub";
 
       // Nav states (desktop + mobile)
       document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -681,8 +747,8 @@
       if (showCatalog) {
         document.getElementById("hero-title").textContent = state.activeTab === "lectures" ? "Video Lectures Library" : "Chapter-Wise PDF Notes";
         document.getElementById("hero-subtitle").textContent = state.activeTab === "lectures"
-          ? "Watch Class 8, 9 & 10 History, Civics, Geography & Economics lectures anytime."
-          : "Download crisp revision PDFs, mind maps, timelines & PYQ banks for Class 8–10 SST.";
+          ? "Watch Class 6 to 12 History, Civics, Geography & Economics lectures anytime."
+          : "Download crisp revision PDFs, mind maps, timelines & PYQ banks for Class 6 to 12 SST.";
       }
 
       // Filter pills
@@ -776,10 +842,10 @@
             </div>
           </div>
           <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 gap-2">
-            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors">
+            <button type="button" data-dl-note="${item.id}" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span>Open / Download PDF</span>
-            </a>
+            </button>
             <button data-save-id="${item.id}" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 ${isSaved ? "text-amber-400" : "text-slate-400 hover:text-white"}" title="Save note">
               <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? "fill-current" : ""}"></i>
             </button>
@@ -793,6 +859,9 @@
       });
       container.querySelectorAll("[data-save-id]").forEach(btn => {
         btn.addEventListener("click", () => toggleSave(btn.dataset.saveId));
+      });
+      container.querySelectorAll("[data-dl-note]").forEach(btn => {
+        btn.addEventListener("click", () => handleNoteDownloadClick(btn.dataset.dlNote));
       });
     }
 
@@ -808,16 +877,50 @@
       wireCardActions(grid);
     }
 
+    const NOTE_CATEGORIES = [
+      { key: "chapter", label: "Chapter-wise Notes", emoji: "📘", pill: "bg-emerald-500/15 border-emerald-400/35 text-emerald-300" },
+      { key: "pyqs", label: "PYQs (Previous Year Questions)", emoji: "📝", pill: "bg-amber-500/15 border-amber-400/35 text-amber-300" },
+      { key: "mcqs", label: "MCQs (Practice Banks)", emoji: "✅", pill: "bg-sky-500/15 border-sky-400/35 text-sky-300" },
+      { key: "mindmap", label: "Mind Maps & Timelines", emoji: "🧠", pill: "bg-violet-500/15 border-violet-400/35 text-violet-300" },
+      { key: "other", label: "Map Work & Important PDFs", emoji: "🗺️", pill: "bg-rose-500/15 border-rose-400/35 text-rose-300" }
+    ];
+
+    function getNoteCategory(item) {
+      const tag = String(item.tag || "").toLowerCase();
+      const title = String(item.title || "").toLowerCase();
+      if (tag.includes("pyq") || title.includes("pyq")) return "pyqs";
+      if (tag.includes("mcq") || title.includes("mcq")) return "mcqs";
+      if (tag.includes("mind") || tag.includes("timeline") || title.includes("mind map") || title.includes("timeline")) return "mindmap";
+      if (tag.includes("map") || tag.includes("important") || title.includes("map work")) return "other";
+      return "chapter";
+    }
+
     function renderNotes() {
       const items = filterItems(state.notes);
       document.getElementById("notes-count-label").textContent = `Showing ${items.length} PDF note${items.length === 1 ? "" : "s"}`;
-      const grid = document.getElementById("notes-grid");
+      const container = document.getElementById("notes-grid");
       if (items.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">No notes match this filter yet.</div>`;
+        container.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">No notes match this filter yet.</div>`;
         return;
       }
-      grid.innerHTML = items.map(noteCardHtml).join("");
-      wireCardActions(grid);
+      const sections = NOTE_CATEGORIES.map(cat => {
+        const group = items.filter(n => getNoteCategory(n) === cat.key);
+        if (!group.length) return "";
+        return `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/90">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-xl border text-xs font-black ${cat.pill}">${cat.emoji} ${cat.label}</span>
+                <span class="text-[11px] font-bold text-slate-400">${group.length} PDF${group.length === 1 ? "" : "s"}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${group.map(noteCardHtml).join("")}
+            </div>
+          </div>`;
+      }).join("");
+      container.innerHTML = sections;
+      wireCardActions(container);
     }
 
     function renderSaved() {
@@ -846,6 +949,125 @@
       }
     }
 
+
+    // ==================== STUDENT PDF DOWNLOAD LEADS ====================
+    state.leads = [];
+    try {
+      const savedGs = localStorage.getItem("tp_acad_gsheet_url");
+      if (savedGs) state.gsheetUrl = savedGs;
+      const savedLeads = localStorage.getItem("tp_acad_leads");
+      if (savedLeads) state.leads = JSON.parse(savedLeads) || [];
+    } catch (e) {}
+
+    function getSavedStudent() {
+      try {
+        const s = localStorage.getItem("tp_acad_student");
+        if (!s) return null;
+        const obj = JSON.parse(s);
+        return (obj && obj.name && obj.phone) ? obj : null;
+      } catch (e) { return null; }
+    }
+
+    async function saveLeadAndOpen(note, student) {
+      const lead = {
+        id: "lead_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name: student.name,
+        phone: student.phone,
+        email: student.email || "",
+        cls: student.cls || note.cls || "10",
+        noteId: note.id,
+        noteTitle: note.title,
+        subj: note.subj || "SST",
+        ts: Date.now()
+      };
+      state.leads.unshift(lead);
+      try { localStorage.setItem("tp_acad_leads", JSON.stringify(state.leads.slice(0, 300))); } catch (e) {}
+      if (state.firebaseConnected && state.firebaseUrl) {
+        try {
+          fetch(`${state.firebaseUrl}/academy/leads/${lead.id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(lead)
+          });
+        } catch (e) {}
+      }
+      if (state.gsheetUrl && state.gsheetUrl.startsWith("https://")) {
+        try {
+          fetch(state.gsheetUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              name: lead.name,
+              phone: lead.phone,
+              email: lead.email || "",
+              cls: lead.cls,
+              noteTitle: lead.noteTitle,
+              subj: lead.subj,
+              date: new Date(lead.ts).toLocaleString("en-IN")
+            })
+          });
+        } catch (e) {}
+      }
+      const safeUrl = (note.url && note.url.startsWith("http")) ? note.url : state.telegramUrl;
+      window.open(safeUrl, "_blank", "noopener,noreferrer");
+      showToast("Opening PDF notes...", "success");
+    }
+
+    function handleNoteDownloadClick(noteId) {
+      const note = state.notes.find(n => n.id === noteId);
+      if (!note) return;
+      const existing = getSavedStudent();
+      if (existing) {
+        saveLeadAndOpen(note, existing);
+        return;
+      }
+      window.__pendingDlNoteId = note.id;
+      document.getElementById("lead-note-title").textContent = note.title;
+      document.getElementById("lead-class-select").value = String(note.cls || "10");
+      document.getElementById("lead-modal").classList.remove("hidden");
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    async function pullLeadsFromCloud() {
+      if (!state.firebaseConnected || !state.firebaseUrl) return;
+      try {
+        const r = await fetch(`${state.firebaseUrl}/academy/leads.json`);
+        if (!r.ok) return;
+        const data = await r.json();
+        if (data && typeof data === "object") {
+          const remote = Object.values(data).filter(x => x && x.name && x.phone);
+          remote.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          state.leads = remote;
+          try { localStorage.setItem("tp_acad_leads", JSON.stringify(remote.slice(0, 300))); } catch (e) {}
+        }
+      } catch (e) {}
+    }
+
+    function renderLeads() {
+      const cnt = document.getElementById("adm-leads-count");
+      const list = document.getElementById("adm-leads-list");
+      if (!cnt || !list) return;
+      cnt.textContent = state.leads.length;
+      if (!state.leads.length) {
+        list.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">No student downloads yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.leads.map(l => {
+        const dt = l.ts ? new Date(l.ts).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+        const digits = String(l.phone || "").replace(/\D/g, "");
+        const waNum = digits.length === 10 ? "91" + digits : digits;
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold text-white truncate">${escapeHtml(l.name)} <span class="text-amber-300">• ${escapeHtml(l.phone)}</span></div>
+              <div class="text-[10px] text-slate-400 truncate">${l.email ? escapeHtml(l.email) + " • " : ""}Class ${escapeHtml(l.cls)} • ${escapeHtml(l.noteTitle)} ${dt ? "• " + dt : ""}</div>
+            </div>
+            ${waNum ? `<a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 text-[10px] font-bold shrink-0">WhatsApp</a>` : ""}
+          </div>`;
+      }).join("");
+    }
+
     function renderAdmin() {
       document.getElementById("admin-lock-screen").classList.toggle("hidden", state.adminUnlocked);
       document.getElementById("admin-dashboard").classList.toggle("hidden", !state.adminUnlocked);
@@ -856,6 +1078,8 @@
       document.getElementById("adm-yt-input").value = state.youtubeUrl;
       document.getElementById("adm-quiz-input").value = state.liveQuizUrl;
       document.getElementById("adm-fb-input").value = state.firebaseUrl;
+      const gsEl = document.getElementById("adm-gsheet-input");
+      if (gsEl) gsEl.value = state.gsheetUrl || "";
       document.getElementById("adm-pin-new").value = state.adminPin;
 
       document.getElementById("adm-lec-count").textContent = state.lectures.length;
@@ -868,6 +1092,7 @@
           <button data-del-lec="${l.id}" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
         </div>`).join("");
 
+      renderLeads();
       document.getElementById("adm-note-count").textContent = state.notes.length;
       document.getElementById("adm-note-list").innerHTML = state.notes.map(n => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs">
@@ -875,7 +1100,10 @@
             <div class="font-bold text-white truncate">${escapeHtml(n.title)}</div>
             <div class="text-[10px] text-slate-400">Class ${n.cls} • ${n.subj} • ${escapeHtml(n.tag || "PDF")}</div>
           </div>
-          <button data-del-note="${n.id}" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button data-edit-note="${n.id}" title="Edit Note" class="p-1.5 rounded-lg hover:bg-amber-500/20 text-slate-400 hover:text-amber-300"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button data-del-note="${n.id}" title="Delete Note" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
         </div>`).join("");
 
       document.querySelectorAll("[data-del-lec]").forEach(btn => {
@@ -884,6 +1112,23 @@
           renderAdmin();
           if (typeof lucide !== "undefined") lucide.createIcons();
           showToast("Lecture removed (click Publish to sync).", "info");
+        });
+      });
+      document.querySelectorAll("[data-edit-note]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const n = state.notes.find(x => x.id === btn.dataset.editNote);
+          if (!n) return;
+          window.__editingNoteId = n.id;
+          document.getElementById("adm-note-class").value = String(n.cls);
+          document.getElementById("adm-note-subj").value = n.subj;
+          document.getElementById("adm-note-title").value = n.title || "";
+          document.getElementById("adm-note-url").value = n.url || "";
+          document.getElementById("adm-note-pages").value = n.pages || "";
+          document.getElementById("adm-note-tag").value = n.tag || "Free PDF";
+          document.getElementById("adm-note-form-heading").textContent = "Edit PDF Note";
+          document.getElementById("adm-add-note-btn-label").textContent = "Update PDF Note";
+          document.getElementById("adm-cancel-note-edit-btn").classList.remove("hidden");
+          document.getElementById("adm-note-form-card").scrollIntoView({ behavior: "smooth", block: "center" });
         });
       });
       document.querySelectorAll("[data-del-note]").forEach(btn => {
@@ -1003,24 +1248,44 @@
         pushAcademyToCloud();
       });
 
-      // Admin Add Note
+      // Helper to reset Add / Edit Note form
+      function resetNoteForm() {
+        window.__editingNoteId = null;
+        document.getElementById("adm-note-title").value = "";
+        document.getElementById("adm-note-url").value = "";
+        document.getElementById("adm-note-pages").value = "";
+        const h = document.getElementById("adm-note-form-heading");
+        const l = document.getElementById("adm-add-note-btn-label");
+        const c = document.getElementById("adm-cancel-note-edit-btn");
+        if (h) h.textContent = "Add New PDF Note";
+        if (l) l.textContent = "Add PDF Note";
+        if (c) c.classList.add("hidden");
+      }
+      document.getElementById("adm-cancel-note-edit-btn")?.addEventListener("click", resetNoteForm);
+
+      // Admin Add / Update Note
       document.getElementById("adm-add-note-btn").addEventListener("click", () => {
         const title = document.getElementById("adm-note-title").value.trim();
         if (!title) { showToast("Enter note title!", "error"); return; }
-        state.notes.unshift({
-          id: "note_" + Date.now(),
+        const payload = {
           cls: document.getElementById("adm-note-class").value,
           subj: document.getElementById("adm-note-subj").value,
           title,
           url: document.getElementById("adm-note-url").value.trim() || state.telegramUrl,
           pages: document.getElementById("adm-note-pages").value.trim() || "PDF",
           tag: document.getElementById("adm-note-tag").value
-        });
-        document.getElementById("adm-note-title").value = "";
-        document.getElementById("adm-note-url").value = "";
-        document.getElementById("adm-note-pages").value = "";
-        renderAdmin();
-        if (typeof lucide !== "undefined") lucide.createIcons();
+        };
+        if (window.__editingNoteId) {
+          const idx = state.notes.findIndex(x => x.id === window.__editingNoteId);
+          if (idx !== -1) {
+            state.notes[idx] = { ...state.notes[idx], ...payload };
+            showToast("PDF Note updated & syncing!", "success");
+          }
+        } else {
+          state.notes.unshift({ id: "note_" + Date.now(), ...payload });
+        }
+        resetNoteForm();
+        renderAll();
         pushAcademyToCloud();
       });
 
@@ -1031,6 +1296,9 @@
         const yt = document.getElementById("adm-yt-input").value.trim();
         const qz = document.getElementById("adm-quiz-input").value.trim();
         const fb = document.getElementById("adm-fb-input").value.trim().replace(/\/+$/, "");
+        const gs = (document.getElementById("adm-gsheet-input")?.value || "").trim();
+        state.gsheetUrl = gs;
+        try { localStorage.setItem("tp_acad_gsheet_url", gs); } catch (e) {}
         const pn = document.getElementById("adm-pin-new").value.trim();
         if (b) state.brandName = b;
         if (tg) state.telegramUrl = tg.startsWith("http") ? tg : "https://" + tg;
@@ -1052,23 +1320,70 @@
     // ==================== BOOT ====================
     loadLocal();
     initEvents();
-    renderAll();
-    autoConnectFirebase();
+    (function bindLeadControls() {
+      const m = document.getElementById("lead-modal");
+      const close = () => m && m.classList.add("hidden");
+      document.getElementById("lead-close-btn")?.addEventListener("click", close);
+      document.getElementById("lead-submit-btn")?.addEventListener("click", () => {
+        const name = (document.getElementById("lead-name-input")?.value || "").trim();
+        const rawPhone = (document.getElementById("lead-phone-input")?.value || "").trim();
+        const email = (document.getElementById("lead-email-input")?.value || "").trim();
+        const digits = rawPhone.replace(/\D/g, "");
+        const cls = document.getElementById("lead-class-select")?.value || "10";
+        if (!name) { showToast("Please enter your name!", "error"); return; }
+        if (digits.length < 10) { showToast("Please enter a valid 10-digit mobile number!", "error"); return; }
+        if (!email || !email.includes("@")) { showToast("Please enter a valid Gmail / Email address!", "error"); return; }
+        const student = { name, phone: rawPhone, email, cls };
+        try { localStorage.setItem("tp_acad_student", JSON.stringify(student)); } catch (e) {}
+        const note = state.notes.find(n => n.id === window.__pendingDlNoteId);
+        close();
+        if (note) saveLeadAndOpen(note, student);
+      });
+      document.getElementById("adm-leads-refresh-btn")?.addEventListener("click", async () => {
+        await pullLeadsFromCloud();
+        renderLeads();
+        showToast("Leads refreshed!", "info");
+      });
+      document.getElementById("adm-leads-csv-btn")?.addEventListener("click", () => {
+        if (!state.leads.length) { showToast("No leads to export yet!", "info"); return; }
+        const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const rows = [["Name", "Mobile", "Email", "Class", "Note Title", "Subject", "Date"]];
+        state.leads.forEach(l => rows.push([l.name, l.phone, l.email || "", l.cls, l.noteTitle, l.subj, l.ts ? new Date(l.ts).toISOString() : ""]));
+        const csv = rows.map(r => r.map(esc).join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "topperpulse_pdf_leads.csv";
+        a.click();
+        showToast("CSV exported!", "success");
+      });
+      document.getElementById("adm-leads-clear-btn")?.addEventListener("click", async () => {
+        state.leads = [];
+        try { localStorage.removeItem("tp_acad_leads"); } catch (e) {}
+        if (state.firebaseConnected && state.firebaseUrl) {
+          try { await fetch(`${state.firebaseUrl}/academy/leads.json`, { method: "DELETE" }); } catch (e) {}
+        }
+        renderLeads();
+        showToast("Leads cleared.", "info");
+      });
+    })();
 
-    // Secret Admin Unlock: ?admin=1 OR 5 quick taps on header logo
+    renderAll();
+    autoConnectFirebase().then(() => pullLeadsFromCloud().then(() => { if (state.adminUnlocked) renderLeads(); }));
+
+    // Secret Admin Unlock: ?admin=1 OR 5 quick clicks on Firebase status text
     (function setupAcademySecretAdmin() {
       window.__tpAcadAdminShown = false;
       const btns = document.querySelectorAll('[data-nav="admin"]');
       if (!btns.length) return;
-      const showAll = () => { window.__tpAcadAdminShown = true; btns.forEach(b => b.classList.remove("hidden")); };
+      const showAll = () => { window.__tpAcadAdminShown = true; btns.forEach(b => b.classList.remove("hidden")); showToast("Teacher Admin mode unlocked!", "info"); };
       try {
         if (new URLSearchParams(window.location.search).get("admin") === "1") showAll();
       } catch (e) {}
-      const logo = document.querySelector("header .flex.items-center");
+      const trigger = document.getElementById("acad-fb-secret-trigger");
       let taps = 0, lastTap = 0;
-      if (logo) {
-        // Stealth logo: keep default cursor in Student Mode
-        logo.addEventListener("click", () => {
+      if (trigger) {
+        trigger.addEventListener("click", () => {
           const now = Date.now();
           taps = (now - lastTap < 1200) ? taps + 1 : 1;
           lastTap = now;
@@ -1077,5 +1392,37 @@
       }
     })();
   </script>
+
+  <!-- Student PDF Download Gate Modal -->
+  <div id="lead-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-700 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-base font-black text-white">Download Free PDF Notes</h3>
+          <p id="lead-note-title" class="text-[11px] text-emerald-300 font-bold mt-0.5 line-clamp-2"></p>
+        </div>
+        <button id="lead-close-btn" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-[11px] text-slate-400 leading-relaxed">Enter your Name, Mobile Number &amp; Email once to unlock free PDF notes downloads.</p>
+      <div class="space-y-2.5">
+        <input id="lead-name-input" type="text" placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+        <input id="lead-phone-input" type="tel" maxlength="13" placeholder="10-digit Mobile / WhatsApp Number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+        <input id="lead-email-input" type="email" placeholder="Your Email / Gmail (e.g. name@gmail.com)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+        <select id="lead-class-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
+          <option value="6">Class 6</option>
+          <option value="7">Class 7</option>
+          <option value="8">Class 8</option>
+          <option value="9">Class 9</option>
+          <option value="10" selected>Class 10</option>
+          <option value="11">Class 11</option>
+          <option value="12">Class 12</option>
+        </select>
+      </div>
+      <button id="lead-submit-btn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>Unlock &amp; Download PDF</span>
+      </button>
+    </div>
+  </div>
 </body>
 </html>

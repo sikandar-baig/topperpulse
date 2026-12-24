@@ -62,12 +62,12 @@
   <header class="sticky top-0 z-30 glass border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+        <a href="./index.html" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0 hover:opacity-90 transition-opacity">
           <i data-lucide="award" class="w-5 h-5 text-white"></i>
-        </div>
+        </a>
         <div class="min-w-0">
-          <div class="font-black text-base sm:text-lg tracking-tight text-white leading-tight truncate">TopperPulse <span class="text-amber-400">Test</span></div>
-          <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-400 leading-none">
+          <a href="./index.html" class="block font-black text-base sm:text-lg tracking-tight text-white leading-tight truncate hover:opacity-90 transition-opacity">TopperPulse <span class="text-amber-400">Test</span></a>
+          <div id="fb-secret-trigger" class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-400 leading-none select-none cursor-default">
             <span id="fb-dot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
             <span id="fb-label" class="truncate">Anytime Self-Paced Test Series</span>
           </div>
@@ -587,6 +587,10 @@
             </div>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-slate-950/60 border border-slate-800 rounded-2xl p-3 text-xs">
+            <label class="text-emerald-300 font-bold shrink-0">Google Sheet URL:</label>
+            <input id="adm-gsheet-url" type="url" placeholder="https://script.google.com/macros/s/.../exec (logs test results to TestResults tab)" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-slate-950/60 border border-slate-800 rounded-2xl p-3 text-xs">
             <label class="flex items-center gap-2 text-amber-300 font-bold cursor-pointer shrink-0">
               <input id="adm-ann-enabled" type="checkbox" class="w-4 h-4 accent-amber-500" />
               <span>Show Notice Banner</span>
@@ -802,7 +806,29 @@
           { id: "i9", text: "The Poona Pact of September 1932 was signed between Gandhi and:", options: ["Jawaharlal Nehru", "Dr. B. R. Ambedkar", "Subhas Chandra Bose", "Sardar Patel"], correct: 1 },
           { id: "i10", text: "Who painted the famous 1905 image of Bharat Mata?", options: ["Raja Ravi Varma", "Abanindranath Tagore", "Bankim Chandra", "Nandalal Bose"], correct: 1 }
         ]
-      }
+      },
+      {"id": "c10_hist_ch1", "title": "Class 10 History Ch 1: The Rise of Nationalism in Europe", "cls": "Class 10", "subj": "History", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1799685000000, "finalized": false, "questions": []},
+      {"id": "c10_hist_ch2", "title": "Class 10 History Ch 2: Nationalism in India", "cls": "Class 10", "subj": "History", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1799771400000, "finalized": false, "questions": []},
+      {"id": "c10_hist_ch3", "title": "Class 10 History Ch 3: The Making of a Global World", "cls": "Class 10", "subj": "History", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1799857800000, "finalized": false, "questions": []},
+      {"id": "c10_hist_ch4", "title": "Class 10 History Ch 4: The Age of Industrialisation", "cls": "Class 10", "subj": "History", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1799944200000, "finalized": false, "questions": []},
+      {"id": "c10_hist_ch5", "title": "Class 10 History Ch 5: Print Culture and the Modern World", "cls": "Class 10", "subj": "History", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800030600000, "finalized": false, "questions": []},
+      {"id": "c10_geo_ch1", "title": "Class 10 Geography Ch 1: Resources and Development", "cls": "Class 10", "subj": "Geography", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800117000000, "finalized": false, "questions": []},
+      {"id": "c10_geo_ch2", "title": "Class 10 Geography Ch 2: Forest and Wildlife Resources", "cls": "Class 10", "subj": "Geography", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800203400000, "finalized": false, "questions": []},
+      {"id": "c10_geo_ch3", "title": "Class 10 Geography Ch 3: Water Resources", "cls": "Class 10", "subj": "Geography", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800289800000, "finalized": false, "questions": []},
+      {"id": "c10_geo_ch4", "title": "Class 10 Geography Ch 4: Agriculture", "cls": "Class 10", "subj": "Geography", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800376200000, "finalized": false, "questions": []},
+      {"id": "c10_geo_ch5", "title": "Class 10 Geography Ch 5: Minerals and Energy Resources", "cls": "Class 10", "subj": "Geography", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800462600000, "finalized": false, "questions": []},
+      {"id": "c10_geo_ch6", "title": "Class 10 Geography Ch 6: Manufacturing Industries", "cls": "Class 10", "subj": "Geography", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800549000000, "finalized": false, "questions": []},
+      {"id": "c10_geo_ch7", "title": "Class 10 Geography Ch 7: Lifelines of National Economy", "cls": "Class 10", "subj": "Geography", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800635400000, "finalized": false, "questions": []},
+      {"id": "c10_civ_ch1", "title": "Class 10 Civics Ch 1: Power-sharing", "cls": "Class 10", "subj": "Civics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800721800000, "finalized": false, "questions": []},
+      {"id": "c10_civ_ch2", "title": "Class 10 Civics Ch 2: Federalism", "cls": "Class 10", "subj": "Civics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800808200000, "finalized": false, "questions": []},
+      {"id": "c10_civ_ch3", "title": "Class 10 Civics Ch 3: Gender, Religion and Caste", "cls": "Class 10", "subj": "Civics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800894600000, "finalized": false, "questions": []},
+      {"id": "c10_civ_ch4", "title": "Class 10 Civics Ch 4: Political Parties", "cls": "Class 10", "subj": "Civics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1800981000000, "finalized": false, "questions": []},
+      {"id": "c10_civ_ch5", "title": "Class 10 Civics Ch 5: Outcomes of Democracy", "cls": "Class 10", "subj": "Civics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1801067400000, "finalized": false, "questions": []},
+      {"id": "c10_eco_ch1", "title": "Class 10 Economics Ch 1: Development", "cls": "Class 10", "subj": "Economics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1801153800000, "finalized": false, "questions": []},
+      {"id": "c10_eco_ch2", "title": "Class 10 Economics Ch 2: Sectors of the Indian Economy", "cls": "Class 10", "subj": "Economics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1801240200000, "finalized": false, "questions": []},
+      {"id": "c10_eco_ch3", "title": "Class 10 Economics Ch 3: Money and Credit", "cls": "Class 10", "subj": "Economics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1801326600000, "finalized": false, "questions": []},
+      {"id": "c10_eco_ch4", "title": "Class 10 Economics Ch 4: Globalisation and the Indian Economy", "cls": "Class 10", "subj": "Economics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1801413000000, "finalized": false, "questions": []},
+      {"id": "c10_eco_ch5", "title": "Class 10 Economics Ch 5: Consumer Rights", "cls": "Class 10", "subj": "Economics", "durationMins": 30, "liveDurationHours": 24, "liveStartTs": 1801499400000, "finalized": false, "questions": []}
     ];
 
     const DEFAULT_FB_CANDIDATES = [
@@ -821,6 +847,7 @@
       certTheme: "royal",
       telegramUrl: "https://t.me/",
       youtubeUrl: "https://www.youtube.com/@Sikandarbaig",
+      gsheetUrl: "",
       firebaseUrl: "https://topperpulse-default-rtdb.firebaseio.com",
       firebaseConnected: false,
       adminPin: "1234",
@@ -948,6 +975,7 @@
         localStorage.setItem("tp_test_cert_theme", state.certTheme || "royal");
         localStorage.setItem("tp_test_tg", state.telegramUrl);
         localStorage.setItem("tp_test_yt", state.youtubeUrl);
+        localStorage.setItem("tp_test_gsheet_url", state.gsheetUrl || "");
         localStorage.setItem("tp_test_cert_top3", state.certTop3Only ? "1" : "0");
         localStorage.setItem("tp_test_single_attempt", state.singleAttemptLock ? "1" : "0");
         localStorage.setItem("tp_test_tab_guard", state.tabGuardEnabled ? "1" : "0");
@@ -978,6 +1006,8 @@
         if (tg) state.telegramUrl = tg;
         const yt = localStorage.getItem("tp_test_yt");
         if (yt) state.youtubeUrl = yt;
+        const gs = localStorage.getItem("tp_test_gsheet_url");
+        if (gs) state.gsheetUrl = gs;
         const c = localStorage.getItem("tp_test_cert_top3");
         if (c !== null) state.certTop3Only = c === "1";
         const sa = localStorage.getItem("tp_test_single_attempt");
@@ -1036,6 +1066,7 @@
           if (data.settings.certTheme) state.certTheme = data.settings.certTheme;
           if (data.settings.telegramUrl) state.telegramUrl = data.settings.telegramUrl;
           if (data.settings.youtubeUrl) state.youtubeUrl = data.settings.youtubeUrl;
+          if (typeof data.settings.gsheetUrl === "string") state.gsheetUrl = data.settings.gsheetUrl;
           if (typeof data.settings.certTop3Only === "boolean") state.certTop3Only = data.settings.certTop3Only;
           if (typeof data.settings.singleAttemptLock === "boolean") state.singleAttemptLock = data.settings.singleAttemptLock;
           if (typeof data.settings.tabGuardEnabled === "boolean") state.tabGuardEnabled = data.settings.tabGuardEnabled;
@@ -1045,7 +1076,10 @@
           if (typeof data.settings.announcementText === "string") state.announcementText = data.settings.announcementText;
         }
         if (Array.isArray(data.tests) && data.tests.length > 0) {
-          state.tests = data.tests;
+          const remoteTests = data.tests.map(t => ({ ...t, questions: Array.isArray(t.questions) ? t.questions : [] }));
+          const remoteIds = new Set(remoteTests.map(t => t.id));
+          const missingDefaults = DEFAULT_TESTS.filter(d => !remoteIds.has(d.id)).map(d => JSON.parse(JSON.stringify(d)));
+          state.tests = [...remoteTests, ...missingDefaults];
           if (!state.tests.find(t => t.id === state.lbTestId)) state.lbTestId = state.tests[0].id;
         }
         if (data.results) {
@@ -1080,6 +1114,7 @@
             certTheme: state.certTheme || "royal",
             telegramUrl: state.telegramUrl,
             youtubeUrl: state.youtubeUrl,
+              gsheetUrl: state.gsheetUrl || "",
             certTop3Only: state.certTop3Only,
             singleAttemptLock: state.singleAttemptLock,
             tabGuardEnabled: state.tabGuardEnabled,
@@ -1099,6 +1134,28 @@
       if (!state.results[testId]) state.results[testId] = [];
       state.results[testId].push(entry);
       saveLocal();
+      if (state.gsheetUrl && state.gsheetUrl.startsWith("https://")) {
+        const testObj = state.tests.find(x => x.id === testId) || {};
+        try {
+          fetch(state.gsheetUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              type: "test",
+              date: new Date(entry.ts || Date.now()).toLocaleString("en-IN"),
+              name: entry.name || "",
+              cls: entry.cls || testObj.cls || "",
+              school: entry.school || "",
+              testTitle: testObj.title || testId,
+              score: entry.score ?? 0,
+              total: entry.total ?? 0,
+              percentage: (entry.accuracy ?? (entry.total ? Math.round((entry.score / entry.total) * 100) : 0)) + "%",
+              certId: entry.id || ""
+            })
+          });
+        } catch (e) {}
+      }
       if (!state.firebaseConnected) return;
       try {
         await fetch(`${state.firebaseUrl}/testseries/results/${testId}/${entry.id}.json`, {
@@ -1500,6 +1557,10 @@
         showToast("This test has ended! View Final Leaderboard & Certificates.", "info");
         return;
       }
+      if (!Array.isArray(test.questions) || !test.questions.length) {
+        showToast("Questions for this chapter test are coming soon!", "info");
+        return;
+      }
       state.selectedTestIdForReg = testId;
       document.getElementById("reg-test-title").textContent = test.title;
       document.getElementById("reg-meta-qs").textContent = `${test.questions.length} MCQs`;
@@ -1722,7 +1783,7 @@
             </div>
             <h3 class="text-base font-extrabold text-white leading-snug">${escapeHtml(t.title)}</h3>
             <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400 font-semibold">
-              <span class="flex items-center gap-1"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-indigo-400"></i>${t.questions.length} MCQs</span>
+              <span class="flex items-center gap-1"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-indigo-400"></i>${(t.questions || []).length} MCQs</span>
               <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i>${t.durationMins} Mins</span>
               <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5 text-emerald-400"></i>${attempts} Attempt${attempts === 1 ? "" : "s"}</span>
               ${t.passcode ? `<span class="flex items-center gap-1 text-amber-300 font-bold">🔒 Passcode</span>` : ""}
@@ -2123,6 +2184,8 @@
       document.getElementById("adm-teacher-input").value = state.teacherName;
       document.getElementById("adm-tg-input").value = state.telegramUrl;
       document.getElementById("adm-yt-input").value = state.youtubeUrl;
+      const gsIn = document.getElementById("adm-gsheet-url");
+      if (gsIn) gsIn.value = state.gsheetUrl || "";
       document.getElementById("adm-pin-new").value = state.adminPin;
       document.getElementById("adm-cert-top3-only").checked = !!state.certTop3Only;
       const saEl = document.getElementById("adm-single-attempt");
@@ -2155,7 +2218,7 @@
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="font-bold text-white truncate">${escapeHtml(t.title)}</div>
-                <div class="text-[10px] text-slate-400">${t.questions.length} MCQs • ${t.durationMins} mins • ${count} attempt(s) • ${stTxt}</div>
+                <div class="text-[10px] text-slate-400">${(t.questions || []).length} MCQs • ${t.durationMins} mins • ${count} attempt(s) • ${stTxt}</div>
               </div>
               <button data-del-test="${t.id}" class="p-1 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
@@ -2167,11 +2230,24 @@
                   : `<button data-finalize-now="${t.id}" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 font-bold text-[10px]">Finalize Now (Unlock Certs)</button>
                      <button data-restart-24h="${t.id}" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 font-bold text-[10px]">Reset 24h</button>`
               }
+              <button data-edit-qs="${t.id}" class="px-2.5 py-1 rounded-lg bg-violet-500/20 hover:bg-violet-500/35 text-violet-200 font-bold text-[10px]">+ Questions (JSON)</button>
               <button data-csv-test="${t.id}" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold text-[10px]">CSV</button>
               <button data-clear-lb="${t.id}" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 font-bold text-[10px]">Clear LB</button>
             </div>
           </div>`;
       }).join("");
+
+      document.querySelectorAll("[data-edit-qs]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = state.tests.find(x => x.id === btn.dataset.editQs);
+          if (!t) return;
+          window.__editingQsTestId = t.id;
+          document.getElementById("eqm-test-title").textContent = t.title;
+          document.getElementById("eqm-json-input").value = (t.questions && t.questions.length) ? JSON.stringify({ questions: t.questions }, null, 2) : "";
+          document.getElementById("edit-qs-modal").classList.remove("hidden");
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      });
 
       document.querySelectorAll("[data-finalize-now]").forEach(btn => {
         btn.addEventListener("click", async () => {
@@ -2682,6 +2758,8 @@
         const tn = document.getElementById("adm-teacher-input").value.trim();
         const tg = document.getElementById("adm-tg-input").value.trim();
         const yt = document.getElementById("adm-yt-input").value.trim();
+        const gs = (document.getElementById("adm-gsheet-url")?.value || "").trim();
+        state.gsheetUrl = gs;
         const pn = document.getElementById("adm-pin-new").value.trim();
         if (tn) state.teacherName = tn;
         if (tg) state.telegramUrl = tg;
@@ -2716,16 +2794,39 @@
         revealAdminEntry(false);
       }
     } catch (e) {}
-    (function bindSecretLogoTap() {
-      const logo = document.querySelector("header .flex.items-center.gap-2\\.5");
+    (function bindSecretFbTap() {
+      const trigger = document.getElementById("fb-secret-trigger");
       let taps = 0, lastTap = 0;
-      if (!logo) return;
-      // Stealth logo: keep default cursor in Student Mode
-      logo.addEventListener("click", () => {
+      if (!trigger) return;
+      trigger.addEventListener("click", () => {
         const now = Date.now();
         taps = (now - lastTap < 1200) ? taps + 1 : 1;
         lastTap = now;
         if (taps >= 5) { taps = 0; revealAdminEntry(true); }
+      });
+    })();
+
+    (function bindEditQsModal() {
+      const m = document.getElementById("edit-qs-modal");
+      const close = () => m && m.classList.add("hidden");
+      document.getElementById("eqm-close-btn")?.addEventListener("click", close);
+      document.getElementById("eqm-cancel-btn")?.addEventListener("click", close);
+      document.getElementById("eqm-save-btn")?.addEventListener("click", async () => {
+        const t = state.tests.find(x => x.id === window.__editingQsTestId);
+        if (!t) return close();
+        const raw = (document.getElementById("eqm-json-input")?.value || "").trim();
+        try {
+          const parsed = JSON.parse(raw);
+          const qs = Array.isArray(parsed) ? parsed : parsed.questions;
+          if (!Array.isArray(qs) || !qs.length) throw new Error("Empty");
+          t.questions = qs;
+          await pushTestsAndSettings();
+          renderAll();
+          close();
+          showToast(`Saved ${qs.length} questions to ${t.title}!`, "success");
+        } catch (e) {
+          showToast("Invalid JSON! Paste a valid questions array or {\"questions\":[...]}.", "error");
+        }
       });
     })();
 
@@ -2775,5 +2876,23 @@
       }
     }, 20000);
   </script>
+
+  <!-- Add / Replace Questions (JSON) Modal (Admin only) -->
+  <div id="edit-qs-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700 p-5 space-y-3 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-sm font-black text-white">Add / Replace Questions (JSON)</h3>
+          <p id="eqm-test-title" class="text-[11px] text-amber-300 font-bold truncate mt-0.5"></p>
+        </div>
+        <button id="eqm-close-btn" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <textarea id="eqm-json-input" rows="8" placeholder='Paste {"questions":[...]} or a raw JSON array [...] of MCQs' class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 font-mono focus:outline-none focus:border-violet-500"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button id="eqm-cancel-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Cancel</button>
+        <button id="eqm-save-btn" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold">Save Questions &amp; Sync</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
